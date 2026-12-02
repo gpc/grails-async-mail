@@ -1,0 +1,102 @@
+[[configuration]]
+== Configuration
+
+The plugin is configured with properties under `async.mail`, for example in `grails-app/conf/application.yml`,
+which are bound to link:{api}/AsyncMailConfigProperties.html[AsyncMailConfigProperties]. These are the defaults:
+
+[source,yaml]
+----
+async:
+    mail:
+        defaults:
+            attempt-interval: 5m
+            max-attempt-count: 1
+        send-repeat-interval: 1m
+        expired-collector-repeat-interval: 607s
+        messages-at-once: 100
+        send-immediately: true
+        clear-after-sent: false
+        disable: false
+        persistence-provider: hibernate5
+        use-flush-on-save: true
+        new-session-on-immediate-send: false
+        task-pool-size: 1
+        capture-smtp-transcript: false
+        smtp-transcript-max-size: 1048576
+----
+
+[cols="2,1,4"]
+|===
+| Property | Default | Description
+
+| `async.mail.defaults.attempt-interval`
+| `5m`
+| The default minimum interval between two attempts to send a message.
+
+| `async.mail.defaults.max-attempt-count`
+| `1`
+| The default maximum number of attempts to send a message.
+
+| `async.mail.send-repeat-interval`
+| `1m`
+| The interval between two runs of the send job.
+
+| `async.mail.expired-collector-repeat-interval`
+| `607s`
+| The interval between two runs of the job that marks messages after their end date as `EXPIRED`.
+
+| `async.mail.messages-at-once`
+| `100`
+| The maximum number of messages that the send job sends in one run.
+
+| `async.mail.send-immediately`
+| `true`
+| Whether to start the send job right after a message is saved.
+
+| `async.mail.clear-after-sent`
+| `false`
+| What to delete after a message is sent: `true` deletes the message, `attachments` only its attachments, and
+`false` nothing.
+
+| `async.mail.disable`
+| `false`
+| Whether to not start the jobs, so that no messages are sent. Messages are still queued.
+
+| `async.mail.persistence-provider`
+| `hibernate5`
+| The persistence provider: `hibernate5` or `mongodb`.
+
+| `async.mail.use-flush-on-save`
+| `true`
+| Whether to flush the changes of a message to the database at every step of sending it. This prevents that a message
+is sent twice, for example when the application stops during an attempt. `false` is faster, but doesn't guarantee
+that.
+
+| `async.mail.new-session-on-immediate-send`
+| `false`
+| Whether to store a message that is sent immediately in a new database session, so that it's sent even when the
+transaction that queued it is rolled back.
+
+| `async.mail.task-pool-size`
+| `1`
+| The number of messages that the send job sends in parallel.
+
+| `async.mail.capture-smtp-transcript`
+| `false`
+| Whether to store the SMTP conversation of every attempt, see <<send-attempts>>.
+
+| `async.mail.smtp-transcript-max-size`
+| `1048576`
+| The maximum number of characters of a stored SMTP conversation. Longer conversations are truncated.
+|===
+
+Intervals are durations in the Spring Boot formats, such as `500ms`, `30s` and `5m`, or a number of milliseconds.
+
+NOTE: The `asynchronous.mail.*` properties of the plugin before version 5.0.0 still work until 6.0.0, with a
+deprecation warning at startup. See <<upgrading>>.
+
+[[clusters]]
+=== Clusters
+
+In a cluster, configure the Quartz plugin with a JDBC job store, so that only one node runs the jobs at a time. At
+startup, the plugin removes its old triggers from the job store and schedules the jobs with the configured intervals.

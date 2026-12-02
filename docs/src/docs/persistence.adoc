@@ -1,0 +1,71 @@
+[[persistence]]
+== Persistence
+
+The plugin stores the messages with the domain classes `AsyncMailMessage`, `AsyncMailAttachment` and
+`SendAttempt`, in these tables:
+
+|===
+| Table | Content
+
+| `async_mail_mess` | The messages
+| `async_mail_to`, `async_mail_cc`, `async_mail_bcc` | The recipients of the messages
+| `async_mail_header` | The headers of the messages
+| `async_mail_attachment` | The attachments of the messages
+| `async_mail_log` | The send attempts
+|===
+
+With Hibernate's `dbCreate: update`, Hibernate creates and updates the tables. Otherwise, use the change logs of the
+plugin, see <<database-migration>>.
+
+The send job selects the messages by their status, so an index on `async_mail_mess.status` is recommended. The
+change logs of the plugin create it.
+
+[[database-migration]]
+=== Database Migrations
+
+The plugin contains Liquibase change logs for the
+https://github.com/apache/grails-core/tree/7.0.x/grails-data-hibernate5/dbmigration[Database Migration plugin].
+Include the change log of the plugin at the end of the change log of your application:
+
+[source,groovy]
+----
+include::{examples}/app4/grails-app/migrations/changelog.groovy[]
+----
+
+The change sets only create what is missing, so the change log:
+
+* sets up an empty database,
+* skips the tables that your own change log already created, and
+* upgrades a database of any earlier version of the plugin since 1.0, including the columns that versions before
+4.x didn't have.
+
+The change logs are tested with PostgreSQL and MySQL.
+
+[[alternative-column]]
+=== The Alternative Column
+
+Versions 2.0.0 to 2.0.2 and 3.0.0 to 3.1.1 of the plugin created the `alternative` column, the text alternative of
+an HTML message, as `varchar(255)`. Hibernate's `dbCreate: update` doesn't change existing columns, so databases that
+were created with these versions still have it, also with version 4.x. Then the text alternative of a message can't
+be longer than 255 characters.
+
+The change log of the plugin changes the column to a text column, except on Oracle. With `dbCreate: update`,
+change it yourself, for example:
+
+[source,sql]
+----
+-- PostgreSQL
+ALTER TABLE async_mail_mess ALTER COLUMN alternative TYPE text;
+-- MySQL
+ALTER TABLE async_mail_mess MODIFY alternative LONGTEXT;
+----
+
+[[mongodb]]
+=== MongoDB
+
+With MongoDB, the application needs the MongoDB GORM implementation instead of Hibernate, and this setting:
+
+[source,yaml]
+----
+include::{examples}/app3/grails-app/conf/application.yml[tags=mongodb]
+----

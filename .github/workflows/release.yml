@@ -140,3 +140,38 @@ jobs:
           releaseSonatypeStagingRepository
       - name: "⚙️ Run post-release"
         uses: apache/grails-github-actions/post-release@asf
+  docs:
+    name: "Publish Documentation"
+    needs: [ publish, release ]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write  # to publish the documentation to the gh-pages branch
+    steps:
+      - name: "📥 Checkout repository"
+        uses: actions/checkout@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          ref: v${{ needs.publish.outputs.release_version }}
+      - name: "Export .sdkmanrc properties"
+        uses: apache/grails-github-actions/export-gradle-properties@asf
+        with:
+          file: ".sdkmanrc"
+          prefix: "SDKMANRC_"
+      - name: "Determine Java Version"
+        run: echo "SDKMANRC_java=${{ env.SDKMANRC_java }}" | sed 's/-.*//' >> $GITHUB_ENV
+      - name: "☕️ Setup JDK"
+        uses: actions/setup-java@v6
+        with:
+          distribution: ${{ env.JAVA_DISTRIBUTION }}
+          java-version: ${{ env.SDKMANRC_java }}
+      - name: "🐘 Setup Gradle"
+        uses: gradle/actions/setup-gradle@v6
+      - name: "📜 Generate Documentation"
+        run: ./gradlew docs
+      - name: "🚀 Publish Documentation to GitHub Pages"
+        uses: apache/grails-github-actions/deploy-github-pages@asf
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GRADLE_PUBLISH_RELEASE: 'true'
+          SOURCE_FOLDER: build/docs
+          VERSION: ${{ needs.publish.outputs.release_version }}

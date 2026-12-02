@@ -1,0 +1,132 @@
+[[usage]]
+== Usage
+
+[[sending]]
+=== Sending a Message
+
+Inject link:{api}/AsyncMailService.html[AsyncMailService] (bean name `asyncMailService`) and call `sendMail` with
+a closure that describes the message, as you would with the `mailService` of the Mail plugin:
+
+[source,groovy]
+----
+include::{examples}/app1/src/integration-test/groovy/asyncmail/AsyncMailServiceSpec.groovy[tags=send_mail,indent=0]
+----
+
+`sendMail` validates and saves the message, and returns it as an link:{api}/AsyncMailMessage.html[AsyncMailMessage].
+If the closure describes an invalid message, it throws an exception.
+
+`sendAsyncMail` is the same method under another name.
+
+[[dsl]]
+=== The Message DSL
+
+The closure supports the methods of the Mail plugin:
+
+[cols="1,3"]
+|===
+| Method | Description
+
+| `to`, `cc`, `bcc`
+| The recipients, as one or more addresses, an array or a list. A message needs at least one recipient.
+
+| `from`, `replyTo`
+| The sender and the reply address. Without `from`, the Mail plugin uses its default sender.
+
+| `envelopeFrom`
+| The envelope sender (bounce address).
+
+| `subject`, `title`
+| The subject.
+
+| `text`, `html`, `body`
+| The content, as a string or rendered from a view with `view`, `model` and optionally `plugin`. `body` decides
+between text and HTML by the rendered view. A message with both `html` and `text` is sent as HTML with a text
+alternative.
+
+| `locale`
+| The locale used to render a view.
+
+| `headers`
+| Additional headers, as a map.
+
+| `attach`, `attachBytes`
+| An attachment, from bytes, a file or an `InputStreamSource`, with a name and a content type.
+
+| `inline`
+| An inline attachment, for example an image used by the HTML, with a content id.
+|===
+
+And these methods that control the asynchronous sending:
+
+[cols="1,3"]
+|===
+| Method | Description
+
+| `beginDate(Date)`
+| Don't send the message before this date. Defaults to now.
+
+| `endDate(Date)`
+| Don't send the message after this date. If it isn't sent by then, it gets the status `EXPIRED`. Defaults to no end.
+
+| `priority(int)`
+| Messages with a higher priority are sent first. Defaults to 0.
+
+| `maxAttemptsCount(int)`
+| The maximum number of attempts to send the message. Defaults to `async.mail.defaults.max-attempt-count`.
+
+| `attemptInterval(long)`
+| The minimum interval between two attempts, in milliseconds. Defaults to
+`async.mail.defaults.attempt-interval`.
+
+| `immediate(boolean)`
+| Whether to start the send job right after the message is saved. Defaults to `async.mail.send-immediately`.
+
+| `delete(value)`
+| What to delete after the message is sent: `true` deletes the message, `'attachments'` only its attachments, and
+`false` nothing. Defaults to `async.mail.clear-after-sent`.
+|===
+
+[[immediate]]
+=== Sending Immediately
+
+By default, `sendMail` starts the send job right after it saved a message, so the message is sent within moments.
+When you queue many messages at once, it's more efficient to start the job only once: queue the messages with
+`immediate(false)` or `async.mail.send-immediately: false`, and then call `asyncMailService.sendImmediately()`.
+
+The messages are saved in the current transaction. If the transaction is rolled back, the message isn't sent. To
+send a message, for example about an error, even when the transaction is rolled back, set
+`async.mail.new-session-on-immediate-send: true`.
+
+[[statuses]]
+=== Message Statuses
+
+|===
+| Status | Description
+
+| `CREATED` | The message is queued and wasn't attempted yet.
+| `ATTEMPTED` | An attempt failed, and the message will be attempted again.
+| `SENT` | The message was sent.
+| `ERROR` | The message couldn't be sent and won't be attempted again, or an attempt was interrupted.
+| `EXPIRED` | The message wasn't sent before its end date.
+| `ABORT` | The sending was aborted, for example in the user interface.
+|===
+
+[[send-attempts]]
+=== Send Attempts
+
+Every attempt to send a message is recorded as a link:{api}/SendAttempt.html[SendAttempt], linked to the message
+by its `messageKey`.
+`AsyncMailMessage.sendAttempts` returns the attempts of a message.
+
+With `async.mail.capture-smtp-transcript: true`, the attempt also stores the SMTP conversation of the attempt, which
+helps to find out why a message wasn't delivered.
+
+WARNING: The SMTP conversation can contain sensitive data, like the message content and, depending on the SMTP
+server, credentials. Only enable it when you need it, and make sure only administrators can see it.
+
+[[deleting]]
+=== Deleting Messages
+
+Delete messages with link:{api}/AsyncMailPersistenceService.html[AsyncMailPersistenceService]`.delete(message, flush)`,
+which also deletes their send attempts.
+If you delete a message with `message.delete()`, its send attempts stay in the database.

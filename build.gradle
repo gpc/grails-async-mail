@@ -1,3 +1,7 @@
+plugins {
+    id 'build.config.docs'
+}
+
 // Workaround needed for nexus publishing bug
 // version and group must be specified in the root project
 // https://github.com/gradle-nexus/publish-plugin/issues/310
@@ -9,7 +13,7 @@ subprojects {
     }
 }
 
-subprojects {
+allprojects {
     repositories {
         mavenCentral()
         maven { url = uri('https://repo.grails.org/grails/restricted') }

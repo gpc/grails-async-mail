@@ -12,6 +12,9 @@ project(':plugin-ui').with {
     name = 'grails-async-mail-ui'
 }
 
+include('docs')
+project(':docs').name = 'grails-async-mail-docs'
+
 include('example-app1')
 include('example-app2')
 include('example-app3')

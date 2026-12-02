@@ -1,0 +1,32 @@
+[[ui]]
+== User Interface
+
+The optional Grails Async Mail UI plugin adds pages to your application for:
+
+* listing the messages and filtering them by status,
+* viewing a message with its recipients, content, attachments and send attempts,
+* editing, aborting and deleting queued messages, and
+* sending a test message.
+
+Add it to the dependencies of your application. It includes the Grails Async Mail plugin:
+
+[source,groovy,subs="attributes"]
+----
+dependencies {
+    implementation 'io.github.gpc:grails-async-mail-ui:{version}'
+}
+----
+
+The pages are at `/mail` in your application. To change the base URL, set:
+
+[source,yaml]
+----
+include::{examples}/app2/grails-app/conf/application.yml[tags=ui_url_base]
+----
+
+Only messages that are still queued, with the status `CREATED` or `ATTEMPTED`, can be edited and aborted, so that
+messages that were already sent, failed or expired aren't queued again by accident.
+
+WARNING: The pages show the content and the recipients of the messages and let users change and delete them. The
+plugin doesn't add access control or CSRF protection, so make sure that only administrators can reach the pages, for
+example with https://github.com/apache/grails-core/tree/7.0.x/grails-spring-security[Spring Security].

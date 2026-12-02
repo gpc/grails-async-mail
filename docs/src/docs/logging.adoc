@@ -1,0 +1,16 @@
+[[logging]]
+== Logging
+
+To see what the plugin does, enable its logging, for example in `grails-app/conf/application.yml`:
+
+[source,yaml]
+----
+logging:
+    level:
+        grails.app.jobs.grails.plugin.asyncmail: TRACE
+        grails.app.services.grails.plugin.asyncmail: TRACE
+        grails.plugin.asyncmail: TRACE
+        grails.plugins.quartz: DEBUG
+----
+
+When you report an issue, please attach these logs.

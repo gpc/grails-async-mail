@@ -1,0 +1,66 @@
+[[installation]]
+== Installation
+
+Add the plugin to the dependencies of your application in `build.gradle`:
+
+[source,groovy,subs="attributes"]
+----
+dependencies {
+    implementation 'io.github.gpc:grails-async-mail:{version}'
+}
+----
+
+Version {version} requires Grails 7 and Java 17.
+
+The messages are stored with the GORM implementation of your application, so it needs Hibernate 5
+(`org.apache.grails:grails-data-hibernate5`) or MongoDB (`org.apache.grails:grails-data-mongodb`), as Grails
+applications usually have. With MongoDB, see <<mongodb>>.
+
+The plugin sends the messages with the
+https://github.com/apache/grails-core/tree/7.0.x/grails-mail[Grails Mail plugin], which it includes. Configure the
+Mail plugin, for example the SMTP server and the default sender, as described in its documentation:
+
+[source,yaml]
+----
+grails:
+    mail:
+        host: smtp.example.com
+        port: 587
+        username: mailer
+        password: secret
+        props:
+            mail.smtp.auth: true
+            mail.smtp.starttls.enable: true
+        default:
+            from: noreply@example.com
+----
+
+To also install the user interface, see <<ui>>.
+
+[[snapshots]]
+=== Snapshot Builds
+
+Snapshot builds of the next version are published to the https://repo.grails.org[Grails Artifactory repository]
+from every change to the main development branch.
+
+[[earlier-versions]]
+=== Earlier Versions
+
+|===
+| Grails | Plugin
+
+| 6
+| `implementation 'io.github.gpc:asynchronous-mail:4.0.0'`
+
+| 5
+| `implementation 'io.github.gpc:asynchronous-mail:3.1.2'`
+
+| 4
+| `compile 'io.github.gpc:asynchronous-mail:3.0.0'`
+
+| 3.3
+| `compile 'org.grails.plugins:asynchronous-mail:2.0.2'`
+
+| 3.2.11 and earlier
+| `compile 'org.grails.plugins:asynchronous-mail:2.0.2-3.2.x'`
+|===

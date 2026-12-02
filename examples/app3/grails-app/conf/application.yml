@@ -18,9 +18,11 @@ spring:
     groovy:
         template:
             check-template-location: false
+# tag::mongodb[]
 async:
     mail:
         persistence-provider: mongodb
+# end::mongodb[]
 environments:
     test:
         async:

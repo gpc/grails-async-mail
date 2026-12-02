@@ -53,3 +53,9 @@
 - Guard every change set with a precondition (`onFail: 'MARK_RAN'`), so that the change logs work for databases created by Hibernate or by the application's own change log. New columns on existing tables must be nullable, because existing rows have no value and `dbCreate: update` can't add a `NOT NULL` column to them.
 - Use the column type properties of `changelog.groovy` (`asyncMailBlobType`, `asyncMailDateTimeType`, `asyncMailBooleanType`) instead of `BLOB`, `TIMESTAMP` and `BOOLEAN`: Liquibase maps those to types that don't match Hibernate on PostgreSQL or MySQL (and MySQL's `TIMESTAMP` can't store the year 3000 used as the default end date).
 - When the mapping of a domain class changes, add a change set and run `./gradlew :example-app4:check`.
+
+## Documentation
+
+- The reference documentation is Asciidoc in `docs/src/docs` (project `grails-async-mail-docs`); `README.md` is only a short entry point that links to it. `./gradlew docs` generates the reference documentation and the Groovy API documentation of both plugins (`gapi/`) into `build/docs`, which the workflows publish to GitHub Pages (`snapshot/` from CI, `latest/` and the version from releases). `docs/src/docs/index.tmpl` becomes the index page of the `gh-pages` branch (as `build/docs/ghpages.html`, which the `deploy-github-pages` action publishes as `index.html`).
+- Code examples are included from the tested example apps with `include::{examples}/...[tags=...]`, so they are compiled and tested; mark them with `// tag::name[]` and `// end::name[]` (or `# tag::name[]` in YAML). Missing includes fail the build.
+- Update the documentation together with the code when behaviour, configuration or the upgrade path changes.

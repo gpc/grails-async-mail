@@ -1,0 +1,62 @@
+[[upgrading]]
+== Upgrading from 4.x
+
+[[upgrading-dependencies]]
+=== Dependencies
+
+* The plugin is now `io.github.gpc:grails-async-mail`, see <<installation>>. The controller and views that version
+4.x generated with `create-asynchronous-mail-controller` are replaced by the UI plugin, see <<ui>>.
+* The plugin no longer brings in Hibernate 5. Your application has to depend on a GORM implementation itself, as
+Grails applications usually do.
+* The plugin uses the Grails Mail and Quartz plugins that are released with Grails, `org.apache.grails:grails-mail`
+and `org.apache.grails:grails-quartz`. If your application declares `org.grails.plugins:grails-mail` or an older
+`grails-quartz` itself, remove it or change it to the `org.apache.grails` artifact of your Grails version, so that
+only one version is on the classpath.
+
+[[upgrading-names]]
+=== Renamed Classes
+
+The classes are renamed from `AsynchronousMail*` to `AsyncMail*`. These names still work, but are deprecated and
+will be removed in 6.0.0:
+
+|===
+| Deprecated | Use instead
+
+| `AsynchronousMailService` | `AsyncMailService`
+| `AsynchronousMailService.sendAsynchronousMail(Closure)` | `AsyncMailService.sendMail(Closure)`
+| `AsynchronousMailMessageBuilder` | `AsyncMailMessageBuilder`
+| `AsynchronousMailMessageBuilderFactory` | `AsyncMailMessageBuilderFactory`
+| `AsynchronousMailConfigService` | `AsyncMailConfigProperties`
+| `grails.plugin.asyncmail.Validator` | `grails.plugin.asyncmail.util.Validator`
+|===
+
+The bean names `asynchronousMailService`, `asynchronousMailMessageBuilderFactory` and `asynchronousMailConfigService`
+also still work.
+
+These renames need changes in your code:
+
+* The domain classes `AsynchronousMailMessage` and `AsynchronousMailAttachment` are now `AsyncMailMessage` and
+`AsyncMailAttachment`. Their tables are unchanged.
+* The services `AsynchronousMailPersistenceService`, `AsynchronousMailProcessService` and
+`AsynchronousMailSendService` are now `AsyncMailPersistenceService`, `AsyncMailProcessService` and
+`AsyncMailSendService`, and the send job is now `MailJob`.
+* The plugin name, used in `dependsOn` and `loadAfter` of other plugins, is now `asyncMail`.
+
+[[upgrading-configuration]]
+=== Configuration
+
+The configuration prefix is `async.mail` instead of `asynchronous.mail`, and the intervals are durations, see
+<<configuration>>. The `asynchronous.mail.*` properties still work until 6.0.0, with a deprecation warning at
+startup. If a property is set with both prefixes, the `async.mail` property is used.
+
+[[upgrading-database]]
+=== Database
+
+The `async_mail_mess` table has a new `message_key` column, the send attempts are stored in the new `async_mail_log`
+table, and there is a new index on `async_mail_mess.status`. Messages queued by version 4.x get their key when they
+are sent.
+
+* With `dbCreate: update`, Hibernate adds the column and the table.
+* With the Database Migration plugin, include the change log of the plugin, see <<database-migration>>.
+
+Also see <<alternative-column>>.

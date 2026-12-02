@@ -71,6 +71,43 @@ class AsyncMailServiceSpec extends Specification {
             message.attachments*.inline == [false, true]
     }
 
+    void 'queues a message with the parameters of the asynchronous sending'() {
+        when: 'a message is queued as in the documentation'
+            // tag::send_mail[]
+            final message = asyncMailService.sendMail {
+                to('mary@example.com')
+                subject('Welcome')
+                html('<p>Welcome, Mary!</p>')
+                text('Welcome, Mary!')
+                attachBytes('terms.txt', 'text/plain', 'Our terms'.bytes)
+
+                // Optional parameters of the asynchronous sending
+                beginDate(new Date() + 1)
+                priority(10)
+                maxAttemptsCount(3)
+                attemptInterval(60_000)
+                delete('attachments')
+                immediate(false)
+            }
+            // end::send_mail[]
+
+        then: 'it is queued with all its parameters'
+            with(message as AsyncMailMessage) {
+                status == CREATED
+                to == ['mary@example.com']
+                html
+                text == '<p>Welcome, Mary!</p>'
+                alternative == 'Welcome, Mary!'
+                attachments*.attachmentName == ['terms.txt']
+                beginDate.after(new Date())
+                priority == 10
+                maxAttemptsCount == 3
+                attemptInterval == 60_000L
+                !markDelete
+                markDeleteAttachments
+            }
+    }
+
     void 'applies message defaults from the bound async.mail configuration'() {
         given: 'non-default configuration values'
             config.defaults.maxAttemptCount = 3

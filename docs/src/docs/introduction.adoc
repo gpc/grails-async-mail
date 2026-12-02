@@ -1,0 +1,45 @@
+[[introduction]]
+== Introduction
+
+Grails Async Mail is a Grails plugin for sending email messages asynchronously. It stores the messages in the
+database with GORM and sends them with a scheduled Quartz job, so the method that queues a message returns
+immediately instead of waiting for the SMTP server. When the SMTP server isn't available, or another error occurs,
+the plugin can try again later.
+
+The plugin uses the Grails Mail plugin to send the messages, and the Grails Quartz plugin to schedule the sending.
+The messages are stored with Hibernate 5 or MongoDB.
+
+An optional second plugin, Grails Async Mail UI, adds pages for browsing and managing the queued messages.
+
+This is the documentation of version {version}, for Grails 7. See link:gapi/index.html[the API documentation] for
+the classes of the plugins.
+
+[[how-it-works]]
+=== How It Works
+
+. `AsyncMailService.sendMail` builds a message from its closure, like the `mailService` of the Mail plugin does,
+and saves it with the status `CREATED`. If the message should be sent immediately, it triggers the send job.
+. The send job (`MailJob`) runs at a fixed interval. It selects the messages that are due, with the status `CREATED`
+or `ATTEMPTED`, ordered by priority, end date, number of attempts and begin date, and sends them with a pool of
+worker tasks.
+. Before each attempt, the message gets the status `ERROR`, so that it isn't sent twice if the application stops
+during the attempt. After a successful attempt it gets the status `SENT`. If sending fails with an error that can be
+retried, it gets the status `ATTEMPTED` until it has no attempts left.
+. Every attempt is recorded as a `SendAttempt`, optionally with the SMTP conversation.
+. Another job (`ExpiredMessagesCollectorJob`) gives the messages that weren't sent before their end date the status
+`EXPIRED`.
+
+[[source-code]]
+=== Source Code and Issues
+
+The source code is on GitHub at {projectUrl}, where you can also
+{projectUrl}/issues[report issues]. Contributions are welcome as pull requests. You can also ask questions in the
+https://slack.grails.org/[Grails Community Slack].
+
+[[license]]
+=== License
+
+The plugin is licensed under the Apache License, Version 2.0.
+
+The plugin was originally written by Vitalii Samolovskikh, and has since been maintained by the Grails Plugin
+Collective and many contributors.

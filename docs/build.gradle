@@ -1,0 +1,50 @@
+import org.asciidoctor.gradle.jvm.AsciidoctorTask
+import org.gradle.api.tasks.PathSensitivity
+
+plugins {
+    id 'org.asciidoctor.jvm.convert' version '4.0.5'
+}
+
+version = projectVersion
+group = 'io.github.gpc'
+
+tasks.named('asciidoctor', AsciidoctorTask) {
+    sourceDir = layout.projectDirectory.dir('src/docs')
+    outputDir = layout.buildDirectory.dir('docs')
+    sources {
+        include('index.adoc')
+    }
+    baseDirFollowsSourceDir()
+    options(doctype: 'book')
+    attributes(
+            'source-highlighter': 'coderay',
+            toc: 'left',
+            toclevels: '2',
+            'toc-title': 'Table of Contents',
+            icons: 'font',
+            idprefix: '',
+            idseparator: '-',
+            version: project.version,
+            grailsVersion: grailsVersion,
+            projectUrl: 'https://github.com/gpc/grails-async-mail',
+            // The code examples are included from the tested example apps
+            examples: rootProject.layout.projectDirectory.dir('examples').asFile.path
+    )
+    // The sources of the example apps, not their build output
+    inputs.files(fileTree(rootProject.layout.projectDirectory.dir('examples')) {
+        exclude('**/build/**', '**/.gradle/**')
+    })
+            .withPropertyName('examples')
+            .withPathSensitivity(PathSensitivity.RELATIVE)
+    jvm {
+        jvmArgs(
+                '--add-opens', 'java.base/java.io=ALL-UNNAMED',
+                '--add-opens', 'java.base/sun.nio.ch=ALL-UNNAMED'
+        )
+    }
+}
+
+asciidoctorj {
+    // Fail on missing includes and broken references instead of silently leaving them out
+    fatalWarnings(missingIncludes())
+}

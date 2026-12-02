@@ -1,0 +1,20 @@
+= Grails Async Mail - Reference Documentation
+Grails Plugin Collective
+:revnumber: {version}
+:api: gapi/grails/plugin/asyncmail
+
+include::introduction.adoc[]
+
+include::installation.adoc[]
+
+include::usage.adoc[]
+
+include::configuration.adoc[]
+
+include::persistence.adoc[]
+
+include::ui.adoc[]
+
+include::upgrading.adoc[]
+
+include::logging.adoc[]
