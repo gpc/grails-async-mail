@@ -424,17 +424,17 @@ class AsyncMailMessageBuilder {
 
     @SuppressWarnings(['unused', 'GrMethodMayBeStatic'])
     MailMessage finishMessage() {
-        throw new UnsupportedOperationException("You are using the Grails Asynchronous Mail plug-in which doesn't support some methods.")
+        throw new UnsupportedOperationException("You are using the Grails Async Mail plugin, which doesn't support some methods.")
     }
 
     @SuppressWarnings(['unused', 'GrMethodMayBeStatic'])
     MailMessage sendMessage(ExecutorService executorService) {
-        throw new UnsupportedOperationException("You are using the Grails Asynchronous Mail plug-in which doesn't support some methods.")
+        throw new UnsupportedOperationException("You are using the Grails Async Mail plugin, which doesn't support some methods.")
     }
 
     @SuppressWarnings(['unused', 'GrMethodMayBeStatic'])
     MailSender getMailSender(){
-        throw new UnsupportedOperationException("You are using the Grails Asynchronous Mail plug-in which doesn't support some methods.")
+        throw new UnsupportedOperationException("You are using the Grails Async Mail plugin, which doesn't support some methods.")
     }
 
     AsyncMailMessage getMessage() { message }

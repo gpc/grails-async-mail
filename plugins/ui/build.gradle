@@ -11,7 +11,7 @@ grailsPublish {
     title = 'Grails Async Mail UI Plugin'
     desc = 'Provides a Grails UI for the Grails Async Mail Plugin.'
     license.name = 'Apache-2.0'
-    githubSlug = 'gpc/grails-asynchronous-mail'
+    githubSlug = 'gpc/grails-async-mail'
     developers = [
         matrei: 'Mattias Reichel',
     ]

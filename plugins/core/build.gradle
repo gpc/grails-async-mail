@@ -4,10 +4,10 @@ plugins {
 }
 
 grailsPublish {
-    title = 'Grails Asynchronous Mail Plugin'
+    title = 'Grails Async Mail Plugin'
     desc = 'Provides asynchronous mail sending capabilities for Grails applications.'
     license.name = 'Apache-2.0'
-    githubSlug = 'gpc/grails-asynchronous-mail'
+    githubSlug = 'gpc/grails-async-mail'
     developers = [
             kefirfromperm: 'Vitalii Samolovskikh',
             stokito: 'Sergey Ponomarev',

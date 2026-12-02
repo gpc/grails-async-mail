@@ -1,6 +1,6 @@
 # 🧩 Grails Async Mail Plugin
 
-[![Build](https://github.com/gpc/grails-asynchronous-mail/actions/workflows/build.yml/badge.svg?event=push)](https://github.com/gpc/grails-asynchronous-mail/actions/workflows/build.yml)
+[![Build](https://github.com/gpc/grails-async-mail/actions/workflows/build.yml/badge.svg?event=push)](https://github.com/gpc/grails-async-mail/actions/workflows/build.yml)
 
 ## 📜 Description
 
@@ -15,8 +15,8 @@ The plugin depends on the Grails [Quartz](https://github.com/apache/grails-core/
 
 
 * The plugin in the Grails Plugin Portal: <https://grails.apache.org/plugins/tags/mail.html>
-* The VCS repository (GitHub): <https://github.com/gpc/grails-asynchronous-mail>
-* The issue tracker (GitHub): <https://github.com/gpc/grails-asynchronous-mail/issues>
+* The VCS repository (GitHub): <https://github.com/gpc/grails-async-mail>
+* The issue tracker (GitHub): <https://github.com/gpc/grails-async-mail/issues>
 
 ## 📦 Installation
 
@@ -217,11 +217,11 @@ A recommendation is to create an index on the `async_mail_mess.status` column. I
 
 ## 🐞 Issue tracking
 
-You can report bugs on [GitHub](https://github.com/gpc/grails-asynchronous-mail/issues?state=open).
+You can report bugs on [GitHub](https://github.com/gpc/grails-async-mail/issues?state=open).
 You also can ask questions in the [Grails Community Slack Channels](https://slack.grails.org/).
 Please enable logs and attach them to your issue.
 
 ## 🤝 Contribution
 
 If you want to contribute to the plugin just open a pull request to the repository
-<https://github.com/gpc/grails-asynchronous-mail>.
+<https://github.com/gpc/grails-async-mail>.
