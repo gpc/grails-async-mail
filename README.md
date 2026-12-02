@@ -27,6 +27,7 @@ implementation 'io.github.gpc:grails-async-mail:5.0.0-SNAPSHOT'
 implementation 'io.github.gpc:grails-async-mail-ui:5.0.0-SNAPSHOT'
 ```
 
+Snapshots are published to the Maven Central snapshot repository, `https://central.sonatype.com/repository/maven-snapshots/`, which has to be added to the repositories.
 See the documentation for the versions for earlier Grails versions, and for upgrading from version 4.x.
 
 ## 🚀 Usage

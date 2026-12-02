@@ -40,8 +40,21 @@ To also install the user interface, see <<ui>>.
 [[snapshots]]
 === Snapshot Builds
 
-Snapshot builds of the next version are published to the https://repo.grails.org[Grails Artifactory repository]
-from every change to the main development branch.
+Snapshot builds of the next version are published to the Maven Central snapshot repository
+from every change to the main development branch. To use one, add the repository in `build.gradle`:
+
+[source,groovy]
+----
+repositories {
+    mavenCentral()
+    maven {
+        url = 'https://central.sonatype.com/repository/maven-snapshots/'
+        mavenContent { snapshotsOnly() }
+    }
+}
+----
+
+and depend on the snapshot version, for example `5.0.0-SNAPSHOT`.
 
 [[earlier-versions]]
 === Earlier Versions
