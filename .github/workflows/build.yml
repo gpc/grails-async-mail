@@ -3,11 +3,13 @@ on:
   push:
     branches:
       - master
-      - '[0-9]+.x.x'
+      - '[0-9]+.x'
+      - '[0-9]+.x.x' # the branches of the versions for Grails 6 and earlier
   pull_request:
     branches:
       - master
-      - '[0-9]+.x.x'
+      - '[0-9]+.x'
+      - '[0-9]+.x.x' # the branches of the versions for Grails 6 and earlier
   workflow_dispatch:
 permissions:
   packages: read
