@@ -2,7 +2,7 @@
 
 ## Project shape
 
-- This is a Grails 7 (`grailsVersion` in `gradle.properties`) / Java 17 multi-project build (`settings.gradle`): `plugins/core` is published as `grails-async-mail`, `plugins/ui` as `grails-async-mail-ui`, and `examples/app1` (Hibernate/H2), `examples/app2` (UI plugin, Hibernate/H2, GreenMail) and `examples/app3` (MongoDB) are executable test applications.
+- This is a Grails 7 (`grailsVersion` in `gradle.properties`) / Java 17 multi-project build (`settings.gradle`): `plugins/core` is published as `grails-async-mail`, `plugins/ui` as `grails-async-mail-ui`, and `examples/app1` (Hibernate/H2), `examples/app2` (UI plugin, Hibernate/H2, GreenMail) `examples/app3` (MongoDB) and `examples/app4` (Database Migration Plugin on PostgreSQL and MySQL) are executable test applications.
 - The core plugin persists mail as GORM domain objects and sends it later through Quartz; it depends on Grails Mail, Quartz, async and only the provider-neutral GORM API (`grails-datamapping-core`): the application supplies Hibernate 5 or MongoDB, and `async.mail.persistence-provider: mongodb` switches the MongoDB-specific query/update branches. Keep core code provider-neutral (no `org.hibernate` imports, no HQL outside the Hibernate branches). The UI plugin depends on core and adds GSP/assets plus message-management screens.
 
 ## Runtime flow
@@ -31,7 +31,7 @@
 
 - Use the checked-in wrapper from the repository root; Java 17 is required. Inspect tasks with `./gradlew tasks --all`.
 - Run unit tests with `./gradlew test` or target a module: `./gradlew :grails-async-mail:test`.
-- Run integration tests with `./gradlew integrationTest`, or the database-backed core example tests with `./gradlew :example-app1:integrationTest`; `./gradlew :example-app2:integrationTest` drives the UI plugin over HTTP against GreenMail; `./gradlew :example-app3:integrationTest` runs against MongoDB started by `grails-testing-support-mongodb` (needs Docker, or uses a MongoDB already running on `localhost:27017`).
+- Run integration tests with `./gradlew integrationTest`, or the database-backed core example tests with `./gradlew :example-app1:integrationTest`; `./gradlew :example-app2:integrationTest` drives the UI plugin over HTTP against GreenMail; `./gradlew :example-app3:integrationTest` runs against MongoDB started by `grails-testing-support-mongodb` (needs Docker, or uses a MongoDB already running on `localhost:27017`). `./gradlew :example-app4:check` runs the Liquibase change logs of the plugin against PostgreSQL and MySQL from Testcontainers in several scenarios: upgrading databases of earlier versions (`src/main/resources/legacy-*.sql`), an empty database, and a 4.x database upgraded by `dbCreate: update`; each validates the schema with Hibernate's `SchemaValidator` (see `examples/app4/README.md`).
 - Build/check everything with `./gradlew build` or `./gradlew check`; compile/package a plugin with `./gradlew :grails-async-mail:assemble` or `:grails-async-mail-ui:assemble`.
 - Run an example app using `./gradlew :example-app1:bootRun` or `./gradlew :example-app2:bootRun`. Test reports are under `build/reports/tests` and XML results under `build/test-results`.
 - For scheduler/queue issues, enable TRACE for `grails.plugin.asyncmail` and its `grails.app.jobs...`/`grails.app.services...` categories as shown in `README.md`; Quartz logs use `grails.plugins.quartz`.
@@ -46,3 +46,10 @@
 
 - The pre 5.0.0 `AsynchronousMail*` names of the public API are kept as `@Deprecated(since = '5.0.0', forRemoval = true)` subclasses or delegates (`AsynchronousMailService`, `AsynchronousMailMessageBuilder`, `AsynchronousMailMessageBuilderFactory`, `AsynchronousMailConfigService`, `grails.plugin.asyncmail.Validator`). The auto-configuration creates the service and factory beans as the deprecated subclasses so that both the old and new types can be injected; places to change in 6.0.0 are marked `TODO 6.0.0`.
 - Don't add new behaviour to the deprecated classes; add it to the `AsyncMail*` classes.
+
+## Database migrations
+
+- The Liquibase change logs are in `plugins/core/src/main/resources/grails-async-mail/migrations` and use the Grails Groovy DSL, which requires `databaseChangeLog = { ... }`. `001` is the 4.x schema as Hibernate creates it, followed by change sets that bring the schemas of versions 1.0 to 3.1.1 up to it; later files contain the changes of each version.
+- Guard every change set with a precondition (`onFail: 'MARK_RAN'`), so that the change logs work for databases created by Hibernate or by the application's own change log. New columns on existing tables must be nullable, because existing rows have no value and `dbCreate: update` can't add a `NOT NULL` column to them.
+- Use the column type properties of `changelog.groovy` (`asyncMailBlobType`, `asyncMailDateTimeType`, `asyncMailBooleanType`) instead of `BLOB`, `TIMESTAMP` and `BOOLEAN`: Liquibase maps those to types that don't match Hibernate on PostgreSQL or MySQL (and MySQL's `TIMESTAMP` can't store the year 3000 used as the default end date).
+- When the mapping of a domain class changes, add a change set and run `./gradlew :example-app4:check`.

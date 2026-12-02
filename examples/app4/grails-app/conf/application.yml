@@ -1,0 +1,31 @@
+---
+grails:
+    profile: web
+    codegen:
+        defaultPackage: app4
+    plugin:
+        databasemigration:
+            updateOnStart: true
+            updateOnStartFileName: changelog.groovy
+info:
+    app:
+        name: '@info.app.name@'
+        version: '@info.app.version@'
+        grailsVersion: '@info.app.grailsVersion@'
+spring:
+    main:
+        banner-mode: "off"
+    groovy:
+        template:
+            check-template-location: false
+dataSource:
+    pooled: true
+    dbCreate: none
+    driverClassName: org.testcontainers.jdbc.ContainerDatabaseDriver
+    # PostgreSQL in a container, initialized with the schema and messages of version 3.0 of
+    # the plugin (also used by 4.x). The changelog upgrades it on startup.
+    url: jdbc:tc:postgresql:17-alpine:///app4?TC_INITSCRIPT=legacy-3.0-postgresql.sql&TC_DAEMON=true
+async:
+    mail:
+        # The integration tests process the messages themselves
+        disable: true

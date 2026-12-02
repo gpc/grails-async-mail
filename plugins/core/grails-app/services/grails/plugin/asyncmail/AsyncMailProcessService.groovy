@@ -100,6 +100,7 @@ class AsyncMailProcessService {
         if (message.hasCreatedStatus() || canAttempt) {
             message.lastAttemptDate = now
             message.attemptsCount++
+            message.assignMessageKeyIfMissing()
 
             // Guarantee that e-mail can't be sent more than once
             message.status = MessageStatus.ERROR

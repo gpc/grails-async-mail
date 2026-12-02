@@ -136,13 +136,26 @@ class AsyncMailMessage implements Serializable {
 
     /** A message has many logs */
     List<SendAttempt> getSendAttempts() {
-        SendAttempt.findAllByMessageKey(
+        if (!messageKey) {
+            return []
+        }
+        return SendAttempt.findAllByMessageKey(
                 messageKey,
                 [
                         sort: 'attemptNo',
                         order: 'asc'
                 ]
         )
+    }
+
+    /**
+     * Messages created before 5.0.0 have no key. They get one when they are
+     * processed, so that their send attempts can be recorded.
+     */
+    void assignMessageKeyIfMissing() {
+        if (!messageKey) {
+            messageKey = UUID.randomUUID().toString()
+        }
     }
 
     static mapping = {
@@ -198,7 +211,8 @@ class AsyncMailMessage implements Serializable {
             return value == null || Validator.isMailbox(value)
         }
 
-        messageKey(maxSize: 36)
+        // Nullable as messages created before 5.0.0 have no key, see assignMessageKeyIfMissing()
+        messageKey(nullable: true, maxSize: 36)
 
         // Message fields
         from(nullable: true, maxSize: MAX_EMAIL_ADDR_SIZE, validator: mailboxValidator)

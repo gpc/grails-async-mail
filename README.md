@@ -194,9 +194,29 @@ administrators can reach them. The plugin doesn't add any access control or CSRF
   * The internal services are now `AsyncMailPersistenceService`, `AsyncMailProcessService` and `AsyncMailSendService`,
     and the send job is now `MailJob`.
   * The plugin name, used in `dependsOn` and `loadAfter` of other plugins, is now `asyncMail`.
-* The `async_mail_mess` table has a new `message_key` column and send attempts are stored in the new `async_mail_log`
-  table. Liquibase change logs for the [Database Migration Plugin](https://github.com/apache/grails-core/tree/7.0.x/grails-data-hibernate5/dbmigration)
-  are included under `grails-async-mail/migrations`.
+* The `async_mail_mess` table has a new `message_key` column, send attempts are stored in the new `async_mail_log`
+  table, and there is a new index on `async_mail_mess.status`. Messages created by 4.x get their key when they are
+  processed. To update the database:
+  * With `dbCreate: update`, Hibernate adds the column and the table.
+  * With the [Database Migration Plugin](https://github.com/apache/grails-core/tree/7.0.x/grails-data-hibernate5/dbmigration),
+    include the change log of the plugin at the end of your change log:
+
+    ```groovy
+    databaseChangeLog = {
+        // ... your own change sets and includes
+        include(file: 'grails-async-mail/migrations/changelog.groovy')
+    }
+    ```
+
+    It only creates what is missing, so it sets up an empty database, skips the tables that your own change log
+    already created, and upgrades a database of any earlier version since 1.0, including the columns that versions
+    before 4.x didn't have. The change logs are tested with PostgreSQL and MySQL.
+* Databases created by version 2.0.0 to 2.0.2 or 3.0.0 to 3.1.1 have the `alternative` column as `varchar(255)`, so
+  the text alternative of an HTML message can't be longer than 255 characters, also with 4.x. The change log of the
+  plugin changes the column to a text column (except on Oracle), but Hibernate's `dbCreate: update` doesn't change
+  existing columns, so change it yourself, for example on PostgreSQL with
+  `ALTER TABLE async_mail_mess ALTER COLUMN alternative TYPE text` or on MySQL with
+  `ALTER TABLE async_mail_mess MODIFY alternative LONGTEXT`.
 
 ## 📝 Logging
 

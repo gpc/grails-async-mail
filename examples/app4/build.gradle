@@ -1,0 +1,102 @@
+plugins {
+    id 'build.config.example-app'
+}
+
+dependencies {
+
+    implementation project(':grails-async-mail')
+
+    console 'org.apache.grails:grails-console'
+    profile 'org.apache.grails.profiles:web'
+
+    implementation 'org.apache.grails:grails-core'
+    implementation 'org.apache.grails:grails-data-hibernate5'
+    implementation 'org.apache.grails:grails-data-hibernate5-dbmigration'
+    implementation 'org.apache.grails:grails-databinding'
+    implementation 'org.apache.grails:grails-gsp'
+    implementation 'org.apache.grails:grails-services'
+    implementation 'org.apache.grails:grails-url-mappings'
+    implementation 'org.apache.grails:grails-web-boot'
+
+    implementation 'org.springframework.boot:spring-boot-autoconfigure'
+    implementation 'org.springframework.boot:spring-boot-starter'
+    implementation 'org.springframework.boot:spring-boot-starter-logging'
+    implementation 'org.springframework.boot:spring-boot-starter-tomcat'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    runtimeOnly 'cloud.wondrify:asset-pipeline-grails'
+    runtimeOnly 'com.zaxxer:HikariCP'
+    runtimeOnly 'com.mysql:mysql-connector-j'
+    runtimeOnly 'org.fusesource.jansi:jansi'
+    runtimeOnly 'org.postgresql:postgresql'
+
+    testAndDevelopmentOnly 'org.testcontainers:mysql'
+    testAndDevelopmentOnly 'org.testcontainers:postgresql'
+
+    testImplementation 'org.apache.grails:grails-testing-support-datamapping'
+    testImplementation 'org.spockframework:spock-core'
+}
+
+// The integration tests run in these scenarios, each against its own database (see README.md):
+// - upgrade: a database of version 3.0 of the plugin (also used by 4.x), upgraded with the change logs
+// - upgrade from 1.x: a database of version 1.x, upgraded with the change logs
+// - fresh install: an empty database, set up with the change logs
+// - dbCreate update: a database of version 4.x, upgraded by Hibernate (dbCreate: update)
+// The integrationTest task runs the upgrade scenario on PostgreSQL, as configured in application.yml.
+final postgreSql = 'jdbc:tc:postgresql:17-alpine:///app4?TC_DAEMON=true'
+final mySql = 'jdbc:tc:mysql:8.4:///app4?TC_DAEMON=true'
+final scenarios = [
+        integrationTestUpgradeFrom1x: [
+                description: 'a PostgreSQL database of version 1.x upgraded with the change logs',
+                properties: [
+                        'app4.scenario': 'upgradeFrom1x',
+                        'dataSource.url': "${postgreSql}&TC_INITSCRIPT=legacy-1.x-postgresql.sql"
+                ]
+        ],
+        integrationTestFreshInstall: [
+                description: 'an empty PostgreSQL database set up with the change logs',
+                properties: ['app4.scenario': 'freshInstall', 'dataSource.url': postgreSql]
+        ],
+        integrationTestDbCreateUpdate: [
+                description: 'a PostgreSQL database of version 4.x upgraded by Hibernate',
+                properties: [
+                        'app4.scenario': 'dbCreateUpdate',
+                        'dataSource.url': "${postgreSql}&TC_INITSCRIPT=legacy-4.x-postgresql.sql"
+                ]
+        ],
+        integrationTestMySql: [
+                description: 'a MySQL database of version 3.0 upgraded with the change logs',
+                properties: ['app4.database': 'mysql', 'dataSource.url': "${mySql}&TC_INITSCRIPT=legacy-3.0-mysql.sql"]
+        ],
+        integrationTestMySqlFreshInstall: [
+                description: 'an empty MySQL database set up with the change logs',
+                properties: ['app4.database': 'mysql', 'app4.scenario': 'freshInstall', 'dataSource.url': mySql]
+        ],
+        integrationTestMySqlDbCreateUpdate: [
+                description: 'a MySQL database of version 4.x upgraded by Hibernate',
+                properties: [
+                        'app4.database': 'mysql',
+                        'app4.scenario': 'dbCreateUpdate',
+                        'dataSource.url': "${mySql}&TC_INITSCRIPT=legacy-4.x-mysql.sql"
+                ]
+        ]
+]
+scenarios.each { String name, Map<String, Object> scenario ->
+    final scenarioTask = tasks.register(name, Test) {
+        final integrationTest = tasks.named('integrationTest', Test).get()
+        description = "Runs the integration tests against ${scenario.description}."
+        group = 'verification'
+        testClassesDirs = integrationTest.testClassesDirs
+        classpath = integrationTest.classpath
+        systemProperties(integrationTest.systemProperties)
+        systemProperties(scenario.properties as Map<String, ?>)
+        if (scenario.properties['app4.scenario'] == 'dbCreateUpdate') {
+            systemProperty('dataSource.dbCreate', 'update')
+            systemProperty('grails.plugin.databasemigration.updateOnStart', 'false')
+        }
+        shouldRunAfter(integrationTest)
+    }
+    tasks.named('check') {
+        dependsOn(scenarioTask)
+    }
+}
