@@ -2,8 +2,8 @@
 
 ## Project shape
 
-- This is a Grails 7 (`grailsVersion` in `gradle.properties`) / Java 17 multi-project build (`settings.gradle`): `plugins/core` is published as `grails-async-mail`, `plugins/ui` as `grails-async-mail-ui`, and `examples/app1`/`examples/app2` are executable test applications.
-- The core plugin persists mail as GORM domain objects and sends it later through Quartz; it depends on Grails Mail, Quartz, async, and a persistence provider (Hibernate 5 by default, MongoDB supported). The UI plugin depends on core and adds GSP/assets plus message-management screens.
+- This is a Grails 7 (`grailsVersion` in `gradle.properties`) / Java 17 multi-project build (`settings.gradle`): `plugins/core` is published as `grails-async-mail`, `plugins/ui` as `grails-async-mail-ui`, and `examples/app1` (Hibernate/H2), `examples/app2` (UI plugin, Hibernate/H2, GreenMail) and `examples/app3` (MongoDB) are executable test applications.
+- The core plugin persists mail as GORM domain objects and sends it later through Quartz; it depends on Grails Mail, Quartz, async and only the provider-neutral GORM API (`grails-datamapping-core`): the application supplies Hibernate 5 or MongoDB, and `async.mail.persistence-provider: mongodb` switches the MongoDB-specific query/update branches. Keep core code provider-neutral (no `org.hibernate` imports, no HQL outside the Hibernate branches). The UI plugin depends on core and adds GSP/assets plus message-management screens.
 
 ## Runtime flow
 
@@ -31,7 +31,7 @@
 
 - Use the checked-in wrapper from the repository root; Java 17 is required. Inspect tasks with `./gradlew tasks --all`.
 - Run unit tests with `./gradlew test` or target a module: `./gradlew :grails-async-mail:test`.
-- Run integration tests with `./gradlew integrationTest`, or the database-backed core example tests with `./gradlew :example-app1:integrationTest`; `./gradlew :example-app2:integrationTest` drives the UI plugin over HTTP against GreenMail.
+- Run integration tests with `./gradlew integrationTest`, or the database-backed core example tests with `./gradlew :example-app1:integrationTest`; `./gradlew :example-app2:integrationTest` drives the UI plugin over HTTP against GreenMail; `./gradlew :example-app3:integrationTest` runs against MongoDB started by `grails-testing-support-mongodb` (needs Docker, or uses a MongoDB already running on `localhost:27017`).
 - Build/check everything with `./gradlew build` or `./gradlew check`; compile/package a plugin with `./gradlew :grails-async-mail:assemble` or `:grails-async-mail-ui:assemble`.
 - Run an example app using `./gradlew :example-app1:bootRun` or `./gradlew :example-app2:bootRun`. Test reports are under `build/reports/tests` and XML results under `build/test-results`.
 - For scheduler/queue issues, enable TRACE for `grails.plugin.asyncmail` and its `grails.app.jobs...`/`grails.app.services...` categories as shown in `README.md`; Quartz logs use `grails.plugins.quartz`.
@@ -40,7 +40,7 @@
 
 - Core unit specs are Spock/Groovy under `plugins/core/src/test/groovy`; persistence and service integration coverage is in `examples/app1/src/integration-test/groovy` using H2/GreenMail-style application fixtures. Keep changes aligned with existing `*Spec.groovy` naming and package paths.
 - Preserve `@CompileStatic`/`@GrailsCompileStatic`, constructor injection, GORM transaction annotations, and the existing closure DSL rather than introducing a separate API style.
-- When changing message lifecycle, persistence queries, retry behavior, or configuration binding, update both the focused core spec and the relevant `example-app1` integration spec; verify MongoDB branches when touching provider-specific code.
+- When changing message lifecycle, persistence queries, retry behavior, or configuration binding, update both the focused core spec and the relevant `example-app1` integration spec; verify MongoDB branches in the `example-app3` integration specs when touching persistence code. With MongoDB, transactions don't isolate tests (those specs empty the collections in `setup()`) and orphaned associations aren't deleted automatically.
 
 ## Backwards compatibility
 

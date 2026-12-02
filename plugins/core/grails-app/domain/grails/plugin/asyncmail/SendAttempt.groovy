@@ -11,7 +11,7 @@ import grails.compiler.GrailsCompileStatic
 @GrailsCompileStatic
 class SendAttempt {
 
-    UUID messageKey
+    String messageKey
 
     Integer attemptNo = 0
     Date dateCreated
@@ -20,7 +20,7 @@ class SendAttempt {
     String transportSessionId
 
     static constraints = {
-        messageKey(nullable: false)
+        messageKey(nullable: false, maxSize: 36)
         attemptNo(nullable: false, min: 0)
         smtpTranscript(nullable: true, maxSize: 1024 * 1024) // 1MB
         transportSessionId(nullable: true, maxSize: 255)
@@ -30,8 +30,7 @@ class SendAttempt {
         table('async_mail_log')
         version(false)
 
-        messageKey(column: 'message_key', type: 'uuid-char')
-        messageKey(index: 'idx_async_mail_msg_log_msg_key')
+        messageKey(column: 'message_key', index: 'idx_async_mail_msg_log_msg_key')
         smtpTranscript(type: 'text')
     }
 }

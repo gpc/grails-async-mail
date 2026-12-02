@@ -33,7 +33,11 @@ class AsyncMailMessage implements Serializable {
     /** Id. Need to be declared explicitly for proper @ToString output */
     Long id
 
-    UUID messageKey = UUID.randomUUID()
+    /**
+     * Links the message to its {@link SendAttempt}s. A UUID string, so that it can be
+     * queried in the same way with every persistence provider.
+     */
+    String messageKey = UUID.randomUUID().toString()
 
     // !!! Message fields !!!
     // Sender attributes
@@ -143,7 +147,7 @@ class AsyncMailMessage implements Serializable {
 
     static mapping = {
         table('async_mail_mess')
-        messageKey(column: 'message_key', type: 'uuid-char')
+        messageKey(column: 'message_key')
         from(column: 'from_column')
         to(
                 indexColumn: 'to_idx',
@@ -193,6 +197,8 @@ class AsyncMailMessage implements Serializable {
         def mailboxValidator = { String value ->
             return value == null || Validator.isMailbox(value)
         }
+
+        messageKey(maxSize: 36)
 
         // Message fields
         from(nullable: true, maxSize: MAX_EMAIL_ADDR_SIZE, validator: mailboxValidator)

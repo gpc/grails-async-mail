@@ -30,6 +30,10 @@ implementation 'io.github.gpc:grails-async-mail:5.0.0-SNAPSHOT'
 implementation 'io.github.gpc:grails-async-mail-ui:5.0.0-SNAPSHOT'
 ```
 
+The messages are stored with the GORM implementation of your application, Hibernate 5
+(`org.apache.grails:grails-data-hibernate5`) or MongoDB (`org.apache.grails:grails-data-mongodb`).
+With MongoDB, also set `async.mail.persistence-provider: mongodb`.
+
 For Grails 6
 ```groovy
 implementation 'io.github.gpc:asynchronous-mail:4.0.0'
@@ -161,6 +165,8 @@ administrators can reach them. The plugin doesn't add any access control or CSRF
 
 * The artifact is now `io.github.gpc:grails-async-mail`. The UI that was generated with
   `create-asynchronous-mail-controller` is replaced by the `grails-async-mail-ui` plugin.
+* The plugin no longer brings in Hibernate 5. Your application has to depend on a GORM implementation itself, as Grails
+  applications normally do (see Installation).
 * The plugin now depends on the Grails Mail and Quartz plugins that are released with Grails,
   `org.apache.grails:grails-mail` and `org.apache.grails:grails-quartz`. If your application declares
   `org.grails.plugins:grails-mail` or an older `grails-quartz` itself, remove it or change it to the

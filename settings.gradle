@@ -14,5 +14,7 @@ project(':plugin-ui').with {
 
 include('example-app1')
 include('example-app2')
+include('example-app3')
 project(':example-app1').projectDir = file('examples/app1')
 project(':example-app2').projectDir = file('examples/app2')
+project(':example-app3').projectDir = file('examples/app3')

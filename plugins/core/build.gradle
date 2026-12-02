@@ -46,14 +46,13 @@ dependencies {
     implementation 'org.apache.grails:grails-async'
     implementation 'org.apache.grails:grails-cache'
     implementation 'org.apache.grails:grails-gsp'
-    implementation 'org.apache.grails:grails-data-hibernate5'
+    implementation 'org.apache.grails.data:grails-datamapping-core' // The application provides the GORM implementation
     implementation "org.apache.grails:grails-quartz:$grailsVersion" // Not managed by the Grails BOM
     implementation 'org.springframework:spring-context-support', {
         // impl: MailMessage
     }
 
-    testRuntimeOnly 'com.h2database:h2'
-    testRuntimeOnly 'com.zaxxer:HikariCP'
+    testRuntimeOnly 'net.bytebuddy:byte-buddy' // Needed by Spock to mock classes
     testRuntimeOnly 'org.slf4j:slf4j-nop' // Get rid of warning about missing slf4j implementation during test task
 
     testImplementation 'org.apache.grails:grails-testing-support-datamapping'

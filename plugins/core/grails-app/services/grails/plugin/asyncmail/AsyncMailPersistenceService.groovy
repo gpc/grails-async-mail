@@ -3,9 +3,9 @@ package grails.plugin.asyncmail
 import groovy.transform.CompileStatic
 import groovy.util.logging.Slf4j
 
-import org.hibernate.Session
-
 import org.springframework.beans.factory.annotation.Autowired
+
+import org.grails.datastore.mapping.core.Session
 
 import grails.gorm.DetachedCriteria
 import grails.gorm.transactions.ReadOnly
@@ -49,9 +49,15 @@ class AsyncMailPersistenceService {
         message.delete(flush: flush)
     }
 
+    /**
+     * Delete the attachments of a message. They are deleted explicitly
+     * because not every persistence provider deletes orphaned associations.
+     */
     @Transactional
     void deleteAttachments(AsyncMailMessage message, boolean flush) {
-        message.attachments.clear()
+        final attachments = new ArrayList<AsyncMailAttachment>(message.attachments ?: [])
+        message.attachments?.clear()
+        attachments*.delete()
         message.save(flush: flush)
     }
 
@@ -67,8 +73,8 @@ class AsyncMailPersistenceService {
 
     @ReadOnly
     List<Long> findSendableMessageIds() {
-        new DetachedCriteria(AsyncMailMessage).build {
-            def now = new Date()
+        final sendable = new DetachedCriteria<AsyncMailMessage>(AsyncMailMessage).build {
+            final now = new Date()
             lt('beginDate', now)
             gt('endDate', now)
             or {
@@ -79,12 +85,13 @@ class AsyncMailPersistenceService {
             order('endDate', 'asc')
             order('attemptsCount', 'asc')
             order('beginDate', 'asc')
-        }.projections {
-            if (config.mongo) {
-                id()
-            } else {
-                property('id')
-            }
+        }
+        if (config.mongo) {
+            // MongoDB doesn't keep the order of the results in an id projection
+            return sendable.list(max: config.messagesAtOnce)*.id as List<Long>
+        }
+        return sendable.projections {
+            property('id')
         }.list(max: config.messagesAtOnce) as List<Long>
     }
 
@@ -119,7 +126,7 @@ class AsyncMailPersistenceService {
 
     @Transactional
     void flush() {
-        AsyncMailMessage.withSession { Session session ->
+        AsyncMailMessage.withDatastoreSession { Session session ->
             session.flush()
         }
     }

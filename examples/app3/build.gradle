@@ -1,0 +1,34 @@
+plugins {
+    id 'build.config.example-app'
+}
+
+dependencies {
+
+    implementation project(':grails-async-mail')
+
+    console 'org.apache.grails:grails-console'
+    profile 'org.apache.grails.profiles:web'
+
+    implementation 'org.apache.grails:grails-core'
+    implementation 'org.apache.grails:grails-data-mongodb'
+    implementation 'org.apache.grails:grails-databinding'
+    implementation 'org.apache.grails:grails-gsp'
+    implementation 'org.apache.grails:grails-services'
+    implementation 'org.apache.grails:grails-url-mappings'
+    implementation 'org.apache.grails:grails-web-boot'
+
+    implementation 'org.springframework.boot:spring-boot-autoconfigure'
+    implementation 'org.springframework.boot:spring-boot-starter'
+    implementation 'org.springframework.boot:spring-boot-starter-logging'
+    implementation 'org.springframework.boot:spring-boot-starter-tomcat'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    runtimeOnly 'cloud.wondrify:asset-pipeline-grails'
+    runtimeOnly 'org.fusesource.jansi:jansi'
+
+    testImplementation 'org.apache.grails:grails-testing-support-datamapping'
+    testImplementation 'org.spockframework:spock-core'
+
+    integrationTestImplementation 'org.apache.grails.testing:grails-testing-support-mongodb'
+    integrationTestRuntimeOnly 'net.bytebuddy:byte-buddy' // Needed by Spock to mock classes
+}

@@ -1,0 +1,29 @@
+---
+grails:
+    profile: web
+    codegen:
+        defaultPackage: app3
+    mongodb:
+        # In the integration tests, grails-testing-support-mongodb starts MongoDB
+        # in a container and replaces this URL
+        url: mongodb://localhost:27017/app3
+info:
+    app:
+        name: '@info.app.name@'
+        version: '@info.app.version@'
+        grailsVersion: '@info.app.grailsVersion@'
+spring:
+    main:
+        banner-mode: "off"
+    groovy:
+        template:
+            check-template-location: false
+async:
+    mail:
+        persistence-provider: mongodb
+environments:
+    test:
+        async:
+            mail:
+                # The integration tests process the messages themselves
+                disable: true
