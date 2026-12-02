@@ -44,7 +44,8 @@ between text and HTML by the rendered view. A message with both `html` and `text
 alternative.
 
 | `locale`
-| The locale used to render a view.
+| The locale used to render a view, as a `Locale` or a string like `en_US` or `en-US`. Call it before the method that
+renders the view.
 
 | `headers`
 | Additional headers, as a map.

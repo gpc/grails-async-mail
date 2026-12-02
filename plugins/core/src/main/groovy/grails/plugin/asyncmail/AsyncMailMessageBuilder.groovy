@@ -10,6 +10,7 @@ import org.springframework.core.io.InputStreamSource
 import org.springframework.mail.MailMessage
 import org.springframework.mail.MailSender
 import org.springframework.util.Assert
+import org.springframework.util.StringUtils
 
 import jakarta.activation.FileTypeMap
 import java.util.concurrent.ExecutorService
@@ -326,7 +327,8 @@ class AsyncMailMessageBuilder {
     @SuppressWarnings('unused')
     void locale(String localeStr) {
         Assert.hasText(localeStr, "Locale can't be null or empty.")
-        locale(new Locale(localeStr.split('_', 3).toArrayString()))
+        // Like the Grails Mail plugin: en_US, en_us and language tags like en-US
+        locale(StringUtils.parseLocale(localeStr))
     }
 
     void locale(Locale locale) {
