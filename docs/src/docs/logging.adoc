@@ -1,16 +1,15 @@
 [[logging]]
 == Logging
 
+The loggers of the plugin are named after its classes, which are all in the package `grails.plugin.asyncmail`.
 To see what the plugin does, enable its logging, for example in `grails-app/conf/application.yml`:
 
 [source,yaml]
 ----
-logging:
-    level:
-        grails.app.jobs.grails.plugin.asyncmail: TRACE
-        grails.app.services.grails.plugin.asyncmail: TRACE
-        grails.plugin.asyncmail: TRACE
-        grails.plugins.quartz: DEBUG
+include::{examples}/app2/grails-app/conf/application.yml[tags=logging]
 ----
+
+To also see what the scheduler of the Grails Quartz plugin does, which runs the jobs of the plugin, add
+`grails.plugins.quartz: DEBUG`.
 
 When you report an issue, please attach these logs.

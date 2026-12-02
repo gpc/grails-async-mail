@@ -34,7 +34,7 @@
 - Run integration tests with `./gradlew integrationTest`, or the database-backed core example tests with `./gradlew :example-app1:integrationTest`; `./gradlew :example-app2:integrationTest` drives the UI plugin over HTTP against GreenMail; `./gradlew :example-app3:integrationTest` runs against MongoDB started by `grails-testing-support-mongodb` (needs Docker, or uses a MongoDB already running on `localhost:27017`). `./gradlew :example-app4:check` runs the Liquibase change logs of the plugin against PostgreSQL and MySQL from Testcontainers in several scenarios: upgrading databases of earlier versions (`src/main/resources/legacy-*.sql`), an empty database, and a 4.x database upgraded by `dbCreate: update`; each validates the schema with Hibernate's `SchemaValidator` (see `examples/app4/README.md`).
 - Build/check everything with `./gradlew build` or `./gradlew check`; compile/package a plugin with `./gradlew :grails-async-mail:assemble` or `:grails-async-mail-ui:assemble`.
 - Run an example app using `./gradlew :example-app1:bootRun` or `./gradlew :example-app2:bootRun`. Test reports are under `build/reports/tests` and XML results under `build/test-results`.
-- For scheduler/queue issues, enable TRACE for `grails.plugin.asyncmail` and its `grails.app.jobs...`/`grails.app.services...` categories as shown in `README.md`; Quartz logs use `grails.plugins.quartz`.
+- For scheduler/queue issues, enable TRACE for `grails.plugin.asyncmail` (all classes, jobs and services included, use `@Slf4j` loggers named after the class, not the `grails.app.<type>` loggers of old Grails versions) as shown in the logging chapter of the documentation; Quartz logs use `grails.plugins.quartz`.
 
 ## Testing conventions
 

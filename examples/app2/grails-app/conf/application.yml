@@ -16,9 +16,11 @@ async:
       url-base: /admin/mail
 # end::ui_url_base[]
 ---
+# tag::logging[]
 logging:
     level:
         grails.plugin.asyncmail: trace
+# end::logging[]
 grails:
     profile: web
     codegen:
