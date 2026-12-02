@@ -1,5 +1,9 @@
 name-template: $RESOLVED_VERSION
 tag-template: v$RESOLVED_VERSION
+# The version comes from gradle.properties of the branch (see release-notes.yml). Each branch has
+# its own draft, with the changes since the last release of the branch, milestones included.
+filter-by-commitish: true
+include-pre-releases: true
 categories:
   - title: 🚀 Features
     labels:
