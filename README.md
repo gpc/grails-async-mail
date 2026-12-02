@@ -4,17 +4,17 @@
 
 ## 📜 Description
 
-Grails Asynchronous Mail is a plugin for sending email messages asynchronously. It persists email messages to the
+Grails Async Mail is a plugin for sending email messages asynchronously. It persists email messages to the
 database with Grails domain classes and sends them by a scheduled Quartz job. Mail is sent on a different thread, with
-the `sendAsynchronousMail` (or `sendMail`) method returning instantly, is not waiting for the mail to be actually sent. If
+the `sendMail` (or `sendAsyncMail`) method returning instantly, is not waiting for the mail to be actually sent. If
 the SMTP server isn't available, or other errors occur, the plugin can be set to retry later.
 
-The plugin depends on the Grails [Quartz](https://github.com/apache/grails-core/tree/7.0.x/grails-quartz) and [Mail](https://github.com/apache/grails-core/tree/7.0.x/grails-mail) plugins. You also need a persistence provider plugin, [hibernate5](https://github.com/grails/gorm-hibernate5) (or the appropriate version of hibernate for previous grails versions) and [mongodb](https://github.com/grails/gorm-mongodb) are supported.
+The plugin depends on the Grails [Quartz](https://github.com/apache/grails-core/tree/7.0.x/grails-quartz) and [Mail](https://github.com/apache/grails-core/tree/7.0.x/grails-mail) plugins. You also need a persistence provider plugin, [hibernate5](https://github.com/apache/grails-core/tree/7.0.x/grails-data-hibernate5) (or the appropriate version of hibernate for previous Grails versions) and [mongodb](https://github.com/apache/grails-core/tree/7.0.x/grails-data-mongodb) are supported.
 
 ## 🔗 Links
 
 
-* The plugin page: <https://plugins.grails.org/plugin/grails/asynchronous-mail>
+* The plugin in the Grails Plugin Portal: <https://grails.apache.org/plugins/tags/mail.html>
 * The VCS repository (GitHub): <https://github.com/gpc/grails-asynchronous-mail>
 * The issue tracker (GitHub): <https://github.com/gpc/grails-asynchronous-mail/issues>
 
@@ -99,12 +99,12 @@ async:
 
 Durations accept the Spring Boot formats, such as `500ms`, `30s`, `5m` or a plain number of milliseconds.
 
-Configure the [Mail Plugin](https://github.com/apache/grails-core/tree/7.0.x/grails-mail). The Asynchronous Mail Plugin
-uses the Mail Plugin for sending messages to the SMTP server.
+Configure the [Mail Plugin](https://github.com/apache/grails-core/tree/7.0.x/grails-mail). The Async Mail Plugin uses
+the Mail Plugin for sending messages to the SMTP server.
 
 ## 📖 Usage
 
-Inject `AsyncMailService` (bean names `asyncMailService` and `asynchronousMailService`) into your class:
+Inject `AsyncMailService` (bean name `asyncMailService`) into your class:
 
 ```groovy
 import grails.plugin.asyncmail.AsyncMailService
@@ -155,7 +155,7 @@ async-mail-ui:
 
 The pages show message content and recipients and let users change and delete messages, so make sure that only
 administrators can reach them. The plugin doesn't add any access control or CSRF protection by itself; use for example
-[Spring Security](https://github.com/apache/grails-spring-security) to secure the URLs.
+[Spring Security](https://github.com/apache/grails-core/tree/7.0.x/grails-spring-security) to secure the URLs.
 
 ## ⬆️ Upgrading from 4.x
 
@@ -189,7 +189,7 @@ administrators can reach them. The plugin doesn't add any access control or CSRF
     and the send job is now `MailJob`.
   * The plugin name, used in `dependsOn` and `loadAfter` of other plugins, is now `asyncMail`.
 * The `async_mail_mess` table has a new `message_key` column and send attempts are stored in the new `async_mail_log`
-  table. Liquibase change logs for the [Database Migration Plugin](https://github.com/apache/grails-database-migration)
+  table. Liquibase change logs for the [Database Migration Plugin](https://github.com/apache/grails-core/tree/7.0.x/grails-data-hibernate5/dbmigration)
   are included under `grails-async-mail/migrations`.
 
 ## 📝 Logging
@@ -214,8 +214,6 @@ A recommendation is to create an index on the `async_mail_mess.status` column. I
 You can report bugs on [GitHub](https://github.com/gpc/grails-asynchronous-mail/issues?state=open).
 You also can ask questions in the [Grails Community Slack Channels](https://slack.grails.org/).
 Please enable logs and attach them to your issue.
-
-Please review this project at [OpenHUB](https://www.openhub.net/p/grails-asynchronous-mail).
 
 ## 🤝 Contribution
 
