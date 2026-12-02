@@ -19,6 +19,9 @@ class MailController extends PluginController {
     static final defaultAction = 'index'
     static final allowedMethods = [update: 'POST', abort: 'POST', delete: 'POST']
 
+    /** The statuses that the edit form can set */
+    private static final List<MessageStatus> EDITABLE_STATUSES = [MessageStatus.CREATED, MessageStatus.ABORT]
+
     private static final List<String> SORTABLE_PROPERTIES = [
             'id',
             'subject',
@@ -83,7 +86,7 @@ class MailController extends PluginController {
      * Edit message data.
      */
     def edit() {
-        withMessage { AsyncMailMessage message ->
+        withQueuedMessage { AsyncMailMessage message ->
             render(
                     view: view('edit'),
                     model: [message: message]
@@ -95,7 +98,7 @@ class MailController extends PluginController {
      * Update message.
      */
     def update() {
-        withMessage { AsyncMailMessage message ->
+        withQueuedMessage { AsyncMailMessage message ->
             bindData(
                     message,
                     params,
@@ -111,6 +114,14 @@ class MailController extends PluginController {
                              ]
                     ]
             )
+            if (!(message.status in EDITABLE_STATUSES)) {
+                message.errors.rejectValue(
+                        'status',
+                        'asyncMailUI.status.notEditable',
+                        [message.status].toArray(),
+                        'The status can not be set to {0}.'
+                )
+            }
             message.attemptsCount = 0
             if (!message.hasErrors() && persistenceService.save(message, true, false)) {
                 flash.message = i18n(
@@ -185,6 +196,25 @@ class MailController extends PluginController {
                 flash.error = true
                 redirect(action: 'show', id: message.id)
             }
+        }
+    }
+
+    /**
+     * Only queued messages can be edited, so that messages that were sent,
+     * failed or expired are not queued again by accident.
+     */
+    private withQueuedMessage(Closure cl) {
+        withMessage { AsyncMailMessage message ->
+            if (message.abortable) {
+                return cl(message)
+            }
+            flash.message = i18n(
+                    code: 'asyncMailUI.flash.notEditable',
+                    args: [message.id, message.status],
+                    default: 'Only queued messages can be edited. The message with id [{0}] has the status {1}.'
+            )
+            flash.error = true
+            redirect(action: 'show', id: message.id)
         }
     }
 

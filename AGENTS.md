@@ -3,7 +3,7 @@
 ## Project shape
 
 - This is a Grails 7 (`grailsVersion` in `gradle.properties`) / Java 17 multi-project build (`settings.gradle`): `plugins/core` is published as `grails-async-mail`, `plugins/ui` as `grails-async-mail-ui`, and `examples/app1` (Hibernate/H2), `examples/app2` (UI plugin, Hibernate/H2, GreenMail) `examples/app3` (MongoDB) and `examples/app4` (Database Migration Plugin on PostgreSQL and MySQL) are executable test applications.
-- The core plugin persists mail as GORM domain objects and sends it later through Quartz; it depends on Grails Mail, Quartz, async and only the provider-neutral GORM API (`grails-datamapping-core`): the application supplies Hibernate 5 or MongoDB, and `async.mail.persistence-provider: mongodb` switches the MongoDB-specific query/update branches. Keep core code provider-neutral (no `org.hibernate` imports, no HQL outside the Hibernate branches). The UI plugin depends on core and adds GSP/assets plus message-management screens.
+- The core plugin persists mail as GORM domain objects and sends it later through Quartz; it depends on Grails Mail, Quartz, async and only the provider-neutral GORM API (`grails-datamapping-core`): the application supplies Hibernate 5 or MongoDB, and `async.mail.persistence-provider: mongodb` switches the MongoDB-specific query/update branches. Keep core code provider-neutral (no `org.hibernate` imports, no HQL outside the Hibernate branches). Don't add optional Grails plugins such as `grails-rest-transforms` to the core's compile classpath: their traits are woven into the domain classes, which then fail to load where the plugin is missing (for example when the UI plugin compiles). The UI plugin depends on core and adds GSP/assets plus message-management screens.
 
 ## Runtime flow
 
@@ -18,7 +18,7 @@
 - Message fields, GORM mappings, validation, status helpers: `plugins/core/grails-app/domain/grails/plugin/asyncmail/AsyncMailMessage.groovy`.
 - Builder/closure API: `plugins/core/src/main/groovy/grails/plugin/asyncmail/AsyncMailMessageBuilder.groovy`; sending entry point: `AsyncMailService.groovy`.
 - Query/update and provider-specific behavior: `AsyncMailPersistenceService.groovy`; processing/retry/concurrency: `AsyncMailProcessService.groovy`; SMTP mapping: `AsyncMailSendService.groovy`.
-- Scheduling/bootstrap: `AsyncMailAutoConfiguration.groovy`, `MailJob.groovy`, and `ExpiredMessagesCollectorJob.groovy`. UI routes/views live under `plugins/ui/grails-app`.
+- Scheduling/bootstrap: `AsyncMailAutoConfiguration.groovy`, `MailJob.groovy`, and `ExpiredMessagesCollectorJob.groovy`. UI routes/views live under `plugins/ui/grails-app`; the base URL is `async.mail.ui.url-base` (default `/mail`), and only queued messages (`CREATED`/`ATTEMPTED`) can be edited.
 
 ## Configuration and integration notes
 

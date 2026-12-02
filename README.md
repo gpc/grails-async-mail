@@ -153,8 +153,10 @@ your application.
 The base URL can be changed:
 
 ```yaml
-async-mail-ui:
-  url-base: /admin/mail
+async:
+  mail:
+    ui:
+      url-base: /admin/mail
 ```
 
 The pages show message content and recipients and let users change and delete messages, so make sure that only

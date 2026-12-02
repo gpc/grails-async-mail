@@ -1,8 +1,9 @@
 async:
   mail:
     capture-smtp-transcript: true
-async-mail-ui:
-    url-base: /mail
+    ui:
+      # Not the default /mail, to test the setting
+      url-base: /admin/mail
 grails:
     mail:
         host: 127.0.0.1

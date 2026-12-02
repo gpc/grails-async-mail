@@ -63,8 +63,8 @@
                         <td><span class="badge ${message.status?.toString() == 'SENT' ? 'text-bg-success' : 'text-bg-secondary'}">${fieldValue(bean: message, field: 'status')}</span></td>
                         <td class="text-nowrap">
                             <g:link class="btn btn-sm btn-outline-primary" action="show" id="${message.id}"><g:message code="asyncMailUI.action.show" default="View"/></g:link>
-                            <g:link class="btn btn-sm btn-outline-secondary" action="edit" id="${message.id}"><g:message code="asyncMailUI.action.edit" default="Edit"/></g:link>
                             <g:if test="${message.abortable}">
+                                <g:link class="btn btn-sm btn-outline-secondary" action="edit" id="${message.id}"><g:message code="asyncMailUI.action.edit" default="Edit"/></g:link>
                                 <g:form action="abort" method="post" class="d-inline">
                                     <g:hiddenField name="id" value="${message.id}"/>
                                     <button type="submit" class="btn btn-sm btn-outline-warning" onclick="return confirm('${g.message(code: 'asyncMailUI.confirm.action', default: 'Are you sure?')}');"><g:message code="asyncMailUI.action.abort" default="Abort"/></button>
