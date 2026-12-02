@@ -29,7 +29,7 @@
 
 ## Developer workflow
 
-- Use the checked-in wrapper from the repository root; Java 17 is required. Inspect tasks with `./gradlew tasks --all`.
+- Use the checked-in wrapper from the repository root; Java 17 is required. The GitHub workflows install the JDK version of `.sdkmanrc`, so update it there. Inspect tasks with `./gradlew tasks --all`.
 - Run unit tests with `./gradlew test` or target a module: `./gradlew :grails-async-mail:test`.
 - Run integration tests with `./gradlew integrationTest`, or the database-backed core example tests with `./gradlew :example-app1:integrationTest`; `./gradlew :example-app2:integrationTest` drives the UI plugin over HTTP against GreenMail; `./gradlew :example-app3:integrationTest` runs against MongoDB started by `grails-testing-support-mongodb` (needs Docker, or uses a MongoDB already running on `localhost:27017`). `./gradlew :example-app4:check` runs the Liquibase change logs of the plugin against PostgreSQL and MySQL from Testcontainers in several scenarios: upgrading databases of earlier versions (`src/main/resources/legacy-*.sql`), an empty database, and a 4.x database upgraded by `dbCreate: update`; each validates the schema with Hibernate's `SchemaValidator` (see `examples/app4/README.md`).
 - Build/check everything with `./gradlew build` or `./gradlew check`; compile/package a plugin with `./gradlew :grails-async-mail:assemble` or `:grails-async-mail-ui:assemble`.

@@ -4,8 +4,7 @@ on:
     types: [ published ]
 env:
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-  JAVA_DISTRIBUTION: liberica
-  JAVA_VERSION: '17.0.19' # this must be a specific version for reproducible builds
+  JAVA_DISTRIBUTION: liberica # the Java version is read from .sdkmanrc, a specific version for reproducible builds
   RELEASE_TAG_PREFIX: 'v'
 jobs:
   publish:
@@ -40,11 +39,18 @@ jobs:
       - name: "Ensure source files use common date"
         run: |
           find . -depth \( -type f -o -type d \) -exec touch -d "@${SOURCE_DATE_EPOCH}" {} +
+      - name: "Export .sdkmanrc properties"
+        uses: apache/grails-github-actions/export-gradle-properties@asf
+        with:
+          file: ".sdkmanrc"
+          prefix: "SDKMANRC_"
+      - name: "Determine Java Version"
+        run: echo "SDKMANRC_java=${{ env.SDKMANRC_java }}" | sed 's/-.*//' >> $GITHUB_ENV
       - name: "☕️ Setup JDK"
         uses: actions/setup-java@v6
         with:
           distribution: ${{ env.JAVA_DISTRIBUTION }}
-          java-version: ${{ env.JAVA_VERSION }}
+          java-version: ${{ env.SDKMANRC_java }}
       - name: "🐘 Setup Gradle"
         uses: gradle/actions/setup-gradle@v6
         with:
@@ -107,11 +113,18 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           ref: v${{ needs.publish.outputs.release_version }}
+      - name: "Export .sdkmanrc properties"
+        uses: apache/grails-github-actions/export-gradle-properties@asf
+        with:
+          file: ".sdkmanrc"
+          prefix: "SDKMANRC_"
+      - name: "Determine Java Version"
+        run: echo "SDKMANRC_java=${{ env.SDKMANRC_java }}" | sed 's/-.*//' >> $GITHUB_ENV
       - name: "☕️ Setup JDK"
         uses: actions/setup-java@v6
         with:
           distribution: ${{ env.JAVA_DISTRIBUTION }}
-          java-version: ${{ env.JAVA_VERSION }}
+          java-version: ${{ env.SDKMANRC_java }}
       - name: "🐘 Setup Gradle"
         uses: gradle/actions/setup-gradle@v6
       - name: "📤 Release staging repository"
