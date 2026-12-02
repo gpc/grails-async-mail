@@ -9,7 +9,7 @@ database with Grails domain classes and sends them by a scheduled Quartz job. Ma
 the `sendAsynchronousMail` (or `sendMail`) method returning instantly, is not waiting for the mail to be actually sent. If
 the SMTP server isn't available, or other errors occur, the plugin can be set to retry later.
 
-The plugin depends on the [quartz](https://github.com/grails/grails-quartz) and the [mail](https://github.com/gpc/grails-mail) plugins. You also need a persistence provider plugin, [hibernate5](https://github.com/grails/gorm-hibernate5) (or the appropriate version of hibernate for previous grails versions) and [mongodb](https://github.com/grails/gorm-mongodb) are supported.
+The plugin depends on the Grails [Quartz](https://github.com/apache/grails-core/tree/7.0.x/grails-quartz) and [Mail](https://github.com/apache/grails-core/tree/7.0.x/grails-mail) plugins. You also need a persistence provider plugin, [hibernate5](https://github.com/grails/gorm-hibernate5) (or the appropriate version of hibernate for previous grails versions) and [mongodb](https://github.com/grails/gorm-mongodb) are supported.
 
 ## 🔗 Links
 
@@ -99,8 +99,8 @@ async:
 
 Durations accept the Spring Boot formats, such as `500ms`, `30s`, `5m` or a plain number of milliseconds.
 
-Configure the [Mail Plugin](https://github.com/grails-plugins/grails-mail). The Asynchronous Mail Plugin uses the
-[Mail Plugin](https://github.com/grails-plugins/grails-mail) for sending messages to the SMTP server.
+Configure the [Mail Plugin](https://github.com/apache/grails-core/tree/7.0.x/grails-mail). The Asynchronous Mail Plugin
+uses the Mail Plugin for sending messages to the SMTP server.
 
 ## 📖 Usage
 
@@ -161,6 +161,10 @@ administrators can reach them. The plugin doesn't add any access control or CSRF
 
 * The artifact is now `io.github.gpc:grails-async-mail`. The UI that was generated with
   `create-asynchronous-mail-controller` is replaced by the `grails-async-mail-ui` plugin.
+* The plugin now depends on the Grails Mail and Quartz plugins that are released with Grails,
+  `org.apache.grails:grails-mail` and `org.apache.grails:grails-quartz`. If your application declares
+  `org.grails.plugins:grails-mail` or an older `grails-quartz` itself, remove it or change it to the
+  `org.apache.grails` artifact of your Grails version, so that only one version is on the classpath.
 * Classes are renamed from `AsynchronousMail*` to `AsyncMail*`. These old names still work, but are deprecated and
   will be removed in 6.0.0:
 

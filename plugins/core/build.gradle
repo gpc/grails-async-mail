@@ -35,7 +35,7 @@ dependencies {
 
     compileOnly 'org.apache.grails:grails-core' // provided
 
-    api "org.grails.plugins:grails-mail:$grailsMailVersion"
+    api "org.apache.grails:grails-mail:$grailsVersion" // Not managed by the Grails BOM
 
     implementation 'org.apache.grails:grails-databinding'
     implementation 'org.apache.grails:grails-interceptors'
@@ -47,7 +47,7 @@ dependencies {
     implementation 'org.apache.grails:grails-cache'
     implementation 'org.apache.grails:grails-gsp'
     implementation 'org.apache.grails:grails-data-hibernate5'
-    implementation "org.apache.grails:grails-quartz:$grailsQuartzVersion"
+    implementation "org.apache.grails:grails-quartz:$grailsVersion" // Not managed by the Grails BOM
     implementation 'org.springframework:spring-context-support', {
         // impl: MailMessage
     }

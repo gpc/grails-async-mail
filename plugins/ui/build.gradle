@@ -27,7 +27,7 @@ dependencies {
     implementation 'org.apache.grails:grails-url-mappings'
     implementation 'org.apache.grails:grails-layout'
     implementation 'org.apache.grails:grails-gsp'
-    implementation 'org.webjars.npm:bootstrap:5.3.3'
+    implementation 'org.webjars.npm:bootstrap'
 
     compileOnly 'org.slf4j:slf4j-nop' // Get rid of warning about no SLF4J implementation in GSP compilation
 
