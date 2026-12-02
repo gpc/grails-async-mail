@@ -1,0 +1,4 @@
+grails.plugin.asyncmail
+grails.plugin.asyncmail.enums
+grails.plugin.asyncmail.ui
+grails.plugin.asyncmail.util
