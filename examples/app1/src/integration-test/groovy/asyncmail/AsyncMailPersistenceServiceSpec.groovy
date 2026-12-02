@@ -27,16 +27,16 @@ class AsyncMailPersistenceServiceSpec extends Specification {
 
     void 'saves, retrieves, and deletes a message'() {
         given: 'a persisted message'
-            def message = saveMessage()
+            final message = saveMessage()
 
         when: 'the sendable message ids are selected'
-            def ids = asyncMailPersistenceService.findSendableMessageIds()
+            final ids = asyncMailPersistenceService.findSendableMessageIds()
 
         then: 'the saved message id is returned'
             ids == [message.id]
 
         when: 'the message is loaded by id'
-            def loadedMessage = asyncMailPersistenceService.getMessage(message.id)
+            final loadedMessage = asyncMailPersistenceService.getMessage(message.id)
 
         then: 'all persisted message fields are available'
             with(loadedMessage) {
@@ -75,7 +75,7 @@ class AsyncMailPersistenceServiceSpec extends Specification {
 
     void 'deletes attachments while retaining the message'() {
         given: 'a persisted message with an attachment'
-            def message = saveMessage(
+            final message = saveMessage(
                     attachments: [
                             new AsyncMailAttachment(
                                     attachmentName: 'name',
@@ -83,11 +83,11 @@ class AsyncMailPersistenceServiceSpec extends Specification {
                             )
                     ]
             )
-            def messageId = message.id
+            final messageId = message.id
 
         when: 'the attachments are deleted'
             asyncMailPersistenceService.deleteAttachments(message, true)
-            def loadedMessage = asyncMailPersistenceService.getMessage(messageId)
+            final loadedMessage = asyncMailPersistenceService.getMessage(messageId)
 
         then: 'the message remains and has no attachments'
             loadedMessage.id == messageId
@@ -97,7 +97,7 @@ class AsyncMailPersistenceServiceSpec extends Specification {
 
     void 'saves a message with only a bcc recipient'() {
         given: 'a message with a bcc recipient'
-            def message = new AsyncMailMessage(
+            final message = new AsyncMailMessage(
                     bcc: ['mary@example.com'],
                     subject: 'Subject',
                     text: 'Text'
@@ -105,7 +105,7 @@ class AsyncMailPersistenceServiceSpec extends Specification {
 
         when: 'the message is saved and loaded'
             asyncMailPersistenceService.save(message, true, true)
-            def loadedMessage = asyncMailPersistenceService.getMessage(message.id)
+            final loadedMessage = asyncMailPersistenceService.getMessage(message.id)
 
         then: 'the bcc recipient is persisted'
             loadedMessage.bcc == ['mary@example.com']
@@ -120,7 +120,7 @@ class AsyncMailPersistenceServiceSpec extends Specification {
             saveMessage(subject: 'C')
 
         when: 'the first two messages are listed in subject order'
-            def messages = asyncMailPersistenceService.list(
+            final messages = asyncMailPersistenceService.list(
                     [max: 2, offset: 0, sort: 'subject', order: 'asc']
             )
 
@@ -130,14 +130,14 @@ class AsyncMailPersistenceServiceSpec extends Specification {
 
     void 'selects sendable messages by priority and respects the batch limit'() {
         given: 'sendable messages and messages that are not eligible'
-            def now = new Date()
-            def highestPriority = saveMessage(
+            final now = new Date()
+            final highestPriority = saveMessage(
                     subject: 'highest priority',
                     priority: 10,
                     beginDate: new Date(now.time - 1000),
                     endDate: new Date(now.time + 5000)
             )
-            def attempted = saveMessage(
+            final attempted = saveMessage(
                     subject: 'attempted',
                     status: MessageStatus.ATTEMPTED,
                     priority: 5,
@@ -163,7 +163,7 @@ class AsyncMailPersistenceServiceSpec extends Specification {
             config.messagesAtOnce = 2
 
         when: 'sendable message ids are selected'
-            def ids = asyncMailPersistenceService.findSendableMessageIds()
+            final ids = asyncMailPersistenceService.findSendableMessageIds()
 
         then: 'only eligible messages are returned in priority order'
             ids == [highestPriority.id, attempted.id]
@@ -171,23 +171,23 @@ class AsyncMailPersistenceServiceSpec extends Specification {
 
     void 'marks expired created and attempted messages without changing terminal statuses'() {
         given: 'expired messages in sendable and terminal statuses'
-            def now = new Date()
-            def expiredCreated = saveMessage(
+            final now = new Date()
+            final expiredCreated = saveMessage(
                     status: MessageStatus.CREATED,
                     beginDate: new Date(now.time - 2000),
                     endDate: new Date(now.time - 1000)
             )
-            def expiredAttempted = saveMessage(
+            final expiredAttempted = saveMessage(
                     status: MessageStatus.ATTEMPTED,
                     beginDate: new Date(now.time - 2000),
                     endDate: new Date(now.time - 1000)
             )
-            def expiredSent = saveMessage(
+            final expiredSent = saveMessage(
                     status: MessageStatus.SENT,
                     beginDate: new Date(now.time - 2000),
                     endDate: new Date(now.time - 1000)
             )
-            def expiredError = saveMessage(
+            final expiredError = saveMessage(
                     status: MessageStatus.ERROR,
                     beginDate: new Date(now.time - 2000),
                     endDate: new Date(now.time - 1000)
@@ -208,7 +208,7 @@ class AsyncMailPersistenceServiceSpec extends Specification {
     }
 
     private AsyncMailMessage saveMessage(Map properties = [:]) {
-        def message = new AsyncMailMessage(
+        final message = new AsyncMailMessage(
                 [
                         from: 'John Smith <john@example.com>',
                         to: ['Mary Smith <mary@example.com>'],

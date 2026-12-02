@@ -16,14 +16,14 @@ abstract class PluginController {
     private static final String VIEW_PATH = '/async-mail-ui/mail/'
 
     static String view(String viewName) {
-        return VIEW_PATH + viewName
+        VIEW_PATH + viewName
     }
 
     @Autowired
     protected MessageSource messageSource
 
     protected String i18n(String code, List<?> args, String defaultMessage) {
-        String result = messageSource.getMessage(
+        final result = messageSource.getMessage(
                 code,
                 args as Object[],
                 defaultMessage,
@@ -35,7 +35,7 @@ abstract class PluginController {
                     LocaleContextHolder.locale
             ).format(args as Object[])
         }
-        result
+        return result
     }
 
     protected String i18n(Map options) {

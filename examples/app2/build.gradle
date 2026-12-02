@@ -1,5 +1,5 @@
 plugins {
-    id 'build.config.example-app'
+    id('build.config.example-app')
 }
 
 dependencies {

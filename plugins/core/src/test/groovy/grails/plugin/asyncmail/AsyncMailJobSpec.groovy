@@ -6,8 +6,8 @@ class AsyncMailJobSpec extends Specification {
 
     void 'MailJob delegates execution to the process service'() {
         given:
-            def processService = Mock(AsyncMailProcessService)
-            def job = new MailJob(asyncMailProcessService: processService)
+            final processService = Mock(AsyncMailProcessService)
+            final job = new MailJob(asyncMailProcessService: processService)
 
         when:
             job.execute()
@@ -18,8 +18,8 @@ class AsyncMailJobSpec extends Specification {
 
     void 'ExpiredMessagesCollectorJob delegates execution to persistence'() {
         given:
-            def persistenceService = Mock(AsyncMailPersistenceService)
-            def job = new ExpiredMessagesCollectorJob(asyncMailPersistenceService: persistenceService)
+            final persistenceService = Mock(AsyncMailPersistenceService)
+            final job = new ExpiredMessagesCollectorJob(asyncMailPersistenceService: persistenceService)
 
         when:
             job.execute()

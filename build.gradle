@@ -1,5 +1,5 @@
 plugins {
-    id 'build.config.docs'
+    id('build.config.docs')
 }
 
 // Workaround needed for nexus publishing bug

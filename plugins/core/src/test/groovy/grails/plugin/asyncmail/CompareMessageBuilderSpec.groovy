@@ -11,13 +11,13 @@ class CompareMessageBuilderSpec extends Specification {
 
     void 'preserves every public MailMessageBuilder method in the async builder'() {
         setup:
-            def ammbMethods  = AsyncMailMessageBuilder.metaClass.methods
-            def mbMethods = MailMessageBuilder.metaClass.methods
+            final ammbMethods  = AsyncMailMessageBuilder.metaClass.methods
+            final mbMethods = MailMessageBuilder.metaClass.methods
 
             // Remove these methods as they are not part of MailMessageBuilder api
             // and has found to be missing from AsyncMailMessageBuilder with some
             // versions of Groovy which will make the test fail.
-            def methodsToRemove = [
+            final methodsToRemove = [
                     'getProperty',
                     'setProperty',
                     'invokeMethod',

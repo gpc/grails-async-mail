@@ -13,7 +13,7 @@ class AsyncMailAttachmentSpec extends Specification
 
     void 'initializes the default MIME type and empty attachment fields'() {
         when:
-            def attachment = new AsyncMailAttachment()
+            final attachment = new AsyncMailAttachment()
 
         then:
             !attachment.attachmentName
@@ -24,7 +24,7 @@ class AsyncMailAttachmentSpec extends Specification
 
     void 'validates required fields and accepts a complete attachment'() {
         given: 'constraints on default attachment'
-            def attachment = new AsyncMailAttachment()
+            var attachment = new AsyncMailAttachment()
 
         expect: 'should fail validation'
             !attachment.validate()

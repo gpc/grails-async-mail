@@ -16,11 +16,11 @@ class MailJob {
 
     def execute() {
         log.trace('Entering execute method.')
-        def startDate = System.currentTimeMillis()
+        long startDate = System.currentTimeMillis()
 
         asyncMailProcessService.findAndSendEmails()
 
-        def endDate = System.currentTimeMillis()
+        long endDate = System.currentTimeMillis()
         log.trace('Exiting execute method. Execution time = {}ms', endDate - startDate)
     }
 }

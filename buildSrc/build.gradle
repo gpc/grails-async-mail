@@ -1,8 +1,8 @@
 plugins {
-    id 'groovy-gradle-plugin'
+    id('groovy-gradle-plugin')
 }
 
-def versions = new Properties()
+final versions = new Properties()
 file('../gradle.properties').withInputStream {
     versions.load(it)
 }

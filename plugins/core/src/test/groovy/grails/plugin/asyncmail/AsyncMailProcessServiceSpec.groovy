@@ -33,9 +33,9 @@ class AsyncMailProcessServiceSpec extends Specification
                 AsyncMailMessage.get(id)
             }
         }
-        def configProps = Stub(AsyncMailConfigProperties) {
-            getTaskPoolSize() >> 1
-            isUseFlushOnSave() >> true
+        final configProps = Stub(AsyncMailConfigProperties) {
+            taskPoolSize >> 1
+            useFlushOnSave >> true
         }
 
         asyncMailProcessService = new AsyncMailProcessService(
@@ -48,7 +48,7 @@ class AsyncMailProcessServiceSpec extends Specification
 
     void 'sends a created message and records the successful attempt'() {
         setup:
-            def message = new AsyncMailMessage(
+            final message = new AsyncMailMessage(
                     from: 'John Smith <john@example.com>',
                     to: ['Mary Smith <mary@example.com>'],
                     subject: 'Subject',
@@ -78,7 +78,7 @@ class AsyncMailProcessServiceSpec extends Specification
 
     void 'marks a retryable mail failure as attempted while attempts remain'() {
         given:
-            def message = new AsyncMailMessage(
+            final message = new AsyncMailMessage(
                     to: ['Mary Smith <mary@example.com>'],
                     subject: 'Subject',
                     text: 'Text',

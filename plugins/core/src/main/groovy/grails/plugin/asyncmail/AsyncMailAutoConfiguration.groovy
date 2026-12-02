@@ -72,7 +72,7 @@ class AsyncMailAutoConfiguration {
             ApplicationContext applicationContext,
             AsyncMailConfigProperties config
     ) {
-        return { args ->
+        { args ->
             if (!config.disable) {
                 removeOldTriggers(applicationContext)
                 scheduleJobs(config)
@@ -113,11 +113,11 @@ class AsyncMailAutoConfiguration {
      * to avoid multiple executions of the jobs.
      */
     private static void removeOldTriggers(BeanFactory applicationContext) {
-        def jobManagerService = applicationContext.getBean(
+        final jobManagerService = applicationContext.getBean(
                 'jobManagerService',
                 JobManagerService
         )
-        def scheduler = applicationContext.getBean(
+        final scheduler = applicationContext.getBean(
                 'quartzScheduler',
                 Scheduler
         )
@@ -136,7 +136,7 @@ class AsyncMailAutoConfiguration {
         }
         sendJobDescriptors.each { JobDescriptor jobDescriptor ->
             jobDescriptor.triggerDescriptors?.each {
-                def triggerKey = new TriggerKey(it.name, it.group)
+                final triggerKey = new TriggerKey(it.name, it.group)
                 scheduler.unscheduleJob(triggerKey)
                 log.debug(
                         'Removed the trigger [{}] for the AsyncMailJob',
@@ -150,7 +150,7 @@ class AsyncMailAutoConfiguration {
             it.name == ExpiredMessagesCollectorJob.name
         }
         collectorJobDescriptor?.triggerDescriptors?.each {
-            def triggerKey = new TriggerKey(it.name, it.group)
+            final triggerKey = new TriggerKey(it.name, it.group)
             scheduler.unscheduleJob(triggerKey)
             log.debug(
                     'Removed the trigger [{}] for the ExpiredMessagesCollectorJob',

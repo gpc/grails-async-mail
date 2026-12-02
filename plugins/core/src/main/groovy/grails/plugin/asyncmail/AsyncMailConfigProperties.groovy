@@ -63,6 +63,7 @@ class AsyncMailConfigProperties {
 
     @CompileStatic
     static class Defaults {
+
         Integer maxAttemptCount = 1
         Duration attemptInterval = Duration.ofMinutes(5)
     }

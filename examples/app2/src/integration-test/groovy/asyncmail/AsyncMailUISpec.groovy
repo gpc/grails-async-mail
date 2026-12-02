@@ -8,8 +8,6 @@ import spock.lang.Shared
 import spock.lang.Specification
 import spock.util.concurrent.PollingConditions
 
-import org.springframework.beans.factory.annotation.Value
-
 import grails.plugin.asyncmail.AsyncMailMessage
 import grails.plugin.asyncmail.SendAttempt
 import grails.plugin.asyncmail.enums.MessageStatus
@@ -21,9 +19,6 @@ import static grails.plugin.asyncmail.enums.MessageStatus.SENT
 
 @Integration
 class AsyncMailUISpec extends Specification {
-
-    @Value('${local.server.port}')
-    Integer serverPort
 
     @Shared
     HttpClient http = HttpClient.newBuilder()
@@ -75,7 +70,7 @@ class AsyncMailUISpec extends Specification {
 
         then: 'the form is shown again with an error and the entered values'
             response.statusCode() == 200
-            response.body().contains("Can&#39;t queue the test message")
+            response.body().contains('Can&#39;t queue the test message')
             response.body().contains('value="Invalid"')
 
         and: 'nothing is queued'

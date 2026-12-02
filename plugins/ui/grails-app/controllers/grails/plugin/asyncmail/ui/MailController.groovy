@@ -48,12 +48,12 @@ class MailController extends PluginController {
             }
         }
 
-        def resultList
+        List<AsyncMailMessage> resultList
         if (statusFilter) {
             // Use criteria so we can filter + still paginate/sort.
             resultList = AsyncMailMessage.createCriteria().list(params) {
                 eq('status', statusFilter)
-            }
+            } as List<AsyncMailMessage>
         } else {
             resultList = persistenceService.list(params)
         }
@@ -186,7 +186,7 @@ class MailController extends PluginController {
                 )
                 redirect(action: 'index')
             } catch (Exception e) {
-                def errorMessage = i18n(
+                final errorMessage = i18n(
                         code: 'asyncMailUI.flash.deleteFailed',
                         args: [message.id],
                         default: "Can't delete the message with id [{0}]."
@@ -219,8 +219,8 @@ class MailController extends PluginController {
     }
 
     private withMessage(Closure cl) {
-        def id = params.long('id')
-        def message = id ? persistenceService.getMessage(params.long('id')) : null
+        final id = params.long('id')
+        final message = id ? persistenceService.getMessage(params.long('id')) : null
         if (message) {
             return cl(message)
         }

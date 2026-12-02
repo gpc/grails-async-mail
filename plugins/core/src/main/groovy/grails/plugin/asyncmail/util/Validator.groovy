@@ -18,7 +18,7 @@ class Validator {
     static boolean isMailbox(String value) {
         boolean result = true
         try {
-            def emailAddr = new InternetAddress(value)
+            final emailAddr = new InternetAddress(value)
             emailAddr.validate()
         } catch (AddressException ignored) {
             result = false

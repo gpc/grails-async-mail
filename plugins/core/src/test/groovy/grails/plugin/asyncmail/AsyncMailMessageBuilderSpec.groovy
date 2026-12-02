@@ -29,7 +29,7 @@ class AsyncMailMessageBuilderSpec extends Specification
     @Unroll('builds a message with immediate=#immediateVal and delete=#deleteVal')
     void 'builds a valid message from the asynchronous mail DSL'() {
         given:
-            def c = {
+            final c = {
                 from('John Smith <john@example.com>')
                 to('test1@example.com')
                 envelopeFrom('mary@example.com')
@@ -71,7 +71,7 @@ class AsyncMailMessageBuilderSpec extends Specification
 
     void 'accepts the minimum required message fields'() {
         given:
-            def c = {
+            final c = {
                 to('john@example.com')
                 subject('Subject')
                 text('Text')
@@ -94,10 +94,10 @@ class AsyncMailMessageBuilderSpec extends Specification
             overrideDoRenderMethod('text/html')
             AsyncMailMessageBuilder builder
             AsyncMailMessage message
-            def c = {
-                to 'test@example.com'
-                subject 'Subject'
-                body view:'/test/html'
+            final c = {
+                to('test@example.com')
+                subject('Subject')
+                body(view: '/test/html')
             }
 
         when:
@@ -119,11 +119,11 @@ class AsyncMailMessageBuilderSpec extends Specification
         overrideDoRenderMethod('text/html')
         AsyncMailMessageBuilder builder
         AsyncMailMessage message
-        def c = {
-            to 'test@example.com'
-            subject 'Subject'
-            locale Locale.ENGLISH
-            html view:'/test/html'
+        final c = {
+            to('test@example.com')
+            subject('Subject')
+            locale(Locale.ENGLISH)
+            html(view: '/test/html')
         }
 
         when:
@@ -145,11 +145,11 @@ class AsyncMailMessageBuilderSpec extends Specification
         overrideDoRenderMethod('text/plain')
         AsyncMailMessageBuilder builder
         AsyncMailMessage message
-        def c = {
-            to 'test@example.com'
-            subject 'Subject'
-            locale 'en_us'
-            text view:'/test/plain'
+        final c = {
+            to('test@example.com')
+            subject('Subject')
+            locale('en_us')
+            text(view: '/test/plain')
         }
 
         when:
@@ -171,7 +171,7 @@ class AsyncMailMessageBuilderSpec extends Specification
             overrideDoRenderMethod('text/plain')
             AsyncMailMessageBuilder builder
             AsyncMailMessage message
-            def c = {
+            final c = {
                 to('test@example.com')
                 subject('Subject')
                 body(view:'/test/plain')
@@ -195,7 +195,7 @@ class AsyncMailMessageBuilderSpec extends Specification
         given:
             AsyncMailMessageBuilder builder
             AsyncMailMessage message
-            def c = {
+            final c = {
                 to('test@example.com')
                 subject('Subject')
                 html('<html>HTML text</html>')

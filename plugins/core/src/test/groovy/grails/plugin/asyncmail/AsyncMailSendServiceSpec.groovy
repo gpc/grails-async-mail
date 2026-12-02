@@ -21,7 +21,7 @@ class AsyncMailSendServiceSpec extends Specification {
 
     def 'sends a plain message through the Grails Mail service'() {
         given: 'a message'
-            def message = new AsyncMailMessage(
+            final message = new AsyncMailMessage(
                     from: 'John Smith <john@example.com>',
                     to: ['Mary Smith <mary@example.com>'],
                     subject: 'Subject',
@@ -37,7 +37,7 @@ class AsyncMailSendServiceSpec extends Specification {
 
     def 'enables multipart mode for an HTML message with a text alternative'() {
         given: 'a message with alternative'
-            def message = new AsyncMailMessage(
+            final message = new AsyncMailMessage(
                     from: 'John Smith <john@example.com>',
                     to: ['Mary Smith <mary@example.com>'],
                     subject: 'Subject',
@@ -47,8 +47,8 @@ class AsyncMailSendServiceSpec extends Specification {
             )
 
         and: 'stub method sendMail'
-            def messageBuilder = Mock(MailMessageBuilder) {
-                isMimeCapable() >> true
+            final messageBuilder = Mock(MailMessageBuilder) {
+                mimeCapable >> true
             }
             sendService.mailService.sendMail(_ as Closure) >> { Closure cl ->
                 cl.delegate = messageBuilder
@@ -65,7 +65,7 @@ class AsyncMailSendServiceSpec extends Specification {
 
     def 'maps recipients headers sender fields and attachments to the MIME builder'() {
         given: 'a fully populated MIME message'
-            def message = new AsyncMailMessage(
+            final message = new AsyncMailMessage(
                     from: 'John Smith <john@example.com>',
                     to: ['Mary Smith <mary@example.com>'],
                     cc: ['cc@example.com'],
@@ -91,8 +91,8 @@ class AsyncMailSendServiceSpec extends Specification {
                             )
                     ]
             )
-            def messageBuilder = Mock(MailMessageBuilder) {
-                isMimeCapable() >> true
+            final messageBuilder = Mock(MailMessageBuilder) {
+                mimeCapable >> true
             }
             sendService.mailService.sendMail(_ as Closure) >> { Closure cl ->
                 cl.delegate = messageBuilder
@@ -121,10 +121,10 @@ class AsyncMailSendServiceSpec extends Specification {
 
     def 'falls back to ordinary sending when SMTP capture has no JavaMail session'() {
         given:
-            def cfg = new AsyncMailConfigProperties(captureSmtpTranscript: true)
+            final cfg = new AsyncMailConfigProperties(captureSmtpTranscript: true)
             sendService = new AsyncMailSendService(Mock(MailService), cfg, null)
 
-            def message = new AsyncMailMessage(
+            final message = new AsyncMailMessage(
                     from: 'John Smith <john@example.com>',
                     to: ['Mary Smith <mary@example.com>'],
                     subject: 'Subject',
@@ -132,7 +132,7 @@ class AsyncMailSendServiceSpec extends Specification {
             )
 
         when:
-            def res = sendService.send(message)
+            final res = sendService.send(message)
 
         then:
             1 * sendService.mailService.sendMail(_ as Closure)

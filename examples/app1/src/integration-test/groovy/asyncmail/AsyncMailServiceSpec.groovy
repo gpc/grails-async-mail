@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired
 import grails.gorm.transactions.Rollback
 import grails.plugin.asyncmail.AsyncMailConfigProperties
 import grails.plugin.asyncmail.AsyncMailMessage
+import grails.plugin.asyncmail.AsyncMailService
 import grails.testing.mixin.integration.Integration
 
 import static grails.plugin.asyncmail.enums.MessageStatus.CREATED
@@ -26,7 +27,7 @@ class AsyncMailServiceSpec extends Specification {
     public static final String VALUE_MAIL = 'test@example.com'
 
     @Resource(name = 'asyncMailService')
-    def asyncMailService
+    AsyncMailService asyncMailService
 
     @Autowired
     AsyncMailConfigProperties config

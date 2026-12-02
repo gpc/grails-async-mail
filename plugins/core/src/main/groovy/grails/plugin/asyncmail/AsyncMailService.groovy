@@ -36,13 +36,13 @@ class AsyncMailService {
     AsyncMailMessage sendAsyncMail(
             @DelegatesTo(AsyncMailMessageBuilder) Closure callable
     ) {
-        def messageBuilder = messageBuilderFactory.createBuilder()
+        final messageBuilder = messageBuilderFactory.createBuilder()
 
         callable.delegate = messageBuilder
         callable.resolveStrategy = Closure.DELEGATE_FIRST
         callable.call()
 
-        def message = messageBuilder.message
+        final message = messageBuilder.message
 
         // Get immediately behavior configuration
         boolean immediately
@@ -57,8 +57,8 @@ class AsyncMailService {
                     !config.disable
 
         // Save message to DB
-		def savedMessage = null
-		if(immediately && config.newSessionOnImmediateSend) {
+        AsyncMailMessage savedMessage = null
+        if (immediately && config.newSessionOnImmediateSend) {
             AsyncMailMessage.withNewSession {
                 savedMessage = persistenceService.save(message, true, true)
             }
@@ -67,7 +67,7 @@ class AsyncMailService {
         }
 
         if (!savedMessage) {
-            def errorMessage = new StringBuilder()
+            final errorMessage = new StringBuilder()
             message.errors?.allErrors?.each { ObjectError error ->
                 errorMessage.append(error.defaultMessage)
             }

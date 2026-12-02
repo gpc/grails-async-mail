@@ -207,8 +207,8 @@ class AsyncMailMessage implements Serializable {
     }
 
     static constraints = {
-        def mailboxValidator = { String value ->
-            return value == null || Validator.isMailbox(value)
+        final mailboxValidator = { String value ->
+            value == null || Validator.isMailbox(value)
         }
 
         // Nullable as messages created before 5.0.0 have no key, see assignMessageKeyIfMissing()
@@ -219,7 +219,7 @@ class AsyncMailMessage implements Serializable {
         replyTo(nullable: true, maxSize: MAX_EMAIL_ADDR_SIZE, validator: mailboxValidator)
 
         // The validator for list of email addresses
-        def emailList = { List<String> list, reference, Errors errors ->
+        final emailList = { List<String> list, reference, Errors errors ->
             boolean flag = true
             if (list != null) {
                 list.each { String addr ->
@@ -229,10 +229,10 @@ class AsyncMailMessage implements Serializable {
                     }
                 }
             }
-            return flag
+            flag
         }
 
-        def atLeastOneRecipientValidator = { List<String> value, AsyncMailMessage reference, Errors errors ->
+        final atLeastOneRecipientValidator = { List<String> value, AsyncMailMessage reference, Errors errors ->
             // It's needed to access to propertyName
             emailList.delegate = delegate
 
@@ -260,7 +260,7 @@ class AsyncMailMessage implements Serializable {
                     flag = false
                 }
             }
-            return flag
+            flag
         })
 
         envelopeFrom(nullable: true, maxSize: MAX_EMAIL_ADDR_SIZE, validator: mailboxValidator)

@@ -2,7 +2,7 @@ import org.asciidoctor.gradle.jvm.AsciidoctorTask
 import org.gradle.api.tasks.PathSensitivity
 
 plugins {
-    id 'org.asciidoctor.jvm.convert' version '4.0.5'
+    id('org.asciidoctor.jvm.convert').version('4.0.5')
 }
 
 version = projectVersion

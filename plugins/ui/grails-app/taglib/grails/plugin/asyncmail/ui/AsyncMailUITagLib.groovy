@@ -13,7 +13,7 @@ class AsyncMailUITagLib {
     MessageSource messageSource
 
     Closure humanizeDate = { Map attrs ->
-        Date date = attrs.date as Date
+        final date = attrs.date as Date
         if (!date) {
             return
         }
@@ -31,7 +31,7 @@ class AsyncMailUITagLib {
         } else {
             relative = message('asyncMailUI.time.daysAgo', [(seconds / 86400) as int], '{0} days ago')
         }
-        String iso = date.toInstant()
+        final iso = date.toInstant()
                 .atZone(ZoneId.systemDefault())
                 .format(DateTimeFormatter.ISO_OFFSET_DATE_TIME)
         out << "<time datetime=\"${iso}\" title=\"${iso}\">${relative}</time>"

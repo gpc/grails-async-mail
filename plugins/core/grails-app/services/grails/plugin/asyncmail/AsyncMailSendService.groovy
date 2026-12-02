@@ -20,6 +20,7 @@ class AsyncMailSendService {
     @Immutable
     @ImmutableOptions(knownImmutableClasses = [MailMessage])
     static final class SendResult {
+
         MailMessage mailMessage
         String smtpTranscript
         String transportSessionId
@@ -44,16 +45,16 @@ class AsyncMailSendService {
 
     SendResult send(AsyncMailMessage message) {
         if (!config.captureSmtpTranscript) {
-            def sentMessage = doSend(message)
+            final sentMessage = doSend(message)
             return new SendResult(mailMessage: sentMessage)
         }
 
-        def debugBytes = new ByteArrayOutputStream(8 * 1024)
-        def debugOut = new PrintStream(debugBytes, true, UTF_8)
+        final debugBytes = new ByteArrayOutputStream(8 * 1024)
+        final debugOut = new PrintStream(debugBytes, true, UTF_8)
 
         try {
             String capturedSessionId = null
-            def sentMessage = withSessionDebugOut(debugOut) { Session session ->
+            final sentMessage = withSessionDebugOut(debugOut) { Session session ->
                 capturedSessionId = safeSessionId(session)
                 doSend(message)
             }
@@ -74,14 +75,14 @@ class AsyncMailSendService {
     private <T> T withSessionDebugOut(PrintStream debugOut, Closure<T> work) {
         // If we can't access a JavaMail Session, fall back to just sending without capture.
         // (No global stdout capture.)
-        def session = extractSession()
+        final session = extractSession()
         if (session == null) {
             return work.call(null)
         }
 
         synchronized (sessionDebugLock) {
-            def originalDebug = false
-            def originalDebugOut = null
+            boolean originalDebug = false
+            PrintStream originalDebugOut = null
 
             try {
                 // JavaMail Session debug settings are mutable and not thread-local.
@@ -119,7 +120,7 @@ class AsyncMailSendService {
             return null
         }
         // JavaMailSenderImpl exposes the underlying Session
-        ((JavaMailSenderImpl) javaMailSender).session
+        return ((JavaMailSenderImpl) javaMailSender).session
     }
 
     private MailMessage doSend(AsyncMailMessage message) {

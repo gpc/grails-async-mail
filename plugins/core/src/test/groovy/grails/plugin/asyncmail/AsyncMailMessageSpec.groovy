@@ -19,7 +19,7 @@ class AsyncMailMessageSpec extends Specification
 
     void 'initializes lifecycle fields and defaults in the no-argument constructor'() {
         given:
-            def message = new AsyncMailMessage()
+            final message = new AsyncMailMessage()
 
         expect:
             !message.to
@@ -82,7 +82,7 @@ class AsyncMailMessageSpec extends Specification
 
     void 'message subject cannot be null'() {
         given:
-            def message = new AsyncMailMessage([:])
+            final message = new AsyncMailMessage([:])
 
         when:
             message.validate()
@@ -94,7 +94,7 @@ class AsyncMailMessageSpec extends Specification
 
     void 'message text cannot be null'() {
         given:
-            def message = new AsyncMailMessage([:])
+            final message = new AsyncMailMessage([:])
 
         when:
             message.validate()
@@ -105,7 +105,7 @@ class AsyncMailMessageSpec extends Specification
 
     void 'message status cannot be null'() {
         given:
-            def message = new AsyncMailMessage(
+            final message = new AsyncMailMessage(
                     status: null
             )
 
@@ -118,7 +118,7 @@ class AsyncMailMessageSpec extends Specification
 
     void 'message createDate cannot be null'() {
         given:
-            def message = new AsyncMailMessage(
+            final message = new AsyncMailMessage(
                     createDate: null
             )
 
@@ -131,7 +131,7 @@ class AsyncMailMessageSpec extends Specification
 
     void 'message beginDate cannot be null'() {
         given:
-            def message = new AsyncMailMessage(
+            final message = new AsyncMailMessage(
                     beginDate: null
             )
 
@@ -144,7 +144,7 @@ class AsyncMailMessageSpec extends Specification
 
     void 'message endDate should fail custom validation as invalid'() {
         given:
-            def message = new AsyncMailMessage(
+            final message = new AsyncMailMessage(
                     endDate: new Date(System.currentTimeMillis() - 1000)
             )
 
@@ -157,7 +157,7 @@ class AsyncMailMessageSpec extends Specification
 
     void 'message attemptsCount cannot be less than 0'() {
         given:
-            def message = new AsyncMailMessage(
+            final message = new AsyncMailMessage(
                     attemptsCount: -1
             )
 
@@ -170,7 +170,7 @@ class AsyncMailMessageSpec extends Specification
 
     void 'message maxAttemptsCount cannot be less than 0'() {
         given:
-            def message = new AsyncMailMessage(
+            final message = new AsyncMailMessage(
                     maxAttemptsCount: -1
             )
 
@@ -183,7 +183,7 @@ class AsyncMailMessageSpec extends Specification
 
     void 'message attemptInterval cannot be less than 0'() {
         given:
-            def message = new AsyncMailMessage(attemptInterval: -1)
+            final message = new AsyncMailMessage(attemptInterval: -1)
 
         when:
             message.validate()
@@ -194,7 +194,7 @@ class AsyncMailMessageSpec extends Specification
 
     void 'cc email addresses should be valid'() {
         given:
-            def message = new AsyncMailMessage(
+            final message = new AsyncMailMessage(
                     cc: ['mary example com'],
                     subject: 'Subject',
                     text: 'Text'
@@ -209,7 +209,7 @@ class AsyncMailMessageSpec extends Specification
 
     void 'bcc email addresses should be valid'() {
         given:
-            def message = new AsyncMailMessage(
+            final message = new AsyncMailMessage(
                     bcc: ['mary example com'],
                     subject: 'Subject',
                     text: 'Text'
@@ -224,7 +224,7 @@ class AsyncMailMessageSpec extends Specification
 
     void 'should fail validation as bad envelop'() {
         given:
-            def message = new AsyncMailMessage(
+            final message = new AsyncMailMessage(
                     to: ['john@example.com'],
                     envelopeFrom: 'mary example com',
                     subject: 'Subject',
@@ -240,7 +240,7 @@ class AsyncMailMessageSpec extends Specification
 
     void 'reports only created and attempted messages as abortable'() {
         given: 'message with default status'
-            def message = new AsyncMailMessage()
+            final message = new AsyncMailMessage()
 
         expect: 'is abortable'
             message.abortable
@@ -292,7 +292,7 @@ class AsyncMailMessageSpec extends Specification
 
     void 'formats id subject recipients and status in toString()'() {
         given:
-            def message = new AsyncMailMessage(
+            final message = new AsyncMailMessage(
                     to: [
                             'Mary Smith <mary@example.com>',
                             'carl@example.com'

@@ -8,7 +8,7 @@ import org.gradle.api.Project
 trait GrailsProject {
 
     void configureProjectVersion(Project project) {
-        def version = project.findProperty('projectVersion') as String
+        final version = project.findProperty('projectVersion') as String
         if (!version) {
             throw new IllegalStateException('projectVersion property must be set for Grails plugins')
         }
@@ -16,7 +16,7 @@ trait GrailsProject {
     }
 
     void configureGrailsVersion(Project project) {
-        def grailsVersion = project.findProperty('grailsVersion') as String
+        final grailsVersion = project.findProperty('grailsVersion') as String
         if (!grailsVersion) {
             throw new IllegalStateException('grailsVersion property must be set for Grails projects')
         }

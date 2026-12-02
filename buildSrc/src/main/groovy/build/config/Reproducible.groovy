@@ -25,8 +25,8 @@ class Reproducible implements Plugin<Project> {
     }
 
     private static Instant getBuildTime() {
-        def epoch = System.getenv('SOURCE_DATE_EPOCH')?.trim()
-        return epoch?.isLong()
+        final epoch = System.getenv('SOURCE_DATE_EPOCH')?.trim()
+        epoch?.isLong()
                 ? Instant.ofEpochSecond(epoch as long)
                 : Instant.now()
     }

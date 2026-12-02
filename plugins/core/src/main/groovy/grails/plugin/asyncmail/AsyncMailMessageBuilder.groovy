@@ -110,7 +110,7 @@ class AsyncMailMessageBuilder {
 
     // Mark message must be deleted after sent
     void delete(Object value) {
-        def marks = getAsynchronousMailDeletingOptionsFromValue(value)
+        final marks = getAsynchronousMailDeletingOptionsFromValue(value)
         message.markDelete = marks[0]
         message.markDeleteAttachments = marks[1]
     }
@@ -141,14 +141,14 @@ class AsyncMailMessageBuilder {
         Assert.notEmpty(headers, "Headers can't be null.")
 
         if(!mimeCapable){
-            throw new GrailsMailException("You must use a JavaMailSender to customise the headers.")
+            throw new GrailsMailException('You must use a JavaMailSender to customise the headers.')
         }
 
-        Map map = new HashMap()
+        final map = [:]
 
         headers.each{key, value->
-            String keyString = key?.toString()
-            String valueString = value?.toString()
+            final keyString = key?.toString()
+            final valueString = value?.toString()
 
             Assert.hasText(keyString, "Header name can't be null or empty.")
             Assert.hasText(valueString, "Value of header ${keyString} can't be null or empty.")
@@ -178,13 +178,13 @@ class AsyncMailMessageBuilder {
         Assert.notNull(recipients, "Field $fieldName can't be null.")
         Assert.notEmpty(recipients, "Field $fieldName can't be empty.")
 
-        List<String> list = new ArrayList<String>(recipients.size())
+        final list = new ArrayList<String>(recipients.size())
         recipients.each {CharSequence seq ->
-            String addr = seq.toString()
+            final addr = seq.toString()
             assertEmail(addr, fieldName)
             list.add(addr)
         }
-        return list
+        list
     }
 
     private static assertEmail(String addr, String fieldName) {
@@ -232,14 +232,14 @@ class AsyncMailMessageBuilder {
     // Field "replyTo"
     @SuppressWarnings('unused')
     void replyTo(CharSequence val) {
-        def addr = val?.toString()
+        final addr = val?.toString()
         assertEmail(addr, 'replyTo')
         message.replyTo = addr
     }
 
     // Field "from"
     void from(CharSequence sender) {
-        def addr = sender?.toString()
+        final addr = sender?.toString()
         assertEmail(addr, 'from')
         message.from = addr
     }
@@ -247,7 +247,7 @@ class AsyncMailMessageBuilder {
     // Field "envelope from"
     @SuppressWarnings('unused')
     void envelopeFrom(CharSequence envFrom) {
-        def addr = envFrom?.toString()
+        final addr = envFrom?.toString()
         assertEmail(addr, 'envelopeFrom')
         message.envelopeFrom = envFrom
     }
@@ -258,7 +258,7 @@ class AsyncMailMessageBuilder {
     }
 
     void subject(CharSequence subject) {
-        String string = subject?.toString()
+        final string = subject?.toString()
         Assert.hasText(string, "Field subject can't be null or blank.")
         message.subject = string
     }
@@ -271,7 +271,7 @@ class AsyncMailMessageBuilder {
     void body(Map params) {
         Assert.notEmpty(params, "Body can't be null or empty.")
 
-        def render = doRender(params)
+        final render = doRender(params)
 
         if (render.html) {
             html(render.out.toString())
@@ -281,7 +281,7 @@ class AsyncMailMessageBuilder {
     }
 
     void text(CharSequence seq) {
-        def string = seq?.toString()
+        final string = seq?.toString()
         Assert.hasText(string, "Body text can't be null or blank.")
 
         if(message.text==null || !message.html) {
@@ -297,7 +297,7 @@ class AsyncMailMessageBuilder {
     }
 
     void html(CharSequence seq) {
-        def string = seq?.toString()
+        final string = seq?.toString()
         Assert.hasText(string, "Body can't be null or blank.")
 
         message.html = true
@@ -317,10 +317,10 @@ class AsyncMailMessageBuilder {
         }
 
         if (!params.view) {
-            throw new GrailsMailException("No view specified.")
+            throw new GrailsMailException('No view specified.')
         }
 
-        return mailMessageContentRenderer.render(new StringWriter(), params.view as String, params.model as Map, locale, params.plugin as String)
+        mailMessageContentRenderer.render(new StringWriter(), params.view as String, params.model as Map, locale, params.plugin as String)
     }
 
     @SuppressWarnings('unused')
@@ -340,7 +340,7 @@ class AsyncMailMessageBuilder {
         Assert.notNull(content, "Attachment content can't be null.")
 
         if(!mimeCapable){
-            throw new GrailsMailException("You must use a JavaMailSender to add attachment.")
+            throw new GrailsMailException('You must use a JavaMailSender to add attachment.')
         }
 
         message.addToAttachments(
@@ -373,7 +373,7 @@ class AsyncMailMessageBuilder {
     }
 
     void attach(String fileName, String contentType, InputStreamSource source) {
-        InputStream stream = source.inputStream
+        final stream = source.inputStream
         try {
             attachBytes(fileName, contentType, stream.bytes)
         } finally {
@@ -386,7 +386,7 @@ class AsyncMailMessageBuilder {
         Assert.notNull(content, "Inline content can't be null.")
 
         if(!mimeCapable){
-            throw new GrailsMailException("You must use a JavaMailSender to add inlines.")
+            throw new GrailsMailException('You must use a JavaMailSender to add inlines.')
         }
 
         message.addToAttachments(
@@ -414,7 +414,7 @@ class AsyncMailMessageBuilder {
     }
 
     void inline(String contentId, String contentType, InputStreamSource source) {
-        InputStream stream = source.inputStream
+        final stream = source.inputStream
         try {
             inline(contentId, contentType, stream.bytes)
         } finally {

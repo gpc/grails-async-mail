@@ -39,17 +39,17 @@ class AsyncMailProcessService {
     @Transactional
     void findAndSendEmails() {
         // Get pending messages from DB
-        def messageIds = persistenceService.findSendableMessageIds()
+        final messageIds = persistenceService.findSendableMessageIds()
 
         if (messageIds) {
             int messageCount = messageIds.size()
             log.debug('Found {} messages to send.', messageCount)
 
             // Create the queue of ids for processing
-            def idsQueue = new ArrayBlockingQueue<Long>(messageCount, false, messageIds)
+            final idsQueue = new ArrayBlockingQueue<Long>(messageCount, false, messageIds)
 
             // Create some parallel tasks
-            def promises = [] as List<Promise>
+            final promises = [] as List<Promise>
             int taskCount = Math.min(config.taskPoolSize, messageCount)
 
             log.debug('Starting {} send tasks.', taskCount)
@@ -63,7 +63,7 @@ class AsyncMailProcessService {
                                 processEmailMessage(messageId)
                             } catch (Exception e) {
                                 log.error(
-                                        "An exception was thrown when attempting to send a message with id={}.",
+                                        'An exception was thrown when attempting to send a message with id={}.',
                                         messageId, e
                                 )
                             }
@@ -87,15 +87,15 @@ class AsyncMailProcessService {
 
     @Transactional
     void processEmailMessage(long messageId) {
-        def message = persistenceService.getMessage(messageId)
+        final message = persistenceService.getMessage(messageId)
         if (!message) {
             log.error("Can't find message with id={}.", messageId)
             return
         }
 
         log.trace('Got a message: {}', message)
-        def now = new Date()
-        def attemptDate = new Date(now.getTime() - message.attemptInterval)
+        final now = new Date()
+        final attemptDate = new Date(now.time - message.attemptInterval)
         boolean canAttempt = message.hasAttemptedStatus() && message.lastAttemptDate.before(attemptDate)
         if (message.hasCreatedStatus() || canAttempt) {
             message.lastAttemptDate = now
