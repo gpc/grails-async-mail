@@ -1,10 +1,8 @@
-The Grails Asynchronous Mail plugin
-====================================
+# 🧩 Grails Async Mail Plugin
 
 [![Build](https://github.com/gpc/grails-asynchronous-mail/actions/workflows/build.yml/badge.svg?event=push)](https://github.com/gpc/grails-asynchronous-mail/actions/workflows/build.yml)
 
-Description
------------
+## 📜 Description
 
 Grails Asynchronous Mail is a plugin for sending email messages asynchronously. It persists email messages to the
 database with Grails domain classes and sends them by a scheduled Quartz job. Mail is sent on a different thread, with
@@ -13,35 +11,41 @@ the SMTP server isn't available, or other errors occur, the plugin can be set to
 
 The plugin depends on the [quartz](https://github.com/grails/grails-quartz) and the [mail](https://github.com/gpc/grails-mail) plugins. You also need a persistence provider plugin, [hibernate5](https://github.com/grails/gorm-hibernate5) (or the appropriate version of hibernate for previous grails versions) and [mongodb](https://github.com/grails/gorm-mongodb) are supported.
 
-Links
------
+## 🔗 Links
+
 
 * The plugin page: <https://plugins.grails.org/plugin/grails/asynchronous-mail>
 * The VCS repository (GitHub): <https://github.com/gpc/grails-asynchronous-mail>
 * The issue tracker (GitHub): <https://github.com/gpc/grails-asynchronous-mail/issues>
 
-Installation
-------------
+## 📦 Installation
 
-To install just add the plugin to the plugins block of `build.gradle`:
+To install just add the plugin to the dependencies block of `build.gradle`:
 
-For Grails 6.x.x
+For Grails 7
+```groovy
+implementation 'io.github.gpc:grails-async-mail:5.0.0-SNAPSHOT'
+
+// Optional: a web UI for browsing and managing the mail queue (includes grails-async-mail)
+implementation 'io.github.gpc:grails-async-mail-ui:5.0.0-SNAPSHOT'
+```
+
+For Grails 6
 ```groovy
 implementation 'io.github.gpc:asynchronous-mail:4.0.0'
 ```
 
-
-For Grails 5.x.x
+For Grails 5
 ```groovy
 implementation 'io.github.gpc:asynchronous-mail:3.1.2'
 ```
 
-For grails 4.0.x
+For grails 4
 ```groovy
 compile 'io.github.gpc:asynchronous-mail:3.0.0'
 ```
 
-For Grails 3.3.x
+For Grails 3.3
 ```groovy
 compile 'org.grails.plugins:asynchronous-mail:2.0.2'
 ```
@@ -51,69 +55,64 @@ For Grails 3.2.11 and earlier
 compile 'org.grails.plugins:asynchronous-mail:2.0.2-3.2.x'
 ```
 
-Configuration
--------------
+## ⚙️ Configuration
 
-The default plugin configuration is
+The plugin is configured with Spring Boot configuration properties under the `async.mail` prefix, for example in
+`grails-app/conf/application.yml`. These are the defaults:
 
-```groovy
-asynchronous.mail.default.attempt.interval=300000l      // Five minutes
-asynchronous.mail.default.max.attempts.count=1
-asynchronous.mail.send.repeat.interval=60000l           // One minute
-asynchronous.mail.expired.collector.repeat.interval=607000l
-asynchronous.mail.messages.at.once=100
-asynchronous.mail.send.immediately=true
-asynchronous.mail.clear.after.sent=false
-asynchronous.mail.disable=false
-asynchronous.mail.useFlushOnSave=true
-asynchronous.mail.persistence.provider='hibernate5'     // Possible values are 'hibernate', 'hibernate4', 'hibernate5', 'mongodb'
-asynchronous.mail.newSessionOnImmediateSend=false
-asynchronous.mail.taskPoolSize=1
+```yaml
+async:
+  mail:
+    defaults:
+      attempt-interval: 5m        # Minimum interval between attempts to send a message
+      max-attempt-count: 1        # Max attempts per message
+    send-repeat-interval: 1m
+    expired-collector-repeat-interval: 607s
+    messages-at-once: 100
+    send-immediately: true
+    clear-after-sent: false       # true, false or attachments
+    disable: false
+    use-flush-on-save: true
+    persistence-provider: hibernate5   # hibernate5 or mongodb
+    new-session-on-immediate-send: false
+    task-pool-size: 1
+    capture-smtp-transcript: false
+    smtp-transcript-max-size: 1048576
 ```
-
-If you want to change this options just add options which you want to change to your configuration file `/grails-app/conf/application.groovy` or `/grails-app/conf/application.yml`.
 
 |Option|Default|Description|
 |------|-------|-----------|
-|`asynchronous.mail.default.attempt.interval`|`300000l`|The default repeat interval in milliseconds between attempts to send an email.|
-|`asynchronous.mail.default.max.attempts.count`|`1`|The default max attempts count per message.|
-|`asynchronous.mail.send.repeat.interval`|`60000l`|The repeat interval in milliseconds between starts of the `SendJob` which sends email messages.|
-|`asynchronous.mail.expired.collector.repeat.interval`|`607000l`|The repeat interval in milliseconds between starts of the `ExpiredCollectorJob` which marks messages as `EXPIRED` if time for sent is expired.|
-|`asynchronous.mail.messages.at.once`|`100`|The max count of messages which can be sent per a time.|
-|`asynchronous.mail.send.immediately`|`true`|If `true` then the `SendJob` is started immediately after a message was created. Since version 0.1.2.|
-|`asynchronous.mail.clear.after.sent`|`false`|If `true` then all messages will be deleted after sent. If `attachments` then attachments of all messages will be deleted.|
-|`asynchronous.mail.disable`|`false`|If true then jobs aren't started.|
-|`asynchronous.mail.useFlushOnSave`|`true`|By default the plugin flushes all changes to the DB on every step of the sending process for prevent resending but it makes overhead. So you can set this property to `false` and it will have better performance but will not have guarantee of prevention of resending.|
-|`asynchronous.mail.persistence.provider`|`hibernate5`|The persistence provider. Possible values are `hibernate`, `hibernate3`, `hibernate4`, `hibernate5`, `mongodb`.|
-|`asynchronous.mail.newSessionOnImmediateSend`|`false`|If `true` the new DB session will be created for storing a message into DB. It's needed if you want to send an email in case of error when all changes in DB are rolled back.|
-|`asynchronous.mail.taskPoolSize`|`1`|Max count of parallel tasks for sending messages concurrently.|
+|`async.mail.defaults.attempt-interval`|`5m`|The default minimum interval between attempts to send a message.|
+|`async.mail.defaults.max-attempt-count`|`1`|The default max attempts count per message.|
+|`async.mail.send-repeat-interval`|`1m`|The repeat interval between starts of the `MailJob` which sends email messages.|
+|`async.mail.expired-collector-repeat-interval`|`607s`|The repeat interval between starts of the `ExpiredMessagesCollectorJob` which marks messages as `EXPIRED` when their end date has passed.|
+|`async.mail.messages-at-once`|`100`|The max count of messages which are sent per job run.|
+|`async.mail.send-immediately`|`true`|If `true` then the `MailJob` is started immediately after a message was created.|
+|`async.mail.clear-after-sent`|`false`|If `true` then messages are deleted after they are sent. If `attachments` then only the attachments of sent messages are deleted.|
+|`async.mail.disable`|`false`|If `true` then the jobs aren't started.|
+|`async.mail.use-flush-on-save`|`true`|By default the plugin flushes all changes to the DB on every step of the sending process to prevent resending, but it makes overhead. You can set this property to `false` for better performance, but then there is no guarantee that a message isn't sent twice.|
+|`async.mail.persistence-provider`|`hibernate5`|The persistence provider. Possible values are `hibernate5` and `mongodb`.|
+|`async.mail.new-session-on-immediate-send`|`false`|If `true` a new DB session is created for storing a message in the DB. It's needed if you want to send an email in case of an error when all changes in the DB are rolled back.|
+|`async.mail.task-pool-size`|`1`|Max count of parallel tasks for sending messages concurrently.|
+|`async.mail.capture-smtp-transcript`|`false`|If `true` the JavaMail SMTP debug output of every send attempt is stored with the attempt. The output can contain sensitive data, such as message content and, depending on the SMTP server, credentials.|
+|`async.mail.smtp-transcript-max-size`|`1048576`|The max number of characters of a stored SMTP transcript. Longer transcripts are truncated.|
 
-Configure the [mail](https://plugins.grails.org/plugin/grails/mail) plugin. The Asynchronous Mail plugin uses the [mail](https://plugins.grails.org/plugin/grails/mail) plugin for sending messages to the SMTP server.
+Durations accept the Spring Boot formats, such as `500ms`, `30s`, `5m` or a plain number of milliseconds.
 
-Usage
------
+Configure the [Mail Plugin](https://github.com/grails-plugins/grails-mail). The Asynchronous Mail Plugin uses the
+[Mail Plugin](https://github.com/grails-plugins/grails-mail) for sending messages to the SMTP server.
 
-If you already used the [mail](https://plugins.grails.org/plugin/grails/mail) plugin, you have to import class `AsynchronousMailService` to your class.
+## 📖 Usage
 
-```groovy
-import grails.plugin.asyncmail.AsynchronousMailService
-```
-
-Next, inject `asynchronousMailService` or it's alias `asyncMailService` into your class.
+Inject `AsyncMailService` (bean names `asyncMailService` and `asynchronousMailService`) into your class:
 
 ```groovy
-AsynchronousMailService asynchronousMailService
+import grails.plugin.asyncmail.AsyncMailService
+
+AsyncMailService asyncMailService
 ```
 
-or
-
-```groovy
-AsynchronousMailService asyncMailService
-```
-
-The `AsynchronousMailService` is a Grails service.
-
-Next, change your sendMail call.
+Then use it as you would use the `mailService` of the Mail Plugin:
 
 ```groovy
 asyncMailService.sendMail {
@@ -134,40 +133,79 @@ asyncMailService.sendMail {
 }
 ```
 
-Also see the sample application at <https://github.com/kefirfromperm/grails-asynchronous-mail-sample> (Grails 3).
+Every attempt to send a message is recorded as a `SendAttempt`, which also holds the SMTP transcript when
+`async.mail.capture-smtp-transcript` is enabled. The attempts are deleted together with their message, both when the
+plugin deletes a sent message and when a message is deleted in the UI. If your own code deletes messages, use
+`AsyncMailPersistenceService.delete(message, flush)` so that the attempts are deleted as well.
 
-The AsynchronousMailController and views
-----------------------------------------
+See [`examples/app1`](examples/app1) and [`examples/app2`](examples/app2) for example applications.
 
-You can create a controller and views for viewing and editing email messages in the DB.
+## 🖥️ The UI plugin
 
-```
-create-asynchronous-mail-controller com.example.MyMailController
-```
+The optional `grails-async-mail-ui` plugin adds pages for listing, filtering, viewing, editing, aborting and deleting
+queued messages, viewing their send attempts, and sending a test message. Add the dependency and open `/mail` in
+your application.
 
-Logging
--------
+The base URL can be changed:
 
-To enable full logging for the plugin just add the following lines to `/grails-app/conf/logback.groovy`.
-```groovy
-//...
-// Enable Asynchronous Mail plugin logging
-logger('grails.app.jobs.grails.plugin.asyncmail', TRACE, ['STDOUT'])
-logger('grails.app.services.grails.plugin.asyncmail', TRACE, ['STDOUT'])
-logger('grails.plugin.asyncmail', TRACE, ['STDOUT'])
-
-// Enable Quartz plugin logging
-logger('grails.plugins.quartz', DEBUG, ['STDOUT'])
-//...
+```yaml
+async-mail-ui:
+  url-base: /admin/mail
 ```
 
-Indexes
--------
+The pages show message content and recipients and let users change and delete messages, so make sure that only
+administrators can reach them. The plugin doesn't add any access control or CSRF protection by itself; use for example
+[Spring Security](https://github.com/apache/grails-spring-security) to secure the URLs.
+
+## ⬆️ Upgrading from 4.x
+
+* The artifact is now `io.github.gpc:grails-async-mail`. The UI that was generated with
+  `create-asynchronous-mail-controller` is replaced by the `grails-async-mail-ui` plugin.
+* Classes are renamed from `AsynchronousMail*` to `AsyncMail*`. These old names still work, but are deprecated and
+  will be removed in 6.0.0:
+
+  |Deprecated|Use instead|
+  |----------|-----------|
+  |`AsynchronousMailService`|`AsyncMailService`|
+  |`AsynchronousMailService.sendAsynchronousMail(Closure)`|`AsyncMailService.sendMail(Closure)` or `sendAsyncMail(Closure)`|
+  |`AsynchronousMailMessageBuilder`|`AsyncMailMessageBuilder`|
+  |`AsynchronousMailMessageBuilderFactory`|`AsyncMailMessageBuilderFactory`|
+  |`AsynchronousMailConfigService`|`AsyncMailConfigProperties`|
+  |`grails.plugin.asyncmail.Validator`|`grails.plugin.asyncmail.util.Validator`|
+
+  The bean names `asynchronousMailService`, `asynchronousMailMessageBuilderFactory` and
+  `asynchronousMailConfigService` also still work.
+* The configuration prefix is `async.mail` instead of `asynchronous.mail`, and intervals are durations (see above).
+  The old `asynchronous.mail.*` keys still work until 6.0.0, with a deprecation warning at startup. If both an old and
+  a new key are set, the new key is used.
+* These renames have no deprecated alias and need changes in your code:
+  * The domain classes `AsynchronousMailMessage` and `AsynchronousMailAttachment` are now `AsyncMailMessage` and
+    `AsyncMailAttachment`. Their tables are unchanged.
+  * The internal services are now `AsyncMailPersistenceService`, `AsyncMailProcessService` and `AsyncMailSendService`,
+    and the send job is now `MailJob`.
+  * The plugin name, used in `dependsOn` and `loadAfter` of other plugins, is now `asyncMail`.
+* The `async_mail_mess` table has a new `message_key` column and send attempts are stored in the new `async_mail_log`
+  table. Liquibase change logs for the [Database Migration Plugin](https://github.com/apache/grails-database-migration)
+  are included under `grails-async-mail/migrations`.
+
+## 📝 Logging
+
+To enable full logging for the plugin add the following to `grails-app/conf/application.yml`:
+
+```yaml
+logging:
+  level:
+    grails.app.jobs.grails.plugin.asyncmail: TRACE
+    grails.app.services.grails.plugin.asyncmail: TRACE
+    grails.plugin.asyncmail: TRACE
+    grails.plugins.quartz: DEBUG
+```
+
+## 🗂️ Indexes
 
 A recommendation is to create an index on the `async_mail_mess.status` column. It's result of my heuristic observations. Only DBA have to create indexes anyway.
 
-Issue tracking
---------------
+## 🐞 Issue tracking
 
 You can report bugs on [GitHub](https://github.com/gpc/grails-asynchronous-mail/issues?state=open).
 You also can ask questions in the [Grails Community Slack Channels](https://slack.grails.org/).
@@ -175,8 +213,7 @@ Please enable logs and attach them to your issue.
 
 Please review this project at [OpenHUB](https://www.openhub.net/p/grails-asynchronous-mail).
 
-Contribution
-------------
+## 🤝 Contribution
 
 If you want to contribute to the plugin just open a pull request to the repository
 <https://github.com/gpc/grails-asynchronous-mail>.

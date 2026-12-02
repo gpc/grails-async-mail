@@ -1,28 +1,18 @@
-plugins {
-    id 'com.gradle.develocity' version '3.19'
-    id 'com.gradle.common-custom-user-data-gradle-plugin' version '2.0.2'
+rootProject.name = 'grails-async-mail.ROOT'
+
+include('plugin-core')
+project(':plugin-core').with {
+    projectDir = file('plugins/core')
+    name = 'grails-async-mail'
 }
 
-def isCI = System.getenv('CI') != null
-def isLocal = !isCI
-def isAuthenticated = System.getenv('DEVELOCITY_ACCESS_KEY') != null
-
-develocity {
-    server = 'https://ge.grails.org'
-    buildScan {
-        tag('gpc')
-        tag('asynchronous-mail')
-        publishing.onlyIf { isAuthenticated }
-        uploadInBackground = isLocal
-    }
+include('plugin-ui')
+project(':plugin-ui').with {
+    projectDir = file('plugins/ui')
+    name = 'grails-async-mail-ui'
 }
 
-buildCache {
-    local { enabled = isLocal }
-    remote(develocity.buildCache) {
-        push = isCI && isAuthenticated
-        enabled = true
-    }
-}
-
-rootProject.name = 'asynchronous-mail'
+include('example-app1')
+include('example-app2')
+project(':example-app1').projectDir = file('examples/app1')
+project(':example-app2').projectDir = file('examples/app2')

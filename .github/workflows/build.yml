@@ -2,13 +2,13 @@ name: "Build"
 on:
   push:
     branches:
-      - '6.x.x'
+      - '7.x.x'
   pull_request:
     branches:
-      - '6.x.x'
+      - '7.x.x'
 env:
   JAVA_DISTRIBUTION: liberica
-  JAVA_VERSION: 11
+  JAVA_VERSION: 17
 jobs:
   build_project:
     name: "Build Project"
@@ -24,7 +24,9 @@ jobs:
       - name: "🐘 Setup Gradle"
         uses: gradle/actions/setup-gradle@v5
         with:
-          develocity-access-key: ${{ secrets.DEVELOCITY_ACCESS_KEY }}
+          build-scan-publish: true
+          build-scan-terms-of-use-url: https://gradle.com/terms-of-service
+          build-scan-terms-of-use-agree: yes
       - name: "🔨 Build Project"
         run: ./gradlew build --continue
   publish_snapshot:
@@ -43,7 +45,9 @@ jobs:
       - name: "🐘 Setup Gradle"
         uses: gradle/actions/setup-gradle@v5
         with:
-          develocity-access-key: ${{ secrets.DEVELOCITY_ACCESS_KEY }}
+          build-scan-publish: true
+          build-scan-terms-of-use-url: https://gradle.com/terms-of-service
+          build-scan-terms-of-use-agree: yes
       - name: "📤 Publish Snapshot version to Artifactory (repo.grails.org)"
         env:
           MAVEN_PUBLISH_USERNAME: ${{ secrets.MAVEN_PUBLISH_USERNAME }}

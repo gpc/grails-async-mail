@@ -1,5 +1,8 @@
 # JetBrains IntelliJ IDEA files
 .idea/
+!.idea/codeStyles/
+!.idea/codeStyles/Project.xml
+!.idea/codeStyles/codeStyleConfig.xml
 *.iml
 *.iws
 .gradle
@@ -25,3 +28,5 @@ plugin.xml
 .classpath
 .project
 test/reports
+
+!buildSrc/src/main/groovy/build

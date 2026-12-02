@@ -1,0 +1,48 @@
+# AGENTS.md
+
+## Project shape
+
+- This is a Grails 7 (`grailsVersion` in `gradle.properties`) / Java 17 multi-project build (`settings.gradle`): `plugins/core` is published as `grails-async-mail`, `plugins/ui` as `grails-async-mail-ui`, and `examples/app1`/`examples/app2` are executable test applications.
+- The core plugin persists mail as GORM domain objects and sends it later through Quartz; it depends on Grails Mail, Quartz, async, and a persistence provider (Hibernate 5 by default, MongoDB supported). The UI plugin depends on core and adds GSP/assets plus message-management screens.
+
+## Runtime flow
+
+1. `AsyncMailService.sendAsyncMail`/`sendMail` runs the closure DSL from `AsyncMailMessageBuilder`, validates/saves `AsyncMailMessage`, and optionally calls `MailJob.triggerNow()`.
+2. `AsyncMailAutoConfiguration` binds `AsyncMailConfigProperties`, removes old Quartz triggers (important for clusters), and schedules `MailJob` plus `ExpiredMessagesCollectorJob` unless disabled.
+3. `AsyncMailProcessService` asks `AsyncMailPersistenceService` for eligible IDs, ordered by priority, end date, attempts, and begin date. It processes IDs in a bounded async task pool with a new GORM session per worker.
+4. Each attempt is first marked `ERROR` and flushed when configured to reduce duplicate sends; successful sends become `SENT`, transient `MailException`s become `ATTEMPTED` until attempts are exhausted, and expired messages become `EXPIRED`. Fatal parse/preparation errors do not retry.
+5. `AsyncMailSendService` translates the stored message into the Grails Mail DSL, including HTML/alternative bodies, recipients, headers, reply/envelope addresses, and attachments. Every attempt is recorded as a `SendAttempt` (table `async_mail_log`, linked by `messageKey`, deleted with its message by `AsyncMailPersistenceService.delete`); optional SMTP debug output is captured under a lock and stored on the attempt (with truncation).
+
+## Where to make changes
+
+- Message fields, GORM mappings, validation, status helpers: `plugins/core/grails-app/domain/grails/plugin/asyncmail/AsyncMailMessage.groovy`.
+- Builder/closure API: `plugins/core/src/main/groovy/grails/plugin/asyncmail/AsyncMailMessageBuilder.groovy`; sending entry point: `AsyncMailService.groovy`.
+- Query/update and provider-specific behavior: `AsyncMailPersistenceService.groovy`; processing/retry/concurrency: `AsyncMailProcessService.groovy`; SMTP mapping: `AsyncMailSendService.groovy`.
+- Scheduling/bootstrap: `AsyncMailAutoConfiguration.groovy`, `MailJob.groovy`, and `ExpiredMessagesCollectorJob.groovy`. UI routes/views live under `plugins/ui/grails-app`.
+
+## Configuration and integration notes
+
+- Use the current `async.mail.*` prefix defined by `AsyncMailConfigProperties` (for example `async.mail.send-immediately`, `async.mail.messages-at-once`, `async.mail.persistence-provider`, and `async.mail.capture-smtp-transcript`). `AsyncMailMessageBuilder` takes its message defaults (`async.mail.defaults.*`, `async.mail.clear-after-sent`) from `AsyncMailConfigProperties`, not from raw `Config` lookups. The legacy `asynchronous.mail.*` keys are mapped to the new keys with a deprecation warning by `AsyncMailLegacyConfigEnvironmentPostProcessor` (registered in `META-INF/spring.factories`) until 6.0.0.
+- Defaults include a 1-minute send interval, 10m07s expiry collector interval, 100 messages per batch, one worker, Hibernate 5, and `useFlushOnSave=true`. `taskPoolSize` controls parallel sends; JavaMail debug capture is off by default because logs can contain sensitive data.
+- `AsyncMailMessage` uses table `async_mail_mess` and join tables for recipient/header collections; a database index on `async_mail_mess.status` is recommended. Hibernate uses a bulk expiry update; MongoDB iterates and saves expired messages.
+- The actual SMTP transport is supplied by the Grails Mail plugin. Configure that plugin and the application’s datasource/provider; the async plugin is not an SMTP client by itself.
+
+## Developer workflow
+
+- Use the checked-in wrapper from the repository root; Java 17 is required. Inspect tasks with `./gradlew tasks --all`.
+- Run unit tests with `./gradlew test` or target a module: `./gradlew :grails-async-mail:test`.
+- Run integration tests with `./gradlew integrationTest`, or the database-backed core example tests with `./gradlew :example-app1:integrationTest`; `./gradlew :example-app2:integrationTest` drives the UI plugin over HTTP against GreenMail.
+- Build/check everything with `./gradlew build` or `./gradlew check`; compile/package a plugin with `./gradlew :grails-async-mail:assemble` or `:grails-async-mail-ui:assemble`.
+- Run an example app using `./gradlew :example-app1:bootRun` or `./gradlew :example-app2:bootRun`. Test reports are under `build/reports/tests` and XML results under `build/test-results`.
+- For scheduler/queue issues, enable TRACE for `grails.plugin.asyncmail` and its `grails.app.jobs...`/`grails.app.services...` categories as shown in `README.md`; Quartz logs use `grails.plugins.quartz`.
+
+## Testing conventions
+
+- Core unit specs are Spock/Groovy under `plugins/core/src/test/groovy`; persistence and service integration coverage is in `examples/app1/src/integration-test/groovy` using H2/GreenMail-style application fixtures. Keep changes aligned with existing `*Spec.groovy` naming and package paths.
+- Preserve `@CompileStatic`/`@GrailsCompileStatic`, constructor injection, GORM transaction annotations, and the existing closure DSL rather than introducing a separate API style.
+- When changing message lifecycle, persistence queries, retry behavior, or configuration binding, update both the focused core spec and the relevant `example-app1` integration spec; verify MongoDB branches when touching provider-specific code.
+
+## Backwards compatibility
+
+- The pre 5.0.0 `AsynchronousMail*` names of the public API are kept as `@Deprecated(since = '5.0.0', forRemoval = true)` subclasses or delegates (`AsynchronousMailService`, `AsynchronousMailMessageBuilder`, `AsynchronousMailMessageBuilderFactory`, `AsynchronousMailConfigService`, `grails.plugin.asyncmail.Validator`). The auto-configuration creates the service and factory beans as the deprecated subclasses so that both the old and new types can be injected; places to change in 6.0.0 are marked `TODO 6.0.0`.
+- Don't add new behaviour to the deprecated classes; add it to the `AsyncMail*` classes.

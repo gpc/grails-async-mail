@@ -1,63 +1,33 @@
-buildscript {
-    repositories {
-        maven { url = 'https://repo.grails.org/grails/core' }
-    }
-    dependencies {
-        classpath "org.grails:grails-gradle-plugin:$grailsGradlePluginVersion"
-        classpath "com.bertramlabs.plugins:asset-pipeline-gradle:$assetPipelineVersion"
-        classpath "io.github.gradle-nexus:publish-plugin:$nexusPublishVersion"
-    }
-}
-
+// Workaround needed for nexus publishing bug
+// version and group must be specified in the root project
+// https://github.com/gradle-nexus/publish-plugin/issues/310
 version = projectVersion
 group = 'io.github.gpc'
-
-apply plugin: 'asset-pipeline'
-apply plugin: 'groovy'
-apply plugin: 'idea'
-apply plugin: 'io.github.gradle-nexus.publish-plugin'
-apply plugin: 'maven-publish'
-apply plugin: 'org.grails.grails-plugin'
-apply plugin: 'signing'
-
-repositories {
-    maven { url = 'https://repo.grails.org/grails/core' }
+subprojects {
+    if (projectDir.parentFile.name == 'plugins') {
+        apply(plugin: 'org.apache.grails.gradle.grails-publish')
+    }
 }
 
-dependencies {
-
-    compileOnly 'io.micronaut:micronaut-inject-groovy'
-
-    implementation 'org.grails:grails-core'
-    implementation 'org.grails:grails-logging'
-    implementation 'org.grails:grails-plugin-databinding'
-    implementation 'org.grails:grails-plugin-i18n'
-    implementation 'org.grails:grails-plugin-interceptors'
-    implementation 'org.grails:grails-plugin-rest'
-    implementation 'org.grails:grails-plugin-services'
-    implementation 'org.grails:grails-plugin-url-mappings'
-    implementation 'org.grails:grails-web-boot'
-    implementation 'org.grails.plugins:async'
-    implementation 'org.grails.plugins:cache'
-    implementation 'org.grails.plugins:gsp'
-    implementation 'org.grails.plugins:hibernate5'
-    implementation "org.grails.plugins:mail:$grailsMailVersion"
-    implementation 'org.grails.plugins:scaffolding'
-    // This is needed for the quartz-plugin in Grails 4.0.x, https://github.com/grails-plugins/grails-quartz/issues/107#issuecomment-575951471
-    implementation("org.quartz-scheduler:quartz:$quartzCoreVersion") { exclude(group: 'slf4j-api', module: 'c3p0') }
-    implementation "org.grails.plugins:quartz:$grailsQuartzVersion"
-
-    testCompileOnly 'io.micronaut:micronaut-inject-groovy'
-
-    testRuntimeOnly 'com.h2database:h2'
-    testRuntimeOnly 'org.apache.tomcat:tomcat-jdbc'
-
-    testImplementation 'org.grails:grails-gorm-testing-support'
-    testImplementation "org.spockframework:spock-core:$spockVersion"
-    testImplementation 'org.springframework.boot:spring-boot-starter-tomcat'
+subprojects {
+    repositories {
+        mavenCentral()
+        maven { url = uri('https://repo.grails.org/grails/restricted') }
+        maven {
+            url = uri('https://repository.apache.org/content/groups/snapshots')
+            content {
+                includeGroupAndSubgroups('org.apache.grails')
+                includeGroupAndSubgroups('org.apache.groovy')
+            }
+            mavenContent { snapshotsOnly() }
+        }
+        maven {
+            url = uri('https://repository.apache.org/content/repositories/staging')
+            content {
+                includeGroupAndSubgroups('org.apache.grails')
+                includeGroupAndSubgroups('org.apache.groovy')
+            }
+            mavenContent { releasesOnly() }
+        }
+    }
 }
-
-apply from: layout.projectDirectory.file('gradle/java-config.gradle')
-apply from: layout.projectDirectory.file('gradle/plugin-config.gradle')
-apply from: layout.projectDirectory.file('gradle/test-config.gradle')
-apply from: layout.projectDirectory.file('gradle/publish-config.gradle')

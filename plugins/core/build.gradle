@@ -1,0 +1,62 @@
+plugins {
+    id 'build.config.grails-plugin'
+    id 'org.apache.grails.gradle.grails-publish'
+}
+
+grailsPublish {
+    title = 'Grails Asynchronous Mail Plugin'
+    desc = 'Provides asynchronous mail sending capabilities for Grails applications.'
+    license.name = 'Apache-2.0'
+    githubSlug = 'gpc/grails-asynchronous-mail'
+    developers = [
+            kefirfromperm: 'Vitalii Samolovskikh',
+            stokito: 'Sergey Ponomarev',
+            ilopmar: 'Iván López',
+            burtbeckwith: 'Burt Beckwith',
+            puneetbehl: 'Puneet Behl',
+            aberbenni:  'Alessandro Berbenni',
+            dpcasady: 'Danny Casady',
+            SAgrawal14: 'Shashank Agrawal',
+            visheshd: 'Vishesh',
+            'micke-a': 'Mikael Andersson',
+            pgdoval: 'Pablo González Doval',
+            Uniqen: 'Magnus Dalin',
+            demon101: 'Demon',
+            matrei: 'Mattias Reichel',
+    ]
+}
+
+version = projectVersion
+group = 'io.github.gpc'
+
+dependencies {
+
+    implementation platform("org.apache.grails:grails-bom:$grailsVersion")
+
+    compileOnly 'org.apache.grails:grails-core' // provided
+
+    api "org.grails.plugins:grails-mail:$grailsMailVersion"
+
+    implementation 'org.apache.grails:grails-databinding'
+    implementation 'org.apache.grails:grails-interceptors'
+    implementation 'org.apache.grails:grails-rest-transforms'
+    implementation 'org.apache.grails:grails-services'
+    implementation 'org.apache.grails:grails-url-mappings'
+    implementation 'org.apache.grails:grails-web-boot'
+    implementation 'org.apache.grails:grails-async'
+    implementation 'org.apache.grails:grails-cache'
+    implementation 'org.apache.grails:grails-gsp'
+    implementation 'org.apache.grails:grails-data-hibernate5'
+    implementation "org.apache.grails:grails-quartz:$grailsQuartzVersion"
+    implementation 'org.springframework:spring-context-support', {
+        // impl: MailMessage
+    }
+
+    testRuntimeOnly 'com.h2database:h2'
+    testRuntimeOnly 'com.zaxxer:HikariCP'
+    testRuntimeOnly 'org.slf4j:slf4j-nop' // Get rid of warning about missing slf4j implementation during test task
+
+    testImplementation 'org.apache.grails:grails-testing-support-datamapping'
+    testImplementation 'org.spockframework:spock-core'
+    testImplementation 'org.springframework.boot:spring-boot-starter-tomcat'
+}

@@ -1,0 +1,44 @@
+plugins {
+    id 'build.config.grails-plugin'
+    id 'org.apache.grails.gradle.grails-gsp'
+    id 'cloud.wondrify.asset-pipeline'
+}
+
+version = projectVersion
+group = 'io.github.gpc'
+
+grailsPublish {
+    title = 'Grails Async Mail UI Plugin'
+    desc = 'Provides a Grails UI for the Grails Async Mail Plugin.'
+    license.name = 'Apache-2.0'
+    githubSlug = 'gpc/grails-asynchronous-mail'
+    developers = [
+        matrei: 'Mattias Reichel',
+    ]
+}
+
+dependencies {
+
+    api project(':grails-async-mail')
+
+    compileOnly 'org.apache.grails:grails-core' // Provided
+    implementation 'org.apache.grails:grails-web-boot'
+    implementation 'org.apache.grails:grails-databinding'
+    implementation 'org.apache.grails:grails-url-mappings'
+    implementation 'org.apache.grails:grails-layout'
+    implementation 'org.apache.grails:grails-gsp'
+    implementation 'org.webjars.npm:bootstrap:5.3.3'
+
+    compileOnly 'org.slf4j:slf4j-nop' // Get rid of warning about no SLF4J implementation in GSP compilation
+
+    runtimeOnly 'cloud.wondrify:asset-pipeline-grails'
+
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+}
+
+assets {
+    includes = [
+            'webjars/bootstrap/*/dist/css/bootstrap.css',
+            'webjars/bootstrap/*/dist/js/bootstrap.bundle.js'
+    ]
+}

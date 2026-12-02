@@ -6,7 +6,7 @@ env:
   GIT_USER_EMAIL: ${{ secrets.GIT_USER_EMAIL }}
   GIT_USER_NAME: ${{ secrets.GIT_USER_NAME }}
   JAVA_DISTRIBUTION: liberica
-  JAVA_VERSION: 11
+  JAVA_VERSION: 17
 jobs:
   release:
     name: "Release"
@@ -22,9 +22,11 @@ jobs:
       - name: "🐘 Setup Gradle"
         uses: gradle/actions/setup-gradle@v5
         with:
-          develocity-access-key: ${{ secrets.DEVELOCITY_ACCESS_KEY }}
+          build-scan-publish: true
+          build-scan-terms-of-use-url: https://gradle.com/terms-of-service
+          build-scan-terms-of-use-agree: yes
       - name: "⚙ Run pre-release"
-        uses: grails/github-actions/pre-release@main
+        uses: apache/grails-github-actions/pre-release@asf
       - name: "📤 Publish artifacts to Sonatype"
         env:
           SECRING_FILE: ${{ secrets.SECRING_FILE }}
@@ -39,4 +41,4 @@ jobs:
           publishToSonatype \
           closeAndReleaseSonatypeStagingRepository
       - name: "⚙️ Run post-release"
-        uses: grails/github-actions/post-release@main
+        uses: apache/grails-github-actions/post-release@asf
