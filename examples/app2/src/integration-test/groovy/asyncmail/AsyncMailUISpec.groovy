@@ -73,9 +73,9 @@ class AsyncMailUISpec extends Specification implements HttpClientSupport {
                     final message = AsyncMailMessage.findBySubject('UI test')
                     [status: message?.status, transcripts: message?.sendAttempts*.smtpTranscript]
                 }
-                sent.status == SENT
-                sent.transcripts.size() == 1
-                sent.transcripts[0].contains('someone@example.com')
+                assert sent.status == SENT
+                assert sent.transcripts.size() == 1
+                assert sent.transcripts[0].contains('someone@example.com')
             }
     }
 
