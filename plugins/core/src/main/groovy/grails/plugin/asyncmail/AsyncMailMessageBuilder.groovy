@@ -34,6 +34,8 @@ class AsyncMailMessageBuilder {
     final String defaultFrom
     final String defaultTo
     final String overrideAddress
+    final String overrideToAddress
+    final String overrideFromAddress
 
     AsyncMailMessageBuilder(
             boolean mimeCapable,
@@ -43,9 +45,12 @@ class AsyncMailMessageBuilder {
             MailMessageContentRenderer mailMessageContentRenderer = null
     ) {
         this.mimeCapable = mimeCapable
+        // Like the MailMessageBuilder of the Grails Mail plugin, which applies them when the message is sent
         this.overrideAddress = mailConfig.overrideAddress
-        this.defaultFrom = overrideAddress ?: mailConfig.defaults?.from
-        this.defaultTo = overrideAddress ?: mailConfig.defaults?.to
+        this.overrideToAddress = mailConfig.overrideToAddress ?: overrideAddress
+        this.overrideFromAddress = mailConfig.overrideFromAddress ?: overrideAddress
+        this.defaultFrom = overrideFromAddress ?: mailConfig.defaults?.from
+        this.defaultTo = overrideToAddress ?: mailConfig.defaults?.to
         this.fileTypeMap = fileTypeMap
         this.mailMessageContentRenderer = mailMessageContentRenderer
 

@@ -59,8 +59,30 @@ class AsyncMailMessageBuilderFactorySpec extends Specification {
 
         then:
             builder.overrideAddress == 'override@example.com'
+            builder.overrideFromAddress == 'override@example.com'
+            builder.overrideToAddress == 'override@example.com'
             builder.defaultFrom == 'override@example.com'
             builder.defaultTo == 'override@example.com'
+    }
+
+    void 'uses the separate override addresses before the override address'() {
+        given:
+            final factory = new AsyncMailMessageBuilderFactory(
+                    mailConfig: mailConfig().tap {
+                        overrideAddress = 'override@example.com'
+                        overrideFromAddress = 'from@example.com'
+                        overrideToAddress = 'to@example.com'
+                    }
+            )
+
+        when:
+            final builder = factory.createBuilder()
+
+        then:
+            builder.overrideFromAddress == 'from@example.com'
+            builder.overrideToAddress == 'to@example.com'
+            builder.defaultFrom == 'from@example.com'
+            builder.defaultTo == 'to@example.com'
     }
 
     void 'applies the configured message defaults to new messages'() {
