@@ -143,6 +143,8 @@ if (location.href.indexOf('is-external=true') == -1) {
 </dt><dd><div class="block">The pre 5.0.0 configuration service, now a read-only view of <a href='../../../grails/plugin/asyncmail/AsyncMailConfigProperties.html' title='AsyncMailConfigProperties'>AsyncMailConfigProperties</a>.</div></dd>
 <dt><span class="strong"><a href="grails/plugin/asyncmail/AsynchronousMailConfigService.html#AsynchronousMailConfigService(grails.plugin.asyncmail.AsyncMailConfigProperties)" title="Constructor in AsynchronousMailConfigService">AsynchronousMailConfigService(grails.plugin.asyncmail.AsyncMailConfigProperties)</a></span> - Constructor in <a href="grails/plugin/asyncmail/AsynchronousMailConfigService.html">AsynchronousMailConfigService</a>
 </dt><dd> <div class="block"></div></dd>
+<dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailAutoConfiguration.html#asynchronousMailConfigService(grails.plugin.asyncmail.AsyncMailConfigProperties)" title="Method in AsyncMailAutoConfiguration">asynchronousMailConfigService(grails.plugin.asyncmail.AsyncMailConfigProperties)</a></span> - Method in <a href="grails/plugin/asyncmail/AsyncMailAutoConfiguration.html">AsyncMailAutoConfiguration</a>
+</dt><dd> <div class="block"></div></dd>
 <dt><span class="strong"><a href="grails/plugin/asyncmail/AsynchronousMailMessageBuilder.html" title="Class in grails.plugin.asyncmail">AsynchronousMailMessageBuilder</a></span> - Class in <a href="./grails/plugin/asyncmail/package-summary.html">grails.plugin.asyncmail</a>
 </dt><dd><div class="block">The pre 5.0.0 name of <a href='../../../grails/plugin/asyncmail/AsyncMailMessageBuilder.html' title='AsyncMailMessageBuilder'>AsyncMailMessageBuilder</a>.</div></dd>
 <dt><span class="strong"><a href="grails/plugin/asyncmail/AsynchronousMailMessageBuilder.html#AsynchronousMailMessageBuilder(boolean, grails.plugin.asyncmail.AsyncMailConfigProperties, grails.plugins.mail.MailConfigurationProperties, jakarta.activation.FileTypeMap, grails.plugins.mail.MailMessageContentRenderer)" title="Constructor in AsynchronousMailMessageBuilder">AsynchronousMailMessageBuilder(boolean, grails.plugin.asyncmail.AsyncMailConfigProperties, grails.plugins.mail.MailConfigurationProperties, jakarta.activation.FileTypeMap, grails.plugins.mail.MailMessageContentRenderer)</a></span> - Constructor in <a href="grails/plugin/asyncmail/AsynchronousMailMessageBuilder.html">AsynchronousMailMessageBuilder</a>
@@ -155,9 +157,15 @@ if (location.href.indexOf('is-external=true') == -1) {
 </dt><dd><div class="block">The pre 5.0.0 name of <a href='../../../grails/plugin/asyncmail/AsyncMailService.html' title='AsyncMailService'>AsyncMailService</a>.</div></dd>
 <dt><span class="strong"><a href="grails/plugin/asyncmail/AsynchronousMailService.html#AsynchronousMailService(grails.plugin.asyncmail.AsyncMailPersistenceService, grails.plugin.asyncmail.AsyncMailMessageBuilderFactory, grails.plugin.asyncmail.AsyncMailConfigProperties)" title="Constructor in AsynchronousMailService">AsynchronousMailService(grails.plugin.asyncmail.AsyncMailPersistenceService, grails.plugin.asyncmail.AsyncMailMessageBuilderFactory, grails.plugin.asyncmail.AsyncMailConfigProperties)</a></span> - Constructor in <a href="grails/plugin/asyncmail/AsynchronousMailService.html">AsynchronousMailService</a>
 </dt><dd> <div class="block"></div></dd>
+<dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailAutoConfiguration.html#asyncMailApplicationRunner(org.springframework.context.ApplicationContext, grails.plugin.asyncmail.AsyncMailConfigProperties)" title="Method in AsyncMailAutoConfiguration">asyncMailApplicationRunner(org.springframework.context.ApplicationContext, grails.plugin.asyncmail.AsyncMailConfigProperties)</a></span> - Method in <a href="grails/plugin/asyncmail/AsyncMailAutoConfiguration.html">AsyncMailAutoConfiguration</a>
+</dt><dd> <div class="block"></div></dd>
 <dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailAttachment.html" title="Class in grails.plugin.asyncmail">AsyncMailAttachment</a></span> - Class in <a href="./grails/plugin/asyncmail/package-summary.html">grails.plugin.asyncmail</a>
 </dt><dd><div class="block">Represents an attachment for a mail message.</div></dd>
 <dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailAttachment.html#AsyncMailAttachment()" title="Constructor in AsyncMailAttachment">AsyncMailAttachment()</a></span> - Constructor in <a href="grails/plugin/asyncmail/AsyncMailAttachment.html">AsyncMailAttachment</a>
+</dt><dd> <div class="block"></div></dd>
+<dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailAutoConfiguration.html" title="Class in grails.plugin.asyncmail">AsyncMailAutoConfiguration</a></span> - Class in <a href="./grails/plugin/asyncmail/package-summary.html">grails.plugin.asyncmail</a>
+</dt><dd><div class="block"></div></dd>
+<dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailAutoConfiguration.html#AsyncMailAutoConfiguration()" title="Constructor in AsyncMailAutoConfiguration">AsyncMailAutoConfiguration()</a></span> - Constructor in <a href="grails/plugin/asyncmail/AsyncMailAutoConfiguration.html">AsyncMailAutoConfiguration</a>
 </dt><dd> <div class="block"></div></dd>
 <dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailConfigProperties.html" title="Class in grails.plugin.asyncmail">AsyncMailConfigProperties</a></span> - Class in <a href="./grails/plugin/asyncmail/package-summary.html">grails.plugin.asyncmail</a>
 </dt><dd><div class="block"></div></dd>
@@ -168,13 +176,8 @@ if (location.href.indexOf('is-external=true') == -1) {
 <dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailConfigProperties.html#AsyncMailConfigProperties()" title="Constructor in AsyncMailConfigProperties">AsyncMailConfigProperties()</a></span> - Constructor in <a href="grails/plugin/asyncmail/AsyncMailConfigProperties.html">AsyncMailConfigProperties</a>
 </dt><dd> <div class="block"></div></dd>
 <dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailGrailsPlugin.html" title="Class in grails.plugin.asyncmail">AsyncMailGrailsPlugin</a></span> - Class in <a href="./grails/plugin/asyncmail/package-summary.html">grails.plugin.asyncmail</a>
-</dt><dd><div class="block">The plugin descriptor. </div></dd>
+</dt><dd><div class="block"></div></dd>
 <dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailGrailsPlugin.html#AsyncMailGrailsPlugin()" title="Constructor in AsyncMailGrailsPlugin">AsyncMailGrailsPlugin()</a></span> - Constructor in <a href="grails/plugin/asyncmail/AsyncMailGrailsPlugin.html">AsyncMailGrailsPlugin</a>
-</dt><dd> <div class="block"></div></dd>
-<dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailJobScheduler.html" title="Class in grails.plugin.asyncmail">AsyncMailJobScheduler</a></span> - Class in <a href="./grails/plugin/asyncmail/package-summary.html">grails.plugin.asyncmail</a>
-</dt><dd><div class="block">Schedules the send job and the expired messages collector job when the application has started,
- unless asynchronous mail sending is disabled.</div></dd>
-<dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailJobScheduler.html#AsyncMailJobScheduler(org.springframework.context.ApplicationContext, grails.plugin.asyncmail.AsyncMailConfigProperties)" title="Constructor in AsyncMailJobScheduler">AsyncMailJobScheduler(org.springframework.context.ApplicationContext, grails.plugin.asyncmail.AsyncMailConfigProperties)</a></span> - Constructor in <a href="grails/plugin/asyncmail/AsyncMailJobScheduler.html">AsyncMailJobScheduler</a>
 </dt><dd> <div class="block"></div></dd>
 <dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailLegacyConfigEnvironmentPostProcessor.html" title="Class in grails.plugin.asyncmail">AsyncMailLegacyConfigEnvironmentPostProcessor</a></span> - Class in <a href="./grails/plugin/asyncmail/package-summary.html">grails.plugin.asyncmail</a>
 </dt><dd><div class="block">Keeps the configuration keys of the plugin before 5.0.0 (<CODE>asynchronous.mail.*</CODE>) working
@@ -191,6 +194,8 @@ if (location.href.indexOf('is-external=true') == -1) {
 </dt><dd> <div class="block"></div></dd>
 <dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailMessageBuilderFactory.html" title="Class in grails.plugin.asyncmail">AsyncMailMessageBuilderFactory</a></span> - Class in <a href="./grails/plugin/asyncmail/package-summary.html">grails.plugin.asyncmail</a>
 </dt><dd><div class="block">Create a message builder.</div></dd>
+<dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailAutoConfiguration.html#asyncMailMessageBuilderFactory(grails.plugin.asyncmail.AsyncMailConfigProperties, ObjectProvider<MailConfigurationProperties>, ObjectProvider<MailMessageContentRenderer>, ObjectProvider<MailSender>)" title="Method in AsyncMailAutoConfiguration">asyncMailMessageBuilderFactory(grails.plugin.asyncmail.AsyncMailConfigProperties, ObjectProvider&lt;MailConfigurationProperties&gt;, ObjectProvider&lt;MailMessageContentRenderer&gt;, ObjectProvider&lt;MailSender&gt;)</a></span> - Method in <a href="grails/plugin/asyncmail/AsyncMailAutoConfiguration.html">AsyncMailAutoConfiguration</a>
+</dt><dd> <div class="block"></div></dd>
 <dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailMessageBuilderFactory.html#AsyncMailMessageBuilderFactory()" title="Constructor in AsyncMailMessageBuilderFactory">AsyncMailMessageBuilderFactory()</a></span> - Constructor in <a href="grails/plugin/asyncmail/AsyncMailMessageBuilderFactory.html">AsyncMailMessageBuilderFactory</a>
 </dt><dd> <div class="block"></div></dd>
 <dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailPersistenceService.html" title="Class in grails.plugin.asyncmail">AsyncMailPersistenceService</a></span> - Class in <a href="./grails/plugin/asyncmail/package-summary.html">grails.plugin.asyncmail</a>
@@ -215,13 +220,15 @@ if (location.href.indexOf('is-external=true') == -1) {
 </dt><dd> <div class="block"></div></dd>
 <dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailService.html" title="Class in grails.plugin.asyncmail">AsyncMailService</a></span> - Class in <a href="./grails/plugin/asyncmail/package-summary.html">grails.plugin.asyncmail</a>
 </dt><dd><div class="block"></div></dd>
+<dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailAutoConfiguration.html#asyncMailService(grails.plugin.asyncmail.AsyncMailPersistenceService, grails.plugin.asyncmail.AsyncMailMessageBuilderFactory, grails.plugin.asyncmail.AsyncMailConfigProperties)" title="Method in AsyncMailAutoConfiguration">asyncMailService(grails.plugin.asyncmail.AsyncMailPersistenceService, grails.plugin.asyncmail.AsyncMailMessageBuilderFactory, grails.plugin.asyncmail.AsyncMailConfigProperties)</a></span> - Method in <a href="grails/plugin/asyncmail/AsyncMailAutoConfiguration.html">AsyncMailAutoConfiguration</a>
+</dt><dd> <div class="block"></div></dd>
 <dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailService.html#AsyncMailService(grails.plugin.asyncmail.AsyncMailPersistenceService, grails.plugin.asyncmail.AsyncMailMessageBuilderFactory, grails.plugin.asyncmail.AsyncMailConfigProperties)" title="Constructor in AsyncMailService">AsyncMailService(grails.plugin.asyncmail.AsyncMailPersistenceService, grails.plugin.asyncmail.AsyncMailMessageBuilderFactory, grails.plugin.asyncmail.AsyncMailConfigProperties)</a></span> - Constructor in <a href="grails/plugin/asyncmail/AsyncMailService.html">AsyncMailService</a>
 </dt><dd> <div class="block"></div></dd>
 <dt><span class="strong"><a href="grails/plugin/asyncmail/ui/TestMessageController.html#asyncMailService" title="Property in TestMessageController">asyncMailService</a></span> - Property in <a href="grails/plugin/asyncmail/ui/TestMessageController.html">TestMessageController</a>
 </dt><dd> <div class="block"></div></dd>
-<dt><span class="strong"><a href="grails/plugin/asyncmail/ui/AsyncMailUiGrailsPlugin.html" title="Class in grails.plugin.asyncmail.ui">AsyncMailUiGrailsPlugin</a></span> - Class in <a href="./grails/plugin/asyncmail/ui/package-summary.html">grails.plugin.asyncmail.ui</a>
+<dt><span class="strong"><a href="grails/plugin/asyncmail/ui/AsyncMailUIGrailsPlugin.html" title="Class in grails.plugin.asyncmail.ui">AsyncMailUIGrailsPlugin</a></span> - Class in <a href="./grails/plugin/asyncmail/ui/package-summary.html">grails.plugin.asyncmail.ui</a>
 </dt><dd><div class="block"></div></dd>
-<dt><span class="strong"><a href="grails/plugin/asyncmail/ui/AsyncMailUiGrailsPlugin.html#AsyncMailUiGrailsPlugin()" title="Constructor in AsyncMailUiGrailsPlugin">AsyncMailUiGrailsPlugin()</a></span> - Constructor in <a href="grails/plugin/asyncmail/ui/AsyncMailUiGrailsPlugin.html">AsyncMailUiGrailsPlugin</a>
+<dt><span class="strong"><a href="grails/plugin/asyncmail/ui/AsyncMailUIGrailsPlugin.html#AsyncMailUIGrailsPlugin()" title="Constructor in AsyncMailUIGrailsPlugin">AsyncMailUIGrailsPlugin()</a></span> - Constructor in <a href="grails/plugin/asyncmail/ui/AsyncMailUIGrailsPlugin.html">AsyncMailUIGrailsPlugin</a>
 </dt><dd> <div class="block"></div></dd>
 <dt><span class="strong"><a href="grails/plugin/asyncmail/ui/AsyncMailUITagLib.html" title="Class in grails.plugin.asyncmail.ui">AsyncMailUITagLib</a></span> - Class in <a href="./grails/plugin/asyncmail/ui/package-summary.html">grails.plugin.asyncmail.ui</a>
 </dt><dd><div class="block"></div></dd>
@@ -261,8 +268,6 @@ if (location.href.indexOf('is-external=true') == -1) {
 <dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailMessage.html#bcc" title="Property in AsyncMailMessage">bcc</a></span> - Property in <a href="grails/plugin/asyncmail/AsyncMailMessage.html">AsyncMailMessage</a>
 </dt><dd> <div class="block"></div></dd>
 <dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailMessageBuilder.html#bcc(List<? extends CharSequence>)" title="Method in AsyncMailMessageBuilder">bcc(List&lt;? extends CharSequence&gt;)</a></span> - Method in <a href="grails/plugin/asyncmail/AsyncMailMessageBuilder.html">AsyncMailMessageBuilder</a>
-</dt><dd> <div class="block"></div></dd>
-<dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailGrailsPlugin.html#beans" title="Property in AsyncMailGrailsPlugin">beans</a></span> - Property in <a href="grails/plugin/asyncmail/AsyncMailGrailsPlugin.html">AsyncMailGrailsPlugin</a>
 </dt><dd> <div class="block"></div></dd>
 <dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailMessage.html#beginDate" title="Property in AsyncMailMessage">beginDate</a></span> - Property in <a href="grails/plugin/asyncmail/AsyncMailMessage.html">AsyncMailMessage</a>
 </dt><dd> <div class="block"></div></dd>
@@ -342,13 +347,11 @@ if (location.href.indexOf('is-external=true') == -1) {
 </dt><dd> <div class="block">Delete the attachments of a message. </div></dd>
 <dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailGrailsPlugin.html#dependsOn" title="Property in AsyncMailGrailsPlugin">dependsOn</a></span> - Property in <a href="grails/plugin/asyncmail/AsyncMailGrailsPlugin.html">AsyncMailGrailsPlugin</a>
 </dt><dd> <div class="block"></div></dd>
-<dt><span class="strong"><a href="grails/plugin/asyncmail/ui/AsyncMailUiGrailsPlugin.html#dependsOn" title="Property in AsyncMailUiGrailsPlugin">dependsOn</a></span> - Property in <a href="grails/plugin/asyncmail/ui/AsyncMailUiGrailsPlugin.html">AsyncMailUiGrailsPlugin</a>
+<dt><span class="strong"><a href="grails/plugin/asyncmail/ui/AsyncMailUIGrailsPlugin.html#dependsOn" title="Property in AsyncMailUIGrailsPlugin">dependsOn</a></span> - Property in <a href="grails/plugin/asyncmail/ui/AsyncMailUIGrailsPlugin.html">AsyncMailUIGrailsPlugin</a>
 </dt><dd> <div class="block"></div></dd>
 <dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailConfigProperties.html#disable" title="Property in AsyncMailConfigProperties">disable</a></span> - Property in <a href="grails/plugin/asyncmail/AsyncMailConfigProperties.html">AsyncMailConfigProperties</a>
 </dt><dd> <div class="block"></div></dd>
 <dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailMessageBuilder.html#doRender(java.util.Map)" title="Method in AsyncMailMessageBuilder">doRender(java.util.Map)</a></span> - Method in <a href="grails/plugin/asyncmail/AsyncMailMessageBuilder.html">AsyncMailMessageBuilder</a>
-</dt><dd> <div class="block"></div></dd>
-<dt><span class="strong"><a href="grails/plugin/asyncmail/ui/AsyncMailUiGrailsPlugin.html#doWithApplicationContext()" title="Method in AsyncMailUiGrailsPlugin">doWithApplicationContext()</a></span> - Method in <a href="grails/plugin/asyncmail/ui/AsyncMailUiGrailsPlugin.html">AsyncMailUiGrailsPlugin</a>
 </dt><dd> <div class="block"></div></dd>
 </dl>
 
@@ -444,7 +447,7 @@ if (location.href.indexOf('is-external=true') == -1) {
 </dt><dd> <div class="block"></div></dd>
 <dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailGrailsPlugin.html#grailsVersion" title="Property in AsyncMailGrailsPlugin">grailsVersion</a></span> - Property in <a href="grails/plugin/asyncmail/AsyncMailGrailsPlugin.html">AsyncMailGrailsPlugin</a>
 </dt><dd> <div class="block"></div></dd>
-<dt><span class="strong"><a href="grails/plugin/asyncmail/ui/AsyncMailUiGrailsPlugin.html#grailsVersion" title="Property in AsyncMailUiGrailsPlugin">grailsVersion</a></span> - Property in <a href="grails/plugin/asyncmail/ui/AsyncMailUiGrailsPlugin.html">AsyncMailUiGrailsPlugin</a>
+<dt><span class="strong"><a href="grails/plugin/asyncmail/ui/AsyncMailUIGrailsPlugin.html#grailsVersion" title="Property in AsyncMailUIGrailsPlugin">grailsVersion</a></span> - Property in <a href="grails/plugin/asyncmail/ui/AsyncMailUIGrailsPlugin.html">AsyncMailUIGrailsPlugin</a>
 </dt><dd> <div class="block"></div></dd>
 <dt><span class="strong"><a href="grails/plugin/asyncmail/ExpiredMessagesCollectorJob.html#group" title="Property in ExpiredMessagesCollectorJob">group</a></span> - Property in <a href="grails/plugin/asyncmail/ExpiredMessagesCollectorJob.html">ExpiredMessagesCollectorJob</a>
 </dt><dd> <div class="block"></div></dd>
@@ -638,10 +641,6 @@ if (location.href.indexOf('is-external=true') == -1) {
 
 <dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailMessageBuilder.html#overrideAddress" title="Property in AsyncMailMessageBuilder">overrideAddress</a></span> - Property in <a href="grails/plugin/asyncmail/AsyncMailMessageBuilder.html">AsyncMailMessageBuilder</a>
 </dt><dd> <div class="block"></div></dd>
-<dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailMessageBuilder.html#overrideFromAddress" title="Property in AsyncMailMessageBuilder">overrideFromAddress</a></span> - Property in <a href="grails/plugin/asyncmail/AsyncMailMessageBuilder.html">AsyncMailMessageBuilder</a>
-</dt><dd> <div class="block"></div></dd>
-<dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailMessageBuilder.html#overrideToAddress" title="Property in AsyncMailMessageBuilder">overrideToAddress</a></span> - Property in <a href="grails/plugin/asyncmail/AsyncMailMessageBuilder.html">AsyncMailMessageBuilder</a>
-</dt><dd> <div class="block"></div></dd>
 </dl>
 
     
@@ -684,8 +683,6 @@ if (location.href.indexOf('is-external=true') == -1) {
 <dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailMessage.html#replyTo" title="Property in AsyncMailMessage">replyTo</a></span> - Property in <a href="grails/plugin/asyncmail/AsyncMailMessage.html">AsyncMailMessage</a>
 </dt><dd> <div class="block"></div></dd>
 <dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailMessageBuilder.html#replyTo(java.lang.CharSequence)" title="Method in AsyncMailMessageBuilder">replyTo(java.lang.CharSequence)</a></span> - Method in <a href="grails/plugin/asyncmail/AsyncMailMessageBuilder.html">AsyncMailMessageBuilder</a>
-</dt><dd> <div class="block"></div></dd>
-<dt><span class="strong"><a href="grails/plugin/asyncmail/AsyncMailJobScheduler.html#run(org.springframework.boot.ApplicationArguments)" title="Method in AsyncMailJobScheduler">run(org.springframework.boot.ApplicationArguments)</a></span> - Method in <a href="grails/plugin/asyncmail/AsyncMailJobScheduler.html">AsyncMailJobScheduler</a>
 </dt><dd> <div class="block"></div></dd>
 </dl>
 
