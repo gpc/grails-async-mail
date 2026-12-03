@@ -18,7 +18,7 @@ import org.springframework.core.env.MapPropertySource
  *
  * <p>The mapped values have the lowest precedence, so a current key always wins over a legacy key.
  *
- * TODO 6.0.0: Remove together with its registration in META-INF/spring.factories
+ * TODO 7.0.0: Remove together with its registration in META-INF/spring.factories
  */
 @CompileStatic
 class AsyncMailLegacyConfigEnvironmentPostProcessor implements EnvironmentPostProcessor, Ordered {
@@ -63,7 +63,7 @@ class AsyncMailLegacyConfigEnvironmentPostProcessor implements EnvironmentPostPr
             }
             log.warn(
                     "The configuration property '$legacyKey' is deprecated " +
-                    "and will be removed in 6.0.0. Use '$key' instead."
+                    "and will be removed in 7.0.0. Use '$key' instead."
             )
             mapped[key] = value
         }
