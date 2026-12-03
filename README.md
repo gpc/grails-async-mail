@@ -28,7 +28,7 @@ implementation 'io.github.gpc:grails-async-mail-ui:6.0.0-SNAPSHOT'
 ```
 
 Snapshots of the next version are published to the Maven Central snapshot repository, `https://central.sonatype.com/repository/maven-snapshots/`, which has to be added to the repositories.
-For Grails 7, use version 5.0.x. See the documentation for the versions for earlier Grails versions, and for upgrading from version 4.x.
+For Grails 7, use version 5.0.x. See the documentation for the versions for earlier Grails versions, and for upgrading from earlier versions.
 
 ## 🚀 Usage
 

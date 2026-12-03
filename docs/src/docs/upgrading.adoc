@@ -1,5 +1,50 @@
+[[upgrading-5x]]
+== Upgrading from Version 5
+
+Version 6 is for Grails 8, as version 5 is for Grails 7. Its API and configuration are the same as in version 5,
+so most of the upgrade is the upgrade of your application to Grails 8. To upgrade from version 4, also see
+<<upgrading>>.
+
+[[upgrading-5x-requirements]]
+=== Requirements
+
+Version 6 requires Grails 8 and Java 21. Upgrade your application to Grails 8 first, see the
+https://grails.apache.org/docs/8.0.0/guide/upgrading.html[upgrade guide of Grails], and then change the version of
+the plugin, see <<installation>>.
+
+[[upgrading-5x-database]]
+=== Database
+
+The tables are unchanged, so the database needs no migration. Grails 8 makes the properties of domain classes
+nullable unless their constraints say otherwise, but the plugin declares its required properties `nullable: false`, so
+Hibernate creates their columns `NOT NULL`, as before.
+
+[[upgrading-5x-ui]]
+=== UI Plugin
+
+* The plugin no longer depends on `grails-layout`. The layout module of your application applies the layout of the
+pages: `grails-sitemesh3`, which the applications that Grails 8 generates use, or `grails-layout`. If your application
+has neither, add one. The plugin logs a warning at startup when it finds neither.
+* The plugin name, used in `dependsOn` and `loadAfter` of other plugins, is now `asyncMailUi` instead of `asyncMailUI`.
+* The views submit their forms with `<g:formActionSubmit>`, since Grails 8 removed `<g:actionSubmit>`. If your
+application overrides views of the plugin, change them the same way.
+
+[[upgrading-5x-deprecations]]
+=== Deprecated Names and Properties
+
+The names and the `asynchronous.mail.*` configuration properties that version 5.0.0 deprecated, see
+<<upgrading-names>> and <<upgrading-configuration>>, still work in version 6. They will be removed in 7.0.0.
+
+[[upgrading-5x-other]]
+=== Other Changes
+
+* The plugins have Spring Boot configuration metadata, so IDEs complete and describe the configuration properties in
+`application.yml`, and mark the `asynchronous.mail.*` properties as deprecated.
+* The log messages about scheduling the jobs come from `grails.plugin.asyncmail.AsyncMailJobScheduler` instead of
+`grails.plugin.asyncmail.AsyncMailAutoConfiguration`.
+
 [[upgrading]]
-== Upgrading from 4.x
+== Upgrading from Version 4
 
 [[upgrading-dependencies]]
 === Dependencies
