@@ -117,14 +117,13 @@ class AsyncMailUISpec extends Specification {
         given:
             final id = createMessage()
 
-        and: 'the submit button of the edit form'
+        and: 'the URL the update button of the edit form submits to'
             final editPage = get("/admin/mail/edit?id=${id}").body()
-            final submitName = (editPage =~ /<input type="submit" name="(_action_[^"]+)" value="Update"/)[0][1]
+            final updateUrl = (editPage =~ /<input type="submit" formaction="([^"]+)"[^>]*value="Update"/)[0][1]
 
         when: 'the form is submitted with a new priority'
-            final response = post('/admin/mail', [
+            final response = post(updateUrl, [
                     id: id,
-                    (submitName): 'Update',
                     status: 'CREATED',
                     priority: 7,
                     maxAttemptsCount: 2,
@@ -142,7 +141,7 @@ class AsyncMailUISpec extends Specification {
             final id = createMessage(status)
 
         expect:
-            get("/admin/mail/show?id=${id}").body().contains('name="_action_edit"') == editable
+            get("/admin/mail/show?id=${id}").body().contains('formaction="/admin/mail/edit"') == editable
 
         where:
             status    | editable
