@@ -9,6 +9,7 @@ version = projectVersion
 group = 'io.github.gpc'
 
 tasks.named('asciidoctor', AsciidoctorTask) {
+    notCompatibleWithConfigurationCache('The Asciidoctor Gradle plugin does not support the configuration cache')
     sourceDir = layout.projectDirectory.dir('src/docs')
     outputDir = layout.buildDirectory.dir('docs')
     sources {

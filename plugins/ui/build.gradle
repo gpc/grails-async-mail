@@ -32,8 +32,6 @@ dependencies {
     compileOnly 'org.slf4j:slf4j-nop' // Get rid of warning about no SLF4J implementation in GSP compilation
 
     runtimeOnly 'cloud.wondrify:asset-pipeline-grails'
-
-    developmentOnly 'org.springframework.boot:spring-boot-devtools'
 }
 
 assets {

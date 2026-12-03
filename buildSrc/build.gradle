@@ -21,9 +21,10 @@ repositories {
 
 dependencies {
     implementation platform("org.apache.grails:grails-bom:${versions['grailsVersion']}")
-    implementation 'cloud.wondrify:asset-pipeline-gradle'
+    // The versions of Grails 8.0.0 don't support the configuration cache; remove the versions with Grails 8.0.1
+    implementation 'cloud.wondrify:asset-pipeline-gradle:5.2.3'
     implementation 'org.apache.grails:grails-gradle-plugins'
-    implementation 'org.apache.grails.gradle:grails-publish'
+    implementation 'org.apache.grails.gradle:grails-publish:1.0.0'
 }
 
 gradlePlugin {
