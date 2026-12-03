@@ -61,11 +61,11 @@
                 <label class="form-check-label" for="markDelete"><g:message code="asyncMailUI.field.deleteAfterSent" default="Delete after sent"/></label>
             </div>
             <div class="d-flex gap-2 justify-content-end">
-                <g:actionSubmit class="btn btn-primary" value="${g.message(code: 'asyncMailUI.action.update', default: 'Update')}"/>
+                <g:formActionSubmit class="btn btn-primary" action="update" value="${g.message(code: 'asyncMailUI.action.update', default: 'Update')}"/>
                 <g:if test="${message.abortable}">
-                    <g:actionSubmit class="btn btn-warning" action="abort" onclick="return confirm('${g.message(code: 'asyncMailUI.confirm.action', default: 'Are you sure?')}');" value="${g.message(code: 'asyncMailUI.action.abort', default: 'Abort')}"/>
+                    <g:formActionSubmit class="btn btn-warning" action="abort" onclick="return confirm('${g.message(code: 'asyncMailUI.confirm.action', default: 'Are you sure?')}');" value="${g.message(code: 'asyncMailUI.action.abort', default: 'Abort')}"/>
                 </g:if>
-                <g:actionSubmit class="btn btn-danger" onclick="return confirm('${g.message(code: 'asyncMailUI.confirm.action', default: 'Are you sure?')}');" action="delete" value="${g.message(code: 'asyncMailUI.action.delete', default: 'Delete')}"/>
+                <g:formActionSubmit class="btn btn-danger" onclick="return confirm('${g.message(code: 'asyncMailUI.confirm.action', default: 'Are you sure?')}');" action="delete" value="${g.message(code: 'asyncMailUI.action.delete', default: 'Delete')}"/>
             </div>
         </g:form>
     </div>

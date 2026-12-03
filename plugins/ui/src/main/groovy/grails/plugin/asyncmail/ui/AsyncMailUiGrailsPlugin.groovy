@@ -8,7 +8,7 @@ import grails.plugins.Plugin
 @Slf4j
 @CompileStatic
 @SuppressWarnings('unused')
-class AsyncMailUIGrailsPlugin extends Plugin {
+class AsyncMailUiGrailsPlugin extends Plugin {
 
     def grailsVersion = '8.0.0 > *'
     def dependsOn = [asyncMail: '6.0.0 > *']
