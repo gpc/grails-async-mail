@@ -1,12 +1,12 @@
 package asyncmail
 
 import java.net.http.HttpClient
-import java.net.http.HttpRequest
-import java.net.http.HttpResponse
 
 import spock.lang.Shared
 import spock.lang.Specification
 import spock.util.concurrent.PollingConditions
+
+import org.apache.grails.testing.http.client.HttpClientSupport
 
 import grails.plugin.asyncmail.AsyncMailMessage
 import grails.plugin.asyncmail.SendAttempt
@@ -18,12 +18,20 @@ import static grails.plugin.asyncmail.enums.MessageStatus.CREATED
 import static grails.plugin.asyncmail.enums.MessageStatus.SENT
 
 @Integration
-class AsyncMailUISpec extends Specification {
+class AsyncMailUISpec extends Specification implements HttpClientSupport {
 
     @Shared
-    HttpClient http = HttpClient.newBuilder()
-            .followRedirects(HttpClient.Redirect.NEVER)
-            .build()
+    HttpClient withoutRedirects = newHttpClientWith {
+        followRedirects(HttpClient.Redirect.NEVER)
+    }
+
+    /**
+     * The tests check where the pages redirect to, so the client doesn't follow the redirects.
+     */
+    @Override
+    HttpClient getHttpClient() {
+        withoutRedirects
+    }
 
     void cleanup() {
         AsyncMailMessage.withNewTransaction {
@@ -34,23 +42,20 @@ class AsyncMailUISpec extends Specification {
 
     void 'renders the delivery log and the test message form'() {
         expect:
-            with(get('/admin/mail')) {
-                statusCode() == 200
-                body().contains('Delivery Log')
-            }
-            with(get('/admin/mail/test')) {
-                statusCode() == 200
-                body().contains('Send Test Message')
-            }
+            http('/admin/mail').assertContains(200, 'Delivery Log')
+            http('/admin/mail/test').assertContains(200, 'Send Test Message')
     }
 
     void 'queues a test message that is then sent through the SMTP server'() {
         when: 'the test message form is submitted'
-            final response = post('/admin/mail/test/send', [to: 'someone@example.com', subject: 'UI test', text: 'Body'])
+            final response = httpPostForm(
+                    '/admin/mail/test/send',
+                    [to: 'someone@example.com', subject: 'UI test', text: 'Body']
+            )
 
         then: 'the browser is redirected to the delivery log'
-            response.statusCode() == 302
-            response.headers().firstValue('Location').get().endsWith('/admin/mail')
+            response.assertStatus(302)
+            response.headerValue('Location').endsWith('/admin/mail')
 
         and: 'the message is sent and the attempt is logged with its SMTP transcript'
             new PollingConditions(timeout: 10).eventually {
@@ -66,12 +71,11 @@ class AsyncMailUISpec extends Specification {
 
     void 'shows a validation error instead of failing when the recipient is #description'() {
         when:
-            final response = post('/admin/mail/test/send', [to: recipient, subject: 'Invalid'])
+            final response = httpPostForm('/admin/mail/test/send', [to: recipient, subject: 'Invalid'])
 
         then: 'the form is shown again with an error and the entered values'
-            response.statusCode() == 200
-            response.body().contains('Can&#39;t queue the test message')
-            response.body().contains('value="Invalid"')
+            response.assertContains(200, 'Can&#39;t queue the test message')
+            response.assertContains('value="Invalid"')
 
         and: 'nothing is queued'
             AsyncMailMessage.withNewTransaction { AsyncMailMessage.count() } == 0
@@ -87,7 +91,7 @@ class AsyncMailUISpec extends Specification {
             final id = createMessage()
 
         expect:
-            get("/admin/mail/${action}?id=${id}").statusCode() == 405
+            http("/admin/mail/${action}?id=${id}").assertStatus(405)
             AsyncMailMessage.withNewTransaction { AsyncMailMessage.get(id) } != null
 
         where:
@@ -99,17 +103,17 @@ class AsyncMailUISpec extends Specification {
             final id = createMessage()
 
         when:
-            final abortResponse = post('/admin/mail/abort', [id: id])
+            final abortResponse = httpPostForm('/admin/mail/abort', [id: id])
 
         then:
-            abortResponse.statusCode() == 302
+            abortResponse.assertStatus(302)
             AsyncMailMessage.withNewTransaction { AsyncMailMessage.get(id).hasAbortStatus() }
 
         when:
-            final deleteResponse = post('/admin/mail/delete', [id: id])
+            final deleteResponse = httpPostForm('/admin/mail/delete', [id: id])
 
         then:
-            deleteResponse.statusCode() == 302
+            deleteResponse.assertStatus(302)
             AsyncMailMessage.withNewTransaction { AsyncMailMessage.get(id) } == null
     }
 
@@ -118,11 +122,11 @@ class AsyncMailUISpec extends Specification {
             final id = createMessage()
 
         and: 'the URL the update button of the edit form submits to'
-            final editPage = get("/admin/mail/edit?id=${id}").body()
+            final editPage = http("/admin/mail/edit?id=${id}").body()
             final updateUrl = (editPage =~ /<input type="submit" formaction="([^"]+)"[^>]*value="Update"/)[0][1]
 
         when: 'the form is submitted with a new priority'
-            final response = post(updateUrl, [
+            final response = httpPostForm(updateUrl, [
                     id: id,
                     status: 'CREATED',
                     priority: 7,
@@ -131,8 +135,8 @@ class AsyncMailUISpec extends Specification {
             ])
 
         then: 'the message is updated and the details page is shown'
-            response.statusCode() == 302
-            response.headers().firstValue('Location').get().contains('/admin/mail/show')
+            response.assertStatus(302)
+            response.headerValue('Location').contains('/admin/mail/show')
             AsyncMailMessage.withNewTransaction { AsyncMailMessage.get(id).priority } == 7
     }
 
@@ -141,7 +145,7 @@ class AsyncMailUISpec extends Specification {
             final id = createMessage(status)
 
         expect:
-            get("/admin/mail/show?id=${id}").body().contains('formaction="/admin/mail/edit"') == editable
+            http("/admin/mail/show?id=${id}").body().contains('formaction="/admin/mail/edit"') == editable
 
         where:
             status    | editable
@@ -155,17 +159,17 @@ class AsyncMailUISpec extends Specification {
             final id = createMessage(SENT)
 
         when: 'the edit form is requested'
-            final editResponse = get("/admin/mail/edit?id=${id}")
+            final editResponse = http("/admin/mail/edit?id=${id}")
 
         then: 'the details page is shown instead'
-            editResponse.statusCode() == 302
-            editResponse.headers().firstValue('Location').get().contains('/admin/mail/show')
+            editResponse.assertStatus(302)
+            editResponse.headerValue('Location').contains('/admin/mail/show')
 
         when: 'the message is updated anyway'
-            final updateResponse = post('/admin/mail/update', [id: id, status: 'CREATED', priority: 7])
+            final updateResponse = httpPostForm('/admin/mail/update', [id: id, status: 'CREATED', priority: 7])
 
         then: 'it is not queued again'
-            updateResponse.statusCode() == 302
+            updateResponse.assertStatus(302)
             statusOf(id) == SENT
     }
 
@@ -174,22 +178,19 @@ class AsyncMailUISpec extends Specification {
             final id = createMessage()
 
         when:
-            final response = post('/admin/mail/update', [id: id, status: 'SENT', priority: 7])
+            final response = httpPostForm('/admin/mail/update', [id: id, status: 'SENT', priority: 7])
 
         then: 'the form is shown again with an error'
-            response.statusCode() == 200
-            response.body().contains('The status can not be set to SENT.')
+            response.assertContains(200, 'The status can not be set to SENT.')
             statusOf(id) == CREATED
     }
 
     void 'ignores unknown sort properties and shows the status filter result'() {
         expect:
-            get('/admin/mail?sort=unknown&order=sideways').statusCode() == 200
-            with(get('/admin/mail?status=ERROR')) {
-                statusCode() == 200
-                body().contains('No messages found with status ERROR.')
-                !body().contains('ERROR..')
-            }
+            http('/admin/mail?sort=unknown&order=sideways').assertStatus(200)
+            http('/admin/mail?status=ERROR')
+                    .assertContains(200, 'No messages found with status ERROR.')
+                    .assertNotContains('ERROR..')
     }
 
     private Long createMessage(MessageStatus messageStatus = CREATED) {
@@ -206,29 +207,5 @@ class AsyncMailUISpec extends Specification {
 
     private static MessageStatus statusOf(Long id) {
         AsyncMailMessage.withNewTransaction { AsyncMailMessage.get(id).status }
-    }
-
-    private HttpResponse<String> get(String path) {
-        http.send(
-                HttpRequest.newBuilder(uri(path)).GET().build(),
-                HttpResponse.BodyHandlers.ofString()
-        )
-    }
-
-    private HttpResponse<String> post(String path, Map<String, Object> form) {
-        final body = form.collect { key, value ->
-            "${URLEncoder.encode(key, 'UTF-8')}=${URLEncoder.encode(value as String, 'UTF-8')}"
-        }.join('&')
-        http.send(
-                HttpRequest.newBuilder(uri(path))
-                        .header('Content-Type', 'application/x-www-form-urlencoded')
-                        .POST(HttpRequest.BodyPublishers.ofString(body))
-                        .build(),
-                HttpResponse.BodyHandlers.ofString()
-        )
-    }
-
-    private URI uri(String path) {
-        URI.create("http://localhost:${serverPort}${path}")
     }
 }
