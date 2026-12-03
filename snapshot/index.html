@@ -532,7 +532,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <h1>Grails Async Mail - Reference Documentation</h1>
 <div class="details">
 <span id="author" class="author">Grails Plugin Collective</span><br>
-<span id="revnumber">version 6.0.0-SNAPSHOT</span>
+<span id="revnumber">version 5.0.1-SNAPSHOT</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -573,16 +573,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 </ul>
 </li>
 <li><a href="#ui">User Interface</a></li>
-<li><a href="#upgrading-5x">Upgrading from Version 5</a>
-<ul class="sectlevel2">
-<li><a href="#upgrading-5x-requirements">Requirements</a></li>
-<li><a href="#upgrading-5x-database">Database</a></li>
-<li><a href="#upgrading-5x-ui">UI Plugin</a></li>
-<li><a href="#upgrading-5x-deprecations">Deprecated Names and Properties</a></li>
-<li><a href="#upgrading-5x-other">Other Changes</a></li>
-</ul>
-</li>
-<li><a href="#upgrading">Upgrading from Version 4</a>
+<li><a href="#upgrading">Upgrading from 4.x</a>
 <ul class="sectlevel2">
 <li><a href="#upgrading-dependencies">Dependencies</a></li>
 <li><a href="#upgrading-names">Renamed Classes</a></li>
@@ -612,7 +603,7 @@ The messages are stored with Hibernate 5 or MongoDB.</p>
 <p>An optional second plugin, Grails Async Mail UI, adds pages for browsing and managing the queued messages.</p>
 </div>
 <div class="paragraph">
-<p>This is the documentation of version 6.0.0-SNAPSHOT, for Grails 8. See <a href="gapi/index.html">the API documentation</a> for
+<p>This is the documentation of version 5.0.1-SNAPSHOT, for Grails 7. See <a href="gapi/index.html">the API documentation</a> for
 the classes of the plugins.</p>
 </div>
 <div class="sect2">
@@ -672,12 +663,12 @@ Collective and many contributors.</p>
 <div class="listingblock">
 <div class="content">
 <pre class="CodeRay highlight"><code data-lang="groovy">dependencies {
-    implementation 'io.github.gpc:grails-async-mail:6.0.0-SNAPSHOT'
+    implementation 'io.github.gpc:grails-async-mail:5.0.1-SNAPSHOT'
 }</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Version 6.0.0-SNAPSHOT requires Grails 8 and Java 21.</p>
+<p>Version 5.0.1-SNAPSHOT requires Grails 7 and Java 17.</p>
 </div>
 <div class="paragraph">
 <p>The messages are stored with the GORM implementation of your application, so it needs Hibernate 5
@@ -686,7 +677,7 @@ applications usually have. With MongoDB, see <a href="#mongodb">MongoDB</a>.</p>
 </div>
 <div class="paragraph">
 <p>The plugin sends the messages with the
-<a href="https://github.com/apache/grails-core/tree/8.0.x/grails-mail">Grails Mail plugin</a>, which it includes. Configure the
+<a href="https://github.com/apache/grails-core/tree/7.0.x/grails-mail">Grails Mail plugin</a>, which it includes. Configure the
 Mail plugin, for example the SMTP server and the default sender, as described in its documentation:</p>
 </div>
 <div class="listingblock">
@@ -725,7 +716,7 @@ from every change to the main development branch. To use one, add the repository
 </div>
 </div>
 <div class="paragraph">
-<p>and depend on the snapshot version of the next release, for example <code>6.0.0-SNAPSHOT</code>.</p>
+<p>and depend on the snapshot version of the next release, for example <code>5.0.1-SNAPSHOT</code>.</p>
 </div>
 </div>
 <div class="sect2">
@@ -742,10 +733,6 @@ from every change to the main development branch. To use one, add the repository
 </tr>
 </thead>
 <tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">7</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>implementation 'io.github.gpc:grails-async-mail:5.0.0'</code></p></td>
-</tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">6</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>implementation 'io.github.gpc:asynchronous-mail:4.0.0'</code></p></td>
@@ -1131,7 +1118,7 @@ transaction that queued it is rolled back.</p></td>
 </td>
 <td class="content">
 The <code>asynchronous.mail.*</code> properties of the plugin before version 5.0.0 still work until 7.0.0, with a
-deprecation warning at startup. See <a href="#upgrading">Upgrading from Version 4</a>.
+deprecation warning at startup. See <a href="#upgrading">Upgrading from 4.x</a>.
 </td>
 </tr>
 </table>
@@ -1203,7 +1190,7 @@ change logs of the plugin create it.</p>
 <h3 id="database-migration">Database Migrations</h3>
 <div class="paragraph">
 <p>The plugin contains Liquibase change logs for the
-<a href="https://github.com/apache/grails-core/tree/8.0.x/grails-data-hibernate5/dbmigration">Database Migration plugin</a>.
+<a href="https://github.com/apache/grails-core/tree/7.0.x/grails-data-hibernate5/dbmigration">Database Migration plugin</a>.
 Include the change log of the plugin at the end of the change log of your application:</p>
 </div>
 <div class="listingblock">
@@ -1299,14 +1286,9 @@ change it yourself, for example:</p>
 <div class="listingblock">
 <div class="content">
 <pre class="CodeRay highlight"><code data-lang="groovy">dependencies {
-    implementation 'io.github.gpc:grails-async-mail-ui:6.0.0-SNAPSHOT'
+    implementation 'io.github.gpc:grails-async-mail-ui:5.0.1-SNAPSHOT'
 }</code></pre>
 </div>
-</div>
-<div class="paragraph">
-<p>The pages have a layout of their own, which the layout module of your application applies: <code>grails-sitemesh3</code>, which
-the applications that Grails 8 generates use, or <code>grails-layout</code>. If your application has neither, the plugin logs a
-warning at startup.</p>
 </div>
 <div class="paragraph">
 <p>The pages are at <code>/mail</code> in your application. To change the base URL, set:</p>
@@ -1332,7 +1314,7 @@ messages that were already sent, failed or expired aren&#8217;t queued again by 
 <td class="content">
 The pages show the content and the recipients of the messages and let users change and delete them. The
 plugin doesn&#8217;t add access control or CSRF protection, so make sure that only administrators can reach the pages, for
-example with <a href="https://github.com/apache/grails-core/tree/8.0.x/grails-spring-security">Spring Security</a>.
+example with <a href="https://github.com/apache/grails-core/tree/7.0.x/grails-spring-security">Spring Security</a>.
 </td>
 </tr>
 </table>
@@ -1340,74 +1322,7 @@ example with <a href="https://github.com/apache/grails-core/tree/8.0.x/grails-sp
 </div>
 </div>
 <div class="sect1">
-<h2 id="upgrading-5x">Upgrading from Version 5</h2>
-<div class="sectionbody">
-<div class="paragraph">
-<p>Version 6 is for Grails 8, as version 5 is for Grails 7. Its API and configuration are the same as in version 5,
-so most of the upgrade is the upgrade of your application to Grails 8. To upgrade from version 4, also see
-<a href="#upgrading">Upgrading from Version 4</a>.</p>
-</div>
-<div class="sect2">
-<h3 id="upgrading-5x-requirements">Requirements</h3>
-<div class="paragraph">
-<p>Version 6 requires Grails 8 and Java 21. Upgrade your application to Grails 8 first, see the
-<a href="https://grails.apache.org/docs/8.0.0/guide/upgrading.html">upgrade guide of Grails</a>, and then change the version of
-the plugin, see <a href="#installation">Installation</a>.</p>
-</div>
-</div>
-<div class="sect2">
-<h3 id="upgrading-5x-database">Database</h3>
-<div class="paragraph">
-<p>The tables are unchanged, so the database needs no migration. Grails 8 makes the properties of domain classes
-nullable unless their constraints say otherwise, but the plugin declares its required properties <code>nullable: false</code>, so
-Hibernate creates their columns <code>NOT NULL</code>, as before.</p>
-</div>
-</div>
-<div class="sect2">
-<h3 id="upgrading-5x-ui">UI Plugin</h3>
-<div class="ulist">
-<ul>
-<li>
-<p>The plugin no longer depends on <code>grails-layout</code>. The layout module of your application applies the layout of the
-pages: <code>grails-sitemesh3</code>, which the applications that Grails 8 generates use, or <code>grails-layout</code>. If your application
-has neither, add one. The plugin logs a warning at startup when it finds neither.</p>
-</li>
-<li>
-<p>The plugin name, used in <code>dependsOn</code> and <code>loadAfter</code> of other plugins, is now <code>asyncMailUi</code> instead of <code>asyncMailUI</code>.</p>
-</li>
-<li>
-<p>The views submit their forms with <code>&lt;g:formActionSubmit&gt;</code>, since Grails 8 removed <code>&lt;g:actionSubmit&gt;</code>. If your
-application overrides views of the plugin, change them the same way.</p>
-</li>
-</ul>
-</div>
-</div>
-<div class="sect2">
-<h3 id="upgrading-5x-deprecations">Deprecated Names and Properties</h3>
-<div class="paragraph">
-<p>The names and the <code>asynchronous.mail.*</code> configuration properties that version 5.0.0 deprecated, see
-<a href="#upgrading-names">Renamed Classes</a> and <a href="#upgrading-configuration">Configuration</a>, still work in version 6. They will be removed in 7.0.0.</p>
-</div>
-</div>
-<div class="sect2">
-<h3 id="upgrading-5x-other">Other Changes</h3>
-<div class="ulist">
-<ul>
-<li>
-<p>The plugins have Spring Boot configuration metadata, so IDEs complete and describe the configuration properties in
-<code>application.yml</code>, and mark the <code>asynchronous.mail.*</code> properties as deprecated.</p>
-</li>
-<li>
-<p>The log messages about scheduling the jobs come from <code>grails.plugin.asyncmail.AsyncMailJobScheduler</code> instead of
-<code>grails.plugin.asyncmail.AsyncMailAutoConfiguration</code>.</p>
-</li>
-</ul>
-</div>
-</div>
-</div>
-</div>
-<div class="sect1">
-<h2 id="upgrading">Upgrading from Version 4</h2>
+<h2 id="upgrading">Upgrading from 4.x</h2>
 <div class="sectionbody">
 <div class="sect2">
 <h3 id="upgrading-dependencies">Dependencies</h3>
@@ -1555,8 +1470,8 @@ To see what the plugin does, enable its logging, for example in <code>grails-app
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 6.0.0-SNAPSHOT<br>
-Last updated 2026-12-03 16:17:11 UTC
+Version 5.0.1-SNAPSHOT<br>
+Last updated 2026-12-03 22:20:30 UTC
 </div>
 </div>
 </body>
