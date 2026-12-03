@@ -8,7 +8,7 @@
 ## Runtime flow
 
 1. `AsyncMailService.sendAsyncMail`/`sendMail` runs the closure DSL from `AsyncMailMessageBuilder`, validates/saves `AsyncMailMessage`, and optionally calls `MailJob.triggerNow()`.
-2. `AsyncMailAutoConfiguration` binds `AsyncMailConfigProperties`, removes old Quartz triggers (important for clusters), and schedules `MailJob` plus `ExpiredMessagesCollectorJob` unless disabled.
+2. `AsyncMailAutoConfiguration` binds `AsyncMailConfigProperties` and registers the beans, and its `AsyncMailJobScheduler` removes old Quartz triggers (important for clusters) and schedules `MailJob` plus `ExpiredMessagesCollectorJob` unless disabled. The auto-configuration is generated: `@GrailsBeans` compiles the `beans` block of `AsyncMailGrailsPlugin` into it, and registers it in `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`; declare beans there, not in a hand-written configuration class or imports file.
 3. `AsyncMailProcessService` asks `AsyncMailPersistenceService` for eligible IDs, ordered by priority, end date, attempts, and begin date. It processes IDs in a bounded async task pool with a new GORM session per worker.
 4. Each attempt is first marked `ERROR` and flushed when configured to reduce duplicate sends; successful sends become `SENT`, transient `MailException`s become `ATTEMPTED` until attempts are exhausted, and expired messages become `EXPIRED`. Fatal parse/preparation errors do not retry.
 5. `AsyncMailSendService` translates the stored message into the Grails Mail DSL, including HTML/alternative bodies, recipients, headers, reply/envelope addresses, and attachments. Every attempt is recorded as a `SendAttempt` (table `async_mail_log`, linked by `messageKey`, deleted with its message by `AsyncMailPersistenceService.delete`); optional SMTP debug output is captured under a lock and stored on the attempt (with truncation).
@@ -18,7 +18,7 @@
 - Message fields, GORM mappings, validation, status helpers: `plugins/core/grails-app/domain/grails/plugin/asyncmail/AsyncMailMessage.groovy`.
 - Builder/closure API: `plugins/core/src/main/groovy/grails/plugin/asyncmail/AsyncMailMessageBuilder.groovy`; sending entry point: `AsyncMailService.groovy`.
 - Query/update and provider-specific behavior: `AsyncMailPersistenceService.groovy`; processing/retry/concurrency: `AsyncMailProcessService.groovy`; SMTP mapping: `AsyncMailSendService.groovy`.
-- Scheduling/bootstrap: `AsyncMailAutoConfiguration.groovy`, `MailJob.groovy`, and `ExpiredMessagesCollectorJob.groovy`. UI routes/views live under `plugins/ui/grails-app`; the base URL is `async.mail.ui.url-base` (default `/mail`), and only queued messages (`CREATED`/`ATTEMPTED`) can be edited.
+- Beans and scheduling: the `beans` block of `AsyncMailGrailsPlugin.groovy`, `AsyncMailJobScheduler.groovy`, `MailJob.groovy`, and `ExpiredMessagesCollectorJob.groovy`. UI routes/views live under `plugins/ui/grails-app`; the base URL is `async.mail.ui.url-base` (default `/mail`), and only queued messages (`CREATED`/`ATTEMPTED`) can be edited.
 
 ## Configuration and integration notes
 
