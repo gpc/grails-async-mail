@@ -92,7 +92,7 @@ transaction that queued it is rolled back.
 
 Intervals are durations in the Spring Boot formats, such as `500ms`, `30s` and `5m`, or a number of milliseconds.
 
-NOTE: The `asynchronous.mail.*` properties of the plugin before version 5.0.0 still work until 6.0.0, with a
+NOTE: The `asynchronous.mail.*` properties of the plugin before version 5.0.0 still work until 7.0.0, with a
 deprecation warning at startup. See <<upgrading>>.
 
 [[clusters]]

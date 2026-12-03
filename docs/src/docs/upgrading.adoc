@@ -46,7 +46,7 @@ These renames need changes in your code:
 === Configuration
 
 The configuration prefix is `async.mail` instead of `asynchronous.mail`, and the intervals are durations, see
-<<configuration>>. The `asynchronous.mail.*` properties still work until 6.0.0, with a deprecation warning at
+<<configuration>>. The `asynchronous.mail.*` properties still work until 7.0.0, with a deprecation warning at
 startup. If a property is set with both prefixes, the `async.mail` property is used.
 
 [[upgrading-database]]
