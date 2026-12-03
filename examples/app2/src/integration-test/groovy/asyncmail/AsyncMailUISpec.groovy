@@ -44,6 +44,18 @@ class AsyncMailUISpec extends Specification {
             }
     }
 
+    void 'decorates the page #path with the layout of the plugin'() {
+        expect: 'the stylesheet of its head and the navigation bar of its body'
+            with(get(path)) {
+                statusCode() == 200
+                body().contains('grails-async-mail-ui/bootstrap')
+                body().contains('class="navbar-brand')
+            }
+
+        where:
+            path << ['/admin/mail', '/admin/mail/test']
+    }
+
     void 'queues a test message that is then sent through the SMTP server'() {
         when: 'the test message form is submitted'
             final response = post('/admin/mail/test/send', [to: 'someone@example.com', subject: 'UI test', text: 'Body'])
