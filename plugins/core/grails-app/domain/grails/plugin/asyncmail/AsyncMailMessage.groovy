@@ -204,9 +204,21 @@ class AsyncMailMessage implements Serializable {
         text(type: 'text')
         alternative(type: 'text')
         attachments(cascade: 'all-delete-orphan')
+
+        // Since Grails 8, the columns of primitive properties are nullable unless declared otherwise. It's declared
+        // here, because the nullable constraint doesn't support primitive types and logs a warning for them
+        html(nullable: false)
+        priority(nullable: false)
+        attemptsCount(nullable: false)
+        maxAttemptsCount(nullable: false)
+        attemptInterval(nullable: false)
+        markDelete(nullable: false)
+        markDeleteAttachments(nullable: false)
     }
 
     static constraints = {
+        // Since Grails 8, properties are nullable unless declared otherwise, so the required properties
+        // declare nullable: false, which also keeps their columns NOT NULL (primitive ones in the mapping)
         final mailboxValidator = { String value ->
             value == null || Validator.isMailbox(value)
         }
@@ -265,13 +277,16 @@ class AsyncMailMessage implements Serializable {
 
         envelopeFrom(nullable: true, maxSize: MAX_EMAIL_ADDR_SIZE, validator: mailboxValidator)
 
-        subject(blank: false, maxSize: 988)
-        text(blank: false)
+        subject(nullable: false, blank: false, maxSize: 988)
+        text(nullable: false, blank: false)
         alternative(nullable: true)
 
         // Status fields
+        status(nullable: false)
+        createDate(nullable: false)
         sentDate(nullable: true)
-        endDate(validator: { Date val, AsyncMailMessage mess ->
+        beginDate(nullable: false)
+        endDate(nullable: false, validator: { Date val, AsyncMailMessage mess ->
             val && mess.beginDate && val.after(mess.beginDate)
         })
 

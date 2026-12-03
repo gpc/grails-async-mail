@@ -22,10 +22,17 @@ class AsyncMailAttachment implements Serializable {
     static final mapping = {
         table('async_mail_attachment')
         version(false)
+        // Since Grails 8, the column of a primitive property is nullable unless declared otherwise. It's declared
+        // here, because the nullable constraint doesn't support primitive types and logs a warning for them
+        inline(nullable: false)
     }
 
     static final constraints = {
-        attachmentName(blank: false)
-        content(maxSize: SIZE_30_MB)
+        // Since Grails 8, properties are nullable unless declared otherwise, so the required properties
+        // declare nullable: false, which also keeps their columns NOT NULL (the primitive one in the mapping)
+        attachmentName(nullable: false, blank: false)
+        mimeType(nullable: false)
+        content(nullable: false, maxSize: SIZE_30_MB)
+        message(nullable: false)
     }
 }
