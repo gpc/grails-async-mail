@@ -28,4 +28,6 @@ dependencies {
 
     testImplementation 'org.apache.grails:grails-testing-support-datamapping'
     testImplementation 'org.spockframework:spock-core'
+
+    integrationTestImplementation testFixtures('org.apache.grails:grails-core') // LogCapture
 }

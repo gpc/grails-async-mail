@@ -1,15 +1,15 @@
 package asyncmail
 
 import ch.qos.logback.classic.Level
-import ch.qos.logback.classic.Logger
-import ch.qos.logback.classic.spi.ILoggingEvent
-import ch.qos.logback.core.read.ListAppender
-import org.slf4j.LoggerFactory
+import spock.lang.AutoCleanup
 import spock.lang.Specification
 import spock.lang.Unroll
 
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.transaction.TransactionDefinition
+
+import org.apache.grails.core.testing.support.LogCapture
+import org.grails.orm.hibernate.support.hibernate5.HibernateOptimisticLockingFailureException
 
 import grails.gorm.transactions.Rollback
 import grails.plugin.asyncmail.AsyncMailAttachment
@@ -39,12 +39,8 @@ class AsyncMailProcessServiceSpec extends Specification {
     @Autowired
     AsyncMailConfigProperties config
 
-    /**
-     * The log of the process service, collected here rather than in a cleanup block of a feature, since Spock moves
-     * the variables of a feature with a cleanup block to its start, where a final variable can't be assigned later.
-     */
-    private final Logger processServiceLogger = LoggerFactory.getLogger(AsyncMailProcessService) as Logger
-    private final ListAppender<ILoggingEvent> processServiceLog = new ListAppender<>()
+    @AutoCleanup
+    LogCapture processServiceLog = new LogCapture(AsyncMailProcessService)
 
     void setup() {
         mailProcessService = new AsyncMailProcessService(
@@ -52,12 +48,9 @@ class AsyncMailProcessServiceSpec extends Specification {
                 Mock(AsyncMailSendService),
                 config
         )
-        processServiceLog.start()
-        processServiceLogger.addAppender(processServiceLog)
     }
 
     void cleanup() {
-        processServiceLogger.detachAppender(processServiceLog)
         AsyncMailMessage.list()*.delete()
         config.taskPoolSize = 1
         config.useFlushOnSave = true
@@ -216,10 +209,13 @@ class AsyncMailProcessServiceSpec extends Specification {
         then: 'the message is not sent'
             0 * sendService.send(_)
 
-        and: 'a warning without the stack trace is logged, instead of an error'
-            final events = processServiceLog.list.findAll { (it.formattedMessage =~ /\bid=${messageId}\b/).find() }
-            events*.level == [Level.WARN]
+        and: 'a warning without the stack trace is logged instead of an error, and the stack trace only at debug level'
+            final events = processServiceLog.events.findAll {
+                it.level.isGreaterOrEqual(Level.DEBUG) && (it.formattedMessage =~ /\bid=${messageId}\b/).find()
+            }
+            events*.level == [Level.WARN, Level.DEBUG]
             events[0].throwableProxy == null
+            events[1].throwableProxy.className == HibernateOptimisticLockingFailureException.name
     }
 
     /**
