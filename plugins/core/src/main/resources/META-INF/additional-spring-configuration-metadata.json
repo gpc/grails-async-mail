@@ -1,0 +1,244 @@
+{
+  "properties": [
+    {
+      "name": "async.mail.defaults.attempt-interval",
+      "description": "The default minimum interval between two attempts to send a message.",
+      "defaultValue": "5m"
+    },
+    {
+      "name": "async.mail.defaults.max-attempt-count",
+      "description": "The default maximum number of attempts to send a message.",
+      "defaultValue": 1
+    },
+    {
+      "name": "async.mail.send-repeat-interval",
+      "description": "The interval between two runs of the send job.",
+      "defaultValue": "1m"
+    },
+    {
+      "name": "async.mail.expired-collector-repeat-interval",
+      "description": "The interval between two runs of the job that marks messages after their end date as expired.",
+      "defaultValue": "607s"
+    },
+    {
+      "name": "async.mail.messages-at-once",
+      "description": "The maximum number of messages that the send job sends in one run.",
+      "defaultValue": 100
+    },
+    {
+      "name": "async.mail.send-immediately",
+      "description": "Whether to start the send job right after a message is saved.",
+      "defaultValue": true
+    },
+    {
+      "name": "async.mail.clear-after-sent",
+      "description": "What to delete after a message is sent: 'true' deletes the message, 'attachments' only its attachments, and 'false' nothing.",
+      "defaultValue": "false"
+    },
+    {
+      "name": "async.mail.disable",
+      "description": "Whether to not start the jobs, so that no messages are sent. Messages are still queued.",
+      "defaultValue": false
+    },
+    {
+      "name": "async.mail.persistence-provider",
+      "description": "The persistence provider: 'hibernate5' or 'mongodb'.",
+      "defaultValue": "hibernate5"
+    },
+    {
+      "name": "async.mail.use-flush-on-save",
+      "description": "Whether to flush the changes of a message to the database at every step of sending it. This prevents that a message is sent twice, for example when the application stops during an attempt. 'false' is faster, but doesn't guarantee that.",
+      "defaultValue": true
+    },
+    {
+      "name": "async.mail.new-session-on-immediate-send",
+      "description": "Whether to store a message that is sent immediately in a new database session, so that it's sent even when the transaction that queued it is rolled back.",
+      "defaultValue": false
+    },
+    {
+      "name": "async.mail.task-pool-size",
+      "description": "The number of messages that the send job sends in parallel.",
+      "defaultValue": 1
+    },
+    {
+      "name": "async.mail.capture-smtp-transcript",
+      "description": "Whether to store the SMTP conversation of every attempt. The conversation can contain sensitive data.",
+      "defaultValue": false
+    },
+    {
+      "name": "async.mail.smtp-transcript-max-size",
+      "description": "The maximum number of characters of a stored SMTP conversation. Longer conversations are truncated.",
+      "defaultValue": 1048576
+    },
+    {
+      "name": "async.mail.default.attempt-interval",
+      "description": "The default minimum interval between two attempts to send a message.",
+      "defaultValue": "5m",
+      "deprecation": {
+        "replacement": "async.mail.defaults.attempt-interval",
+        "level": "warning"
+      }
+    },
+    {
+      "name": "async.mail.default.max-attempt-count",
+      "description": "The default maximum number of attempts to send a message.",
+      "defaultValue": 1,
+      "deprecation": {
+        "replacement": "async.mail.defaults.max-attempt-count",
+        "level": "warning"
+      }
+    },
+    {
+      "name": "asynchronous.mail.default.attempt.interval",
+      "type": "java.lang.Long",
+      "description": "The default minimum interval between two attempts to send a message, in milliseconds.",
+      "deprecation": {
+        "reason": "Renamed in 5.0.0.",
+        "replacement": "async.mail.defaults.attempt-interval",
+        "level": "warning"
+      }
+    },
+    {
+      "name": "asynchronous.mail.default.max.attempts.count",
+      "type": "java.lang.Integer",
+      "description": "The default maximum number of attempts to send a message.",
+      "deprecation": {
+        "reason": "Renamed in 5.0.0.",
+        "replacement": "async.mail.defaults.max-attempt-count",
+        "level": "warning"
+      }
+    },
+    {
+      "name": "asynchronous.mail.send.repeat.interval",
+      "type": "java.lang.Long",
+      "description": "The interval between two runs of the send job, in milliseconds.",
+      "deprecation": {
+        "reason": "Renamed in 5.0.0.",
+        "replacement": "async.mail.send-repeat-interval",
+        "level": "warning"
+      }
+    },
+    {
+      "name": "asynchronous.mail.expired.collector.repeat.interval",
+      "type": "java.lang.Long",
+      "description": "The interval between two runs of the job that marks messages after their end date as expired, in milliseconds.",
+      "deprecation": {
+        "reason": "Renamed in 5.0.0.",
+        "replacement": "async.mail.expired-collector-repeat-interval",
+        "level": "warning"
+      }
+    },
+    {
+      "name": "asynchronous.mail.messages.at.once",
+      "type": "java.lang.Integer",
+      "description": "The maximum number of messages that the send job sends in one run.",
+      "deprecation": {
+        "reason": "Renamed in 5.0.0.",
+        "replacement": "async.mail.messages-at-once",
+        "level": "warning"
+      }
+    },
+    {
+      "name": "asynchronous.mail.send.immediately",
+      "type": "java.lang.Boolean",
+      "description": "Whether to start the send job right after a message is saved.",
+      "deprecation": {
+        "reason": "Renamed in 5.0.0.",
+        "replacement": "async.mail.send-immediately",
+        "level": "warning"
+      }
+    },
+    {
+      "name": "asynchronous.mail.clear.after.sent",
+      "type": "java.lang.String",
+      "description": "What to delete after a message is sent: 'true' deletes the message, 'attachments' only its attachments, and 'false' nothing.",
+      "deprecation": {
+        "reason": "Renamed in 5.0.0.",
+        "replacement": "async.mail.clear-after-sent",
+        "level": "warning"
+      }
+    },
+    {
+      "name": "asynchronous.mail.disable",
+      "type": "java.lang.Boolean",
+      "description": "Whether to not start the jobs, so that no messages are sent. Messages are still queued.",
+      "deprecation": {
+        "reason": "Renamed in 5.0.0.",
+        "replacement": "async.mail.disable",
+        "level": "warning"
+      }
+    },
+    {
+      "name": "asynchronous.mail.use-flush-on-save",
+      "type": "java.lang.Boolean",
+      "description": "Whether to flush the changes of a message to the database at every step of sending it.",
+      "deprecation": {
+        "reason": "Renamed in 5.0.0.",
+        "replacement": "async.mail.use-flush-on-save",
+        "level": "warning"
+      }
+    },
+    {
+      "name": "asynchronous.mail.persistence.provider",
+      "type": "java.lang.String",
+      "description": "The persistence provider: 'hibernate5' or 'mongodb'.",
+      "deprecation": {
+        "reason": "Renamed in 5.0.0.",
+        "replacement": "async.mail.persistence-provider",
+        "level": "warning"
+      }
+    },
+    {
+      "name": "asynchronous.mail.new-session-on-immediate-send",
+      "type": "java.lang.Boolean",
+      "description": "Whether to store a message that is sent immediately in a new database session.",
+      "deprecation": {
+        "reason": "Renamed in 5.0.0.",
+        "replacement": "async.mail.new-session-on-immediate-send",
+        "level": "warning"
+      }
+    },
+    {
+      "name": "asynchronous.mail.task-pool-size",
+      "type": "java.lang.Integer",
+      "description": "The number of messages that the send job sends in parallel.",
+      "deprecation": {
+        "reason": "Renamed in 5.0.0.",
+        "replacement": "async.mail.task-pool-size",
+        "level": "warning"
+      }
+    }
+  ],
+  "hints": [
+    {
+      "name": "async.mail.clear-after-sent",
+      "values": [
+        {
+          "value": "false",
+          "description": "Delete nothing."
+        },
+        {
+          "value": "true",
+          "description": "Delete the message."
+        },
+        {
+          "value": "attachments",
+          "description": "Delete only the attachments of the message."
+        }
+      ]
+    },
+    {
+      "name": "async.mail.persistence-provider",
+      "values": [
+        {
+          "value": "hibernate5",
+          "description": "Hibernate 5."
+        },
+        {
+          "value": "mongodb",
+          "description": "MongoDB."
+        }
+      ]
+    }
+  ]
+}

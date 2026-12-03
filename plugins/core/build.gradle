@@ -54,7 +54,19 @@ dependencies {
     testRuntimeOnly 'net.bytebuddy:byte-buddy' // Needed by Spock to mock classes
     testRuntimeOnly 'org.slf4j:slf4j-nop' // Get rid of warning about missing slf4j implementation during test task
 
+    // Generates META-INF/spring-configuration-metadata.json for the configuration properties
+    annotationProcessor platform("org.apache.grails:grails-bom:$grailsVersion")
+    annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
+
     testImplementation 'org.apache.grails:grails-testing-support-datamapping'
     testImplementation 'org.spockframework:spock-core'
     testImplementation 'org.springframework.boot:spring-boot-starter-tomcat'
+}
+
+tasks.named('compileGroovy', GroovyCompile) {
+    // The configuration processor reads the Java stubs of the Groovy classes, which have no initial values or
+    // documentation, so the descriptions and defaults are in META-INF/additional-spring-configuration-metadata.json.
+    // The processor merges that file from the processed resources.
+    groovyOptions.javaAnnotationProcessing = true
+    inputs.files(tasks.named('processResources'))
 }

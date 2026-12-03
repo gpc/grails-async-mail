@@ -1,0 +1,10 @@
+{
+  "properties": [
+    {
+      "name": "async.mail.ui.url-base",
+      "type": "java.lang.String",
+      "description": "The base URL of the pages of the UI plugin.",
+      "defaultValue": "/mail"
+    }
+  ]
+}

@@ -15,6 +15,7 @@ import org.springframework.mail.javamail.JavaMailSender
  * @deprecated since 5.0.0, use {@link AsyncMailMessageBuilderFactory} instead. Will be removed in 7.0.0.
  */
 @CompileStatic
+@SuppressWarnings('removal') // The deprecated builder is what this deprecated factory creates
 @Deprecated(since = '5.0.0', forRemoval = true)
 class AsynchronousMailMessageBuilderFactory extends AsyncMailMessageBuilderFactory {
 
