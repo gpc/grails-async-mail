@@ -45,7 +45,7 @@
 
 ## Backwards compatibility
 
-- The pre 5.0.0 `AsynchronousMail*` names of the public API are kept as `@Deprecated(since = '5.0.0', forRemoval = true)` subclasses or delegates (`AsynchronousMailService`, `AsynchronousMailMessageBuilder`, `AsynchronousMailMessageBuilderFactory`, `AsynchronousMailConfigService`, `grails.plugin.asyncmail.Validator`). The auto-configuration creates the service and factory beans as the deprecated subclasses so that both the old and new types can be injected; places to change in 6.0.0 are marked `TODO 6.0.0`.
+- The pre 5.0.0 `AsynchronousMail*` names of the public API are kept as `@Deprecated(since = '5.0.0', forRemoval = true)` subclasses or delegates (`AsynchronousMailService`, `AsynchronousMailMessageBuilder`, `AsynchronousMailMessageBuilderFactory`, `AsynchronousMailConfigService`, `grails.plugin.asyncmail.Validator`). The auto-configuration creates the service and factory beans as the deprecated subclasses so that both the old and new types can be injected; places to change in 7.0.0 are marked `TODO 7.0.0`.
 - Don't add new behaviour to the deprecated classes; add it to the `AsyncMail*` classes.
 
 ## Database migrations

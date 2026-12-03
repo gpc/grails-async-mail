@@ -92,7 +92,7 @@ class AsyncMailService {
 
     /**
      * @deprecated since 5.0.0, use {@link #sendAsyncMail} or {@link #sendMail} instead.
-     * Will be removed in 6.0.0.
+     * Will be removed in 7.0.0.
      */
     @Deprecated(since = '5.0.0', forRemoval = true)
     AsyncMailMessage sendAsynchronousMail(@DelegatesTo(AsyncMailMessageBuilder) Closure callable) {

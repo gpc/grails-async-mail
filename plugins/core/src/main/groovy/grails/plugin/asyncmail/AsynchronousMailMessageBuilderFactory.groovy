@@ -9,10 +9,10 @@ import org.springframework.mail.javamail.JavaMailSender
  *
  * <p>The plugin creates its builder factory as an instance of this class, so it can be injected
  * as either type, by the bean name {@code asyncMailMessageBuilderFactory} or
- * {@code asynchronousMailMessageBuilderFactory}. In 6.0.0 this class will be removed and the
+ * {@code asynchronousMailMessageBuilderFactory}. In 7.0.0 this class will be removed and the
  * bean will be a plain {@link AsyncMailMessageBuilderFactory}.
  *
- * @deprecated since 5.0.0, use {@link AsyncMailMessageBuilderFactory} instead. Will be removed in 6.0.0.
+ * @deprecated since 5.0.0, use {@link AsyncMailMessageBuilderFactory} instead. Will be removed in 7.0.0.
  */
 @CompileStatic
 @Deprecated(since = '5.0.0', forRemoval = true)

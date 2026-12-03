@@ -38,7 +38,7 @@ class AsyncMailGrailsPlugin extends Plugin {
     ]
 
     def beans = {
-        // TODO 6.0.0: Create a plain AsyncMailMessageBuilderFactory and drop the old bean name
+        // TODO 7.0.0: Create a plain AsyncMailMessageBuilderFactory and drop the old bean name
         bean('asyncMailMessageBuilderFactory', AsynchronousMailMessageBuilderFactory)
                 .conditionalOnMissingBean(AsyncMailMessageBuilderFactory)
                 .aliases('asynchronousMailMessageBuilderFactory') {
@@ -54,7 +54,7 @@ class AsyncMailGrailsPlugin extends Plugin {
                         )
                 }
 
-        // TODO 6.0.0: Create a plain AsyncMailService and drop the old bean name
+        // TODO 7.0.0: Create a plain AsyncMailService and drop the old bean name
         bean('asyncMailService', AsynchronousMailService)
                 .conditionalOnMissingBean(AsyncMailService)
                 .aliases('asynchronousMailService') {
@@ -63,7 +63,7 @@ class AsyncMailGrailsPlugin extends Plugin {
                     AsyncMailConfigProperties config ->
                 }
 
-        // TODO 6.0.0: Remove
+        // TODO 7.0.0: Remove
         bean(AsynchronousMailConfigService).conditionalOnMissingBean() { AsyncMailConfigProperties config -> }
 
         bean('asyncMailApplicationRunner', ApplicationRunner, AsyncMailJobScheduler) {
