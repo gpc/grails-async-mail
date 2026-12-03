@@ -42,6 +42,9 @@ class AsyncMailPersistenceService {
     @Transactional
     void delete(AsyncMailMessage message, boolean flush) {
         if (message.messageKey) {
+            // The attempt of this send may not be written yet when flush on save is off, and since Grails 8
+            // neither a query nor the bulk delete flushes it first with MongoDB
+            this.flush()
             new DetachedCriteria<SendAttempt>(SendAttempt).build {
                 eq('messageKey', message.messageKey)
             }.deleteAll()
