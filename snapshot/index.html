@@ -573,7 +573,16 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 </ul>
 </li>
 <li><a href="#ui">User Interface</a></li>
-<li><a href="#upgrading">Upgrading from 4.x</a>
+<li><a href="#upgrading-5x">Upgrading from Version 5</a>
+<ul class="sectlevel2">
+<li><a href="#upgrading-5x-requirements">Requirements</a></li>
+<li><a href="#upgrading-5x-database">Database</a></li>
+<li><a href="#upgrading-5x-ui">UI Plugin</a></li>
+<li><a href="#upgrading-5x-deprecations">Deprecated Names and Properties</a></li>
+<li><a href="#upgrading-5x-other">Other Changes</a></li>
+</ul>
+</li>
+<li><a href="#upgrading">Upgrading from Version 4</a>
 <ul class="sectlevel2">
 <li><a href="#upgrading-dependencies">Dependencies</a></li>
 <li><a href="#upgrading-names">Renamed Classes</a></li>
@@ -1122,7 +1131,7 @@ transaction that queued it is rolled back.</p></td>
 </td>
 <td class="content">
 The <code>asynchronous.mail.*</code> properties of the plugin before version 5.0.0 still work until 7.0.0, with a
-deprecation warning at startup. See <a href="#upgrading">Upgrading from 4.x</a>.
+deprecation warning at startup. See <a href="#upgrading">Upgrading from Version 4</a>.
 </td>
 </tr>
 </table>
@@ -1326,7 +1335,74 @@ example with <a href="https://github.com/apache/grails-core/tree/8.0.x/grails-sp
 </div>
 </div>
 <div class="sect1">
-<h2 id="upgrading">Upgrading from 4.x</h2>
+<h2 id="upgrading-5x">Upgrading from Version 5</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Version 6 is for Grails 8, as version 5 is for Grails 7. Its API and configuration are the same as in version 5,
+so most of the upgrade is the upgrade of your application to Grails 8. To upgrade from version 4, also see
+<a href="#upgrading">Upgrading from Version 4</a>.</p>
+</div>
+<div class="sect2">
+<h3 id="upgrading-5x-requirements">Requirements</h3>
+<div class="paragraph">
+<p>Version 6 requires Grails 8 and Java 21. Upgrade your application to Grails 8 first, see the
+<a href="https://grails.apache.org/docs/8.0.0/guide/upgrading.html">upgrade guide of Grails</a>, and then change the version of
+the plugin, see <a href="#installation">Installation</a>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="upgrading-5x-database">Database</h3>
+<div class="paragraph">
+<p>The tables are unchanged, so the database needs no migration. Grails 8 makes the properties of domain classes
+nullable unless their constraints say otherwise, but the plugin declares its required properties <code>nullable: false</code>, so
+Hibernate creates their columns <code>NOT NULL</code>, as before.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="upgrading-5x-ui">UI Plugin</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>The plugin no longer depends on <code>grails-layout</code>. The layout module of your application applies the layout of the
+pages: <code>grails-sitemesh3</code>, which the applications that Grails 8 generates use, or <code>grails-layout</code>. If your application
+has neither, add one. The plugin logs a warning at startup when it finds neither.</p>
+</li>
+<li>
+<p>The plugin name, used in <code>dependsOn</code> and <code>loadAfter</code> of other plugins, is now <code>asyncMailUi</code> instead of <code>asyncMailUI</code>.</p>
+</li>
+<li>
+<p>The views submit their forms with <code>&lt;g:formActionSubmit&gt;</code>, since Grails 8 removed <code>&lt;g:actionSubmit&gt;</code>. If your
+application overrides views of the plugin, change them the same way.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="upgrading-5x-deprecations">Deprecated Names and Properties</h3>
+<div class="paragraph">
+<p>The names and the <code>asynchronous.mail.*</code> configuration properties that version 5.0.0 deprecated, see
+<a href="#upgrading-names">Renamed Classes</a> and <a href="#upgrading-configuration">Configuration</a>, still work in version 6. They will be removed in 7.0.0.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="upgrading-5x-other">Other Changes</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>The plugins have Spring Boot configuration metadata, so IDEs complete and describe the configuration properties in
+<code>application.yml</code>, and mark the <code>asynchronous.mail.*</code> properties as deprecated.</p>
+</li>
+<li>
+<p>The log messages about scheduling the jobs come from <code>grails.plugin.asyncmail.AsyncMailJobScheduler</code> instead of
+<code>grails.plugin.asyncmail.AsyncMailAutoConfiguration</code>.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="upgrading">Upgrading from Version 4</h2>
 <div class="sectionbody">
 <div class="sect2">
 <h3 id="upgrading-dependencies">Dependencies</h3>
@@ -1475,7 +1551,7 @@ To see what the plugin does, enable its logging, for example in <code>grails-app
 <div id="footer">
 <div id="footer-text">
 Version 6.0.0-SNAPSHOT<br>
-Last updated 2026-12-03 14:44:39 UTC
+Last updated 2026-12-03 15:04:54 UTC
 </div>
 </div>
 </body>
