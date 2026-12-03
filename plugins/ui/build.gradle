@@ -25,8 +25,9 @@ dependencies {
     implementation 'org.apache.grails:grails-web-boot'
     implementation 'org.apache.grails:grails-databinding'
     implementation 'org.apache.grails:grails-url-mappings'
-    implementation 'org.apache.grails:grails-layout'
     implementation 'org.apache.grails:grails-gsp'
+    // No layout module: the one of the application, grails-sitemesh3 or grails-layout, applies the layout of the pages.
+    // Depending on either would put both on the classpath of applications that use the other.
     implementation 'org.webjars.npm:bootstrap'
 
     compileOnly 'org.slf4j:slf4j-nop' // Get rid of warning about no SLF4J implementation in GSP compilation

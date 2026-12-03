@@ -17,6 +17,10 @@ dependencies {
 }
 ----
 
+The pages have a layout of their own, which the layout module of your application applies: `grails-sitemesh3`, which
+the applications that Grails 8 generates use, or `grails-layout`. If your application has neither, the plugin logs a
+warning at startup.
+
 The pages are at `/mail` in your application. To change the base URL, set:
 
 [source,yaml]

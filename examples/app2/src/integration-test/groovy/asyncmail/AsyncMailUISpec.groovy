@@ -46,6 +46,16 @@ class AsyncMailUISpec extends Specification implements HttpClientSupport {
             http('/admin/mail/test').assertContains(200, 'Send Test Message')
     }
 
+    void 'decorates the page #path with the layout of the plugin'() {
+        expect: 'the stylesheet of its head and the navigation bar of its body'
+            http(path)
+                    .assertContains(200, 'grails-async-mail-ui/bootstrap')
+                    .assertContains('class="navbar-brand')
+
+        where:
+            path << ['/admin/mail', '/admin/mail/test']
+    }
+
     void 'queues a test message that is then sent through the SMTP server'() {
         when: 'the test message form is submitted'
             final response = httpPostForm(
