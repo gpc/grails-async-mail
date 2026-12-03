@@ -17,7 +17,7 @@ only one version is on the classpath.
 === Renamed Classes
 
 The classes are renamed from `AsynchronousMail*` to `AsyncMail*`. These names still work, but are deprecated and
-will be removed in 6.0.0:
+will be removed in 7.0.0:
 
 |===
 | Deprecated | Use instead

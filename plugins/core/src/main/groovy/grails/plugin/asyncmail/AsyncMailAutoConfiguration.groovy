@@ -28,7 +28,7 @@ import grails.plugins.quartz.JobManagerService
 @EnableConfigurationProperties(AsyncMailConfigProperties)
 class AsyncMailAutoConfiguration {
 
-    // TODO 6.0.0: Create a plain AsyncMailMessageBuilderFactory and drop the old bean name
+    // TODO 7.0.0: Create a plain AsyncMailMessageBuilderFactory and drop the old bean name
     @ConditionalOnMissingBean(AsyncMailMessageBuilderFactory)
     @Bean(name = ['asyncMailMessageBuilderFactory', 'asynchronousMailMessageBuilderFactory'])
     AsynchronousMailMessageBuilderFactory asyncMailMessageBuilderFactory(
@@ -45,7 +45,7 @@ class AsyncMailAutoConfiguration {
         )
     }
 
-    // TODO 6.0.0: Create a plain AsyncMailService and drop the old bean name
+    // TODO 7.0.0: Create a plain AsyncMailService and drop the old bean name
     @ConditionalOnMissingBean(AsyncMailService)
     @Bean(name = ['asyncMailService', 'asynchronousMailService'])
     AsynchronousMailService asyncMailService(
@@ -60,7 +60,7 @@ class AsyncMailAutoConfiguration {
         )
     }
 
-    // TODO 6.0.0: Remove
+    // TODO 7.0.0: Remove
     @Bean
     @ConditionalOnMissingBean(AsynchronousMailConfigService)
     AsynchronousMailConfigService asynchronousMailConfigService(AsyncMailConfigProperties config) {

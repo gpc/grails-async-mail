@@ -7,7 +7,7 @@ import groovy.transform.CompileStatic
  *
  * <p>Available as the bean {@code asynchronousMailConfigService}.
  *
- * @deprecated since 5.0.0, inject {@link AsyncMailConfigProperties} instead. Will be removed in 6.0.0.
+ * @deprecated since 5.0.0, inject {@link AsyncMailConfigProperties} instead. Will be removed in 7.0.0.
  */
 @CompileStatic
 @Deprecated(since = '5.0.0', forRemoval = true)
