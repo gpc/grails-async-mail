@@ -10,14 +10,14 @@ dependencies {
 }
 ----
 
-Version {version} requires Grails 7 and Java 17.
+Version {version} requires Grails 8 and Java 21.
 
 The messages are stored with the GORM implementation of your application, so it needs Hibernate 5
 (`org.apache.grails:grails-data-hibernate5`) or MongoDB (`org.apache.grails:grails-data-mongodb`), as Grails
 applications usually have. With MongoDB, see <<mongodb>>.
 
 The plugin sends the messages with the
-https://github.com/apache/grails-core/tree/7.0.x/grails-mail[Grails Mail plugin], which it includes. Configure the
+https://github.com/apache/grails-core/tree/8.0.x/grails-mail[Grails Mail plugin], which it includes. Configure the
 Mail plugin, for example the SMTP server and the default sender, as described in its documentation:
 
 [source,yaml]
@@ -54,13 +54,16 @@ repositories {
 }
 ----
 
-and depend on the snapshot version of the next release, for example `5.0.1-SNAPSHOT`.
+and depend on the snapshot version of the next release, for example `6.0.0-SNAPSHOT`.
 
 [[earlier-versions]]
 === Earlier Versions
 
 |===
 | Grails | Plugin
+
+| 7
+| `implementation 'io.github.gpc:grails-async-mail:5.0.0'`
 
 | 6
 | `implementation 'io.github.gpc:asynchronous-mail:4.0.0'`

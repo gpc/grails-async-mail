@@ -24,7 +24,7 @@ change logs of the plugin create it.
 === Database Migrations
 
 The plugin contains Liquibase change logs for the
-https://github.com/apache/grails-core/tree/7.0.x/grails-data-hibernate5/dbmigration[Database Migration plugin].
+https://github.com/apache/grails-core/tree/8.0.x/grails-data-hibernate5/dbmigration[Database Migration plugin].
 Include the change log of the plugin at the end of the change log of your application:
 
 [source,groovy]

@@ -27,11 +27,10 @@ dependencies {
     runtimeOnly 'cloud.wondrify:asset-pipeline-grails'
     runtimeOnly 'com.zaxxer:HikariCP'
     runtimeOnly 'com.mysql:mysql-connector-j'
-    runtimeOnly 'org.fusesource.jansi:jansi'
     runtimeOnly 'org.postgresql:postgresql'
 
-    testAndDevelopmentOnly 'org.testcontainers:mysql'
-    testAndDevelopmentOnly 'org.testcontainers:postgresql'
+    testAndDevelopmentOnly 'org.testcontainers:testcontainers-mysql'
+    testAndDevelopmentOnly 'org.testcontainers:testcontainers-postgresql'
 
     testImplementation 'org.apache.grails:grails-testing-support-datamapping'
     testImplementation 'org.spockframework:spock-core'

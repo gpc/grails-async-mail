@@ -10,6 +10,6 @@ import grails.plugins.Plugin
 @SuppressWarnings('unused')
 class AsyncMailUIGrailsPlugin extends Plugin {
 
-    def grailsVersion = '7.0.0 > *'
-    def dependsOn = [asyncMail: '* > 5.0.0']
+    def grailsVersion = '8.0.0 > *'
+    def dependsOn = [asyncMail: '6.0.0 > *']
 }

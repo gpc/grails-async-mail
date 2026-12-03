@@ -11,7 +11,7 @@ The messages are stored with Hibernate 5 or MongoDB.
 
 An optional second plugin, Grails Async Mail UI, adds pages for browsing and managing the queued messages.
 
-This is the documentation of version {version}, for Grails 7. See link:gapi/index.html[the API documentation] for
+This is the documentation of version {version}, for Grails 8. See link:gapi/index.html[the API documentation] for
 the classes of the plugins.
 
 [[how-it-works]]

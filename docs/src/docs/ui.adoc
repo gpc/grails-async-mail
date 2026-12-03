@@ -29,4 +29,4 @@ messages that were already sent, failed or expired aren't queued again by accide
 
 WARNING: The pages show the content and the recipients of the messages and let users change and delete them. The
 plugin doesn't add access control or CSRF protection, so make sure that only administrators can reach the pages, for
-example with https://github.com/apache/grails-core/tree/7.0.x/grails-spring-security[Spring Security].
+example with https://github.com/apache/grails-core/tree/8.0.x/grails-spring-security[Spring Security].

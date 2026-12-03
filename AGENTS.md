@@ -2,7 +2,7 @@
 
 ## Project shape
 
-- This is a Grails 7 (`grailsVersion` in `gradle.properties`) / Java 17 multi-project build (`settings.gradle`): `plugins/core` is published as `grails-async-mail`, `plugins/ui` as `grails-async-mail-ui`, and `examples/app1` (Hibernate/H2), `examples/app2` (UI plugin, Hibernate/H2, GreenMail) `examples/app3` (MongoDB) and `examples/app4` (Database Migration Plugin on PostgreSQL and MySQL) are executable test applications.
+- This is a Grails 8 (`grailsVersion` in `gradle.properties`) / Java 21 multi-project build (`settings.gradle`): `plugins/core` is published as `grails-async-mail`, `plugins/ui` as `grails-async-mail-ui`, and `examples/app1` (Hibernate/H2), `examples/app2` (UI plugin, Hibernate/H2, GreenMail) `examples/app3` (MongoDB) and `examples/app4` (Database Migration Plugin on PostgreSQL and MySQL) are executable test applications.
 - The core plugin persists mail as GORM domain objects and sends it later through Quartz; it depends on Grails Mail, Quartz, async and only the provider-neutral GORM API (`grails-datamapping-core`): the application supplies Hibernate 5 or MongoDB, and `async.mail.persistence-provider: mongodb` switches the MongoDB-specific query/update branches. Keep core code provider-neutral (no `org.hibernate` imports, no HQL outside the Hibernate branches). Don't add optional Grails plugins such as `grails-rest-transforms` to the core's compile classpath: their traits are woven into the domain classes, which then fail to load where the plugin is missing (for example when the UI plugin compiles). The UI plugin depends on core and adds GSP/assets plus message-management screens.
 
 ## Runtime flow
@@ -29,7 +29,7 @@
 
 ## Developer workflow
 
-- Use the checked-in wrapper from the repository root; Java 17 is required. The GitHub workflows install the JDK version of `.sdkmanrc`, so update it there. Inspect tasks with `./gradlew tasks --all`.
+- Use the checked-in wrapper from the repository root; Java 21 is required, also to run Gradle itself (the Grails 8 Gradle plugins need it). `gradle/gradle-daemon-jvm.properties` makes Gradle run on an installed Java 21 whatever `JAVA_HOME` is. The GitHub workflows install the JDK version of `.sdkmanrc`, so update it there. Version 5.0.x for Grails 7 is maintained on the `7.x` branch. Inspect tasks with `./gradlew tasks --all`.
 - Run unit tests with `./gradlew test` or target a module: `./gradlew :grails-async-mail:test`.
 - Run integration tests with `./gradlew integrationTest`, or the database-backed core example tests with `./gradlew :example-app1:integrationTest`; `./gradlew :example-app2:integrationTest` drives the UI plugin over HTTP against GreenMail; `./gradlew :example-app3:integrationTest` runs against MongoDB started by `grails-testing-support-mongodb` (needs Docker, or uses a MongoDB already running on `localhost:27017`). `./gradlew :example-app4:check` runs the Liquibase change logs of the plugin against PostgreSQL and MySQL from Testcontainers in several scenarios: upgrading databases of earlier versions (`src/main/resources/legacy-*.sql`), an empty database, and a 4.x database upgraded by `dbCreate: update`; each validates the schema with Hibernate's `SchemaValidator` (see `examples/app4/README.md`).
 - Build/check everything with `./gradlew build` or `./gradlew check`; compile/package a plugin with `./gradlew :grails-async-mail:assemble` or `:grails-async-mail-ui:assemble`.
