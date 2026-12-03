@@ -6,6 +6,7 @@ import groovy.transform.CompileStatic
 import groovy.util.logging.Slf4j
 
 import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.dao.OptimisticLockingFailureException
 import org.springframework.mail.MailException
 import org.springframework.mail.MailParseException
 import org.springframework.mail.MailPreparationException
@@ -61,6 +62,15 @@ class AsyncMailProcessService {
                         while ((messageId = idsQueue.poll()) != null) {
                             try {
                                 processEmailMessage(messageId)
+                            } catch (OptimisticLockingFailureException e) {
+                                // Expected when another instance sends the same messages, so not an error
+                                log.warn(
+                                        'Another process changed the message with id={} while this one processed ' +
+                                        'it, probably the send job of another instance of the application that ' +
+                                        'uses the same database. In a cluster, only one node should run the jobs.',
+                                        messageId
+                                )
+                                log.debug('The change of the message with id={} failed.', messageId, e)
                             } catch (Exception e) {
                                 log.error(
                                         'An exception was thrown when attempting to send a message with id={}.',

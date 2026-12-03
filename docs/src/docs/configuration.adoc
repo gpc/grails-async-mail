@@ -100,3 +100,7 @@ deprecation warning at startup. See <<upgrading>>.
 
 In a cluster, configure the Quartz plugin with a JDBC job store, so that only one node runs the jobs at a time. At
 startup, the plugin removes its old triggers from the job store and schedules the jobs with the configured intervals.
+
+If several nodes run the jobs anyway, a message is still sent only once with `async.mail.use-flush-on-save: true`, the
+default: a node that finds that another one changed a message before it sent the message leaves it, and logs a
+warning.
