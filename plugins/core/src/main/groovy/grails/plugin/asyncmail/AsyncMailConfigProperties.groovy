@@ -54,9 +54,13 @@ class AsyncMailConfigProperties {
     }
 
     /**
-     * We can't use 'default' as a groovy property name as it is a reserved keyword.
-     * But it is possible to define a getter for it to make it compatible.
+     * Binds {@code async.mail.default.*}, another name of {@code async.mail.defaults.*}. Groovy can't declare a
+     * property named {@code default}, as it is a keyword, so only this getter binds it.
+     *
+     * @deprecated since 6.0.0, use {@link #getDefaults()} and {@code async.mail.defaults.*} instead.
+     * Will be removed in 7.0.0.
      */
+    @Deprecated(since = '6.0.0', forRemoval = true)
     Defaults getDefault() {
         defaults
     }
