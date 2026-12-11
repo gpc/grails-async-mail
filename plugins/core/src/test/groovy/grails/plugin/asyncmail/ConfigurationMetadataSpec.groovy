@@ -59,6 +59,24 @@ class ConfigurationMetadataSpec extends Specification {
             [legacyKey, key] << AsyncMailLegacyConfigEnvironmentPostProcessor.LEGACY_KEYS.collect { [it.key, it.value] }
     }
 
+    void 'deprecates #alias, another name of #key'() {
+        given:
+            final property = metadataProperties.find { it.name == alias }
+
+        expect:
+            property
+            property.deprecation.replacement == key
+            property.deprecation.level == 'warning'
+
+        and: 'the replacement is a current property'
+            metadataProperties.find { it.name == key && !it.deprecated }
+
+        where:
+            alias                                  | key
+            'async.mail.default.attempt-interval'  | 'async.mail.defaults.attempt-interval'
+            'async.mail.default.max-attempt-count' | 'async.mail.defaults.max-attempt-count'
+    }
+
     private static Map readMetadata() {
         // The metadata of this module, not one of the other modules on the classpath
         final classes = new File(AsyncMailConfigProperties.protectionDomain.codeSource.location.toURI())

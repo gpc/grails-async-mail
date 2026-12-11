@@ -35,11 +35,16 @@ application overrides views of the plugin, change them the same way.
 The names and the `asynchronous.mail.*` configuration properties that version 5.0.0 deprecated, see
 <<upgrading-names>> and <<upgrading-configuration>>, still work in version 6. They will be removed in 7.0.0.
 
+Version 6 also deprecates the `async.mail.default.*` properties, another name of the `async.mail.defaults.*`
+properties, and `AsyncMailConfigProperties.getDefault()`, which returns the same object as `getDefaults()`. Use
+`async.mail.defaults.*` and `getDefaults()` instead. The deprecated ones still work in version 6 and will be removed in
+7.0.0.
+
 [[upgrading-5x-other]]
 === Other Changes
 
 * The plugins have Spring Boot configuration metadata, so IDEs complete and describe the configuration properties in
-`application.yml`, and mark the `asynchronous.mail.*` properties as deprecated.
+`application.yml`, and mark the `asynchronous.mail.*` and `async.mail.default.*` properties as deprecated.
 * The log messages about scheduling the jobs come from `grails.plugin.asyncmail.AsyncMailJobScheduler` instead of
 `grails.plugin.asyncmail.AsyncMailAutoConfiguration`.
 
