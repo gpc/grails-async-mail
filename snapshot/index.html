@@ -1388,6 +1388,12 @@ application overrides views of the plugin, change them the same way.</p>
 <p>The names and the <code>asynchronous.mail.*</code> configuration properties that version 5.0.0 deprecated, see
 <a href="#upgrading-names">Renamed Classes</a> and <a href="#upgrading-configuration">Configuration</a>, still work in version 6. They will be removed in 7.0.0.</p>
 </div>
+<div class="paragraph">
+<p>Version 6 also deprecates the <code>async.mail.default.<strong></code> properties, another name of the <code>async.mail.defaults.</strong></code>
+properties, and <code>AsyncMailConfigProperties.getDefault()</code>, which returns the same object as <code>getDefaults()</code>. Use
+<code>async.mail.defaults.*</code> and <code>getDefaults()</code> instead. The deprecated ones still work in version 6 and will be removed in
+7.0.0.</p>
+</div>
 </div>
 <div class="sect2">
 <h3 id="upgrading-5x-other">Other Changes</h3>
@@ -1395,7 +1401,7 @@ application overrides views of the plugin, change them the same way.</p>
 <ul>
 <li>
 <p>The plugins have Spring Boot configuration metadata, so IDEs complete and describe the configuration properties in
-<code>application.yml</code>, and mark the <code>asynchronous.mail.*</code> properties as deprecated.</p>
+<code>application.yml</code>, and mark the <code>asynchronous.mail.<strong></code> and <code>async.mail.default.</strong></code> properties as deprecated.</p>
 </li>
 <li>
 <p>The log messages about scheduling the jobs come from <code>grails.plugin.asyncmail.AsyncMailJobScheduler</code> instead of
@@ -1556,7 +1562,7 @@ To see what the plugin does, enable its logging, for example in <code>grails-app
 <div id="footer">
 <div id="footer-text">
 Version 6.0.0-SNAPSHOT<br>
-Last updated 2026-12-03 22:20:37 UTC
+Last updated 2026-12-11 07:56:23 UTC
 </div>
 </div>
 </body>
