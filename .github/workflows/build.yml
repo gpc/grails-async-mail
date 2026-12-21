@@ -47,9 +47,26 @@ jobs:
       - name: "🏃‍♂️ Run Checks"
         id: build
         run: ./gradlew check --continue
-      - name: "🏃‍♂️ Run Checks with Hibernate 7"
+      - name: "📤 Upload Test Reports"
+        if: ${{ !cancelled() && steps.build.outcome == 'failure' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports
+          path: |
+            **/build/reports/tests/
+            **/build/test-results/
+      - name: "🏃‍♂️ Run Checks with Hibernate 7" # overwrites the test reports of the previous checks
+        id: build_hibernate7
         if: ${{ !cancelled() }}
         run: ./gradlew :example-app1:check :example-app2:check :example-app4:check -PhibernateVersion=7 --continue
+      - name: "📤 Upload Test Reports with Hibernate 7"
+        if: ${{ !cancelled() && steps.build_hibernate7.outcome == 'failure' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports-hibernate-7
+          path: |
+            **/build/reports/tests/
+            **/build/test-results/
       - name: "📜 Generate Documentation"
         run: ./gradlew docs
   publish_snapshot:

@@ -52,7 +52,6 @@ dependencies {
     }
 
     testRuntimeOnly 'net.bytebuddy:byte-buddy' // Needed by Spock to mock classes
-    testRuntimeOnly 'org.slf4j:slf4j-nop' // Get rid of warning about missing slf4j implementation during test task
 
     // Generates META-INF/spring-configuration-metadata.json for the configuration properties
     annotationProcessor platform("org.apache.grails:grails-bom:$grailsVersion")
@@ -69,4 +68,6 @@ tasks.named('compileGroovy', GroovyCompile) {
     // The processor merges that file from the processed resources.
     groovyOptions.javaAnnotationProcessing = true
     inputs.files(tasks.named('processResources'))
+    // The compiler has no SLF4J provider, which SLF4J warns about
+    groovyOptions.forkOptions.jvmArgs.add('-Dslf4j.internal.verbosity=ERROR')
 }
