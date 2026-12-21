@@ -54,7 +54,7 @@ repositories {
 }
 ----
 
-and depend on the snapshot version of the next release, for example `5.0.1-SNAPSHOT`.
+and depend on the snapshot version of the next release, for example `5.0.2-SNAPSHOT`.
 
 [[earlier-versions]]
 === Earlier Versions

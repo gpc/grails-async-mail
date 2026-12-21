@@ -13,7 +13,7 @@ The optional Grails Async Mail UI plugin adds pages for browsing and managing th
 
 ## 📖 Documentation
 
-* [Reference documentation](https://gpc.github.io/grails-async-mail/latest/) of the latest release
+* [Reference documentation](https://gpc.github.io/grails-async-mail/5.0.x/) of the latest release for Grails 7
 * [Reference documentation](https://gpc.github.io/grails-async-mail/snapshot/) of the snapshot of the next version
 
 ## 📦 Installation
@@ -21,10 +21,10 @@ The optional Grails Async Mail UI plugin adds pages for browsing and managing th
 For Grails 7, add the plugin to the dependencies in `build.gradle`:
 
 ```groovy
-implementation 'io.github.gpc:grails-async-mail:5.0.0'
+implementation 'io.github.gpc:grails-async-mail:5.0.1'
 
 // Optional: pages for browsing and managing the queued messages (includes grails-async-mail)
-implementation 'io.github.gpc:grails-async-mail-ui:5.0.0'
+implementation 'io.github.gpc:grails-async-mail-ui:5.0.1'
 ```
 
 Snapshots of the next version are published to the Maven Central snapshot repository, `https://central.sonatype.com/repository/maven-snapshots/`, which has to be added to the repositories.
