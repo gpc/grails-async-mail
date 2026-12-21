@@ -8,8 +8,8 @@ so most of the upgrade is the upgrade of your application to Grails 8. To upgrad
 [[upgrading-5x-requirements]]
 === Requirements
 
-Version 6 requires Grails 8 and Java 21. Upgrade your application to Grails 8 first, see the
-https://grails.apache.org/docs/8.0.0/guide/upgrading.html[upgrade guide of Grails], and then change the version of
+Version 6 requires Grails 8.0.2 or later and Java 21. Upgrade your application to Grails 8 first, see the
+https://grails.apache.org/docs/8.0.2/guide/upgrading.html[upgrade guide of Grails], and then change the version of
 the plugin, see <<installation>>.
 
 [[upgrading-5x-database]]

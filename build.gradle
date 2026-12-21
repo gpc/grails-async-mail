@@ -16,7 +16,6 @@ subprojects {
 allprojects {
     repositories {
         mavenCentral()
-        maven { url = uri('https://repo.grails.org/grails/restricted') }
         maven {
             url = uri('https://repository.apache.org/content/groups/snapshots')
             content {
@@ -32,6 +31,11 @@ allprojects {
                 includeGroupAndSubgroups('org.apache.groovy')
             }
             mavenContent { releasesOnly() }
+        }
+        maven {
+            // Not on Maven Central, and needed by the CLI of the Database Migration plugin
+            url = uri('https://repo.grails.org/grails/restricted')
+            content { includeModule('org.gradle', 'gradle-tooling-api') }
         }
     }
 }

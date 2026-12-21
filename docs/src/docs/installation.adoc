@@ -10,7 +10,7 @@ dependencies {
 }
 ----
 
-Version {version} requires Grails 8 and Java 21.
+Version {version} requires Grails 8.0.2 or later and Java 21.
 
 The messages are stored with the GORM implementation of your application, so it needs Hibernate 5
 (`org.apache.grails:grails-data-hibernate5`) or MongoDB (`org.apache.grails:grails-data-mongodb`), as Grails

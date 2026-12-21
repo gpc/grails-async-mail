@@ -21,7 +21,7 @@ class AsyncMailUiGrailsPlugin extends Plugin {
             'org.apache.grails.web.layout.GrailsLayoutViewResolverPostProcessor'
     ]
 
-    def grailsVersion = '8.0.0 > *'
+    def grailsVersion = '8.0.2 > *'
     def dependsOn = [asyncMail: '6.0.0 > *']
 
     @Override
