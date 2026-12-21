@@ -532,7 +532,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <h1>Grails Async Mail - Reference Documentation</h1>
 <div class="details">
 <span id="author" class="author">Grails Plugin Collective</span><br>
-<span id="revnumber">version 5.0.0</span>
+<span id="revnumber">version 5.0.1</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -603,7 +603,7 @@ The messages are stored with Hibernate 5 or MongoDB.</p>
 <p>An optional second plugin, Grails Async Mail UI, adds pages for browsing and managing the queued messages.</p>
 </div>
 <div class="paragraph">
-<p>This is the documentation of version 5.0.0, for Grails 7. See <a href="gapi/index.html">the API documentation</a> for
+<p>This is the documentation of version 5.0.1, for Grails 7. See <a href="gapi/index.html">the API documentation</a> for
 the classes of the plugins.</p>
 </div>
 <div class="sect2">
@@ -663,12 +663,12 @@ Collective and many contributors.</p>
 <div class="listingblock">
 <div class="content">
 <pre class="CodeRay highlight"><code data-lang="groovy">dependencies {
-    implementation 'io.github.gpc:grails-async-mail:5.0.0'
+    implementation 'io.github.gpc:grails-async-mail:5.0.1'
 }</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Version 5.0.0 requires Grails 7 and Java 17.</p>
+<p>Version 5.0.1 requires Grails 7 and Java 17.</p>
 </div>
 <div class="paragraph">
 <p>The messages are stored with the GORM implementation of your application, so it needs Hibernate 5
@@ -716,7 +716,7 @@ from every change to the main development branch. To use one, add the repository
 </div>
 </div>
 <div class="paragraph">
-<p>and depend on the snapshot version of the next release, for example <code>5.0.1-SNAPSHOT</code>.</p>
+<p>and depend on the snapshot version of the next release, for example <code>5.0.2-SNAPSHOT</code>.</p>
 </div>
 </div>
 <div class="sect2">
@@ -835,7 +835,8 @@ alternative.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>locale</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The locale used to render a view.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The locale used to render a view, as a <code>Locale</code> or a string like <code>en_US</code> or <code>en-US</code>. Call it before the method that
+renders the view.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>headers</code></p></td>
@@ -1116,7 +1117,7 @@ transaction that queued it is rolled back.</p></td>
 <i class="fa icon-note" title="Note"></i>
 </td>
 <td class="content">
-The <code>asynchronous.mail.*</code> properties of the plugin before version 5.0.0 still work until 6.0.0, with a
+The <code>asynchronous.mail.*</code> properties of the plugin before version 5.0.0 still work until 7.0.0, with a
 deprecation warning at startup. See <a href="#upgrading">Upgrading from 4.x</a>.
 </td>
 </tr>
@@ -1127,6 +1128,11 @@ deprecation warning at startup. See <a href="#upgrading">Upgrading from 4.x</a>.
 <div class="paragraph">
 <p>In a cluster, configure the Quartz plugin with a JDBC job store, so that only one node runs the jobs at a time. At
 startup, the plugin removes its old triggers from the job store and schedules the jobs with the configured intervals.</p>
+</div>
+<div class="paragraph">
+<p>If several nodes run the jobs anyway, a message is still sent only once with <code>async.mail.use-flush-on-save: true</code>, the
+default: a node that finds that another one changed a message before it sent the message leaves it, and logs a
+warning.</p>
 </div>
 </div>
 </div>
@@ -1280,7 +1286,7 @@ change it yourself, for example:</p>
 <div class="listingblock">
 <div class="content">
 <pre class="CodeRay highlight"><code data-lang="groovy">dependencies {
-    implementation 'io.github.gpc:grails-async-mail-ui:5.0.0'
+    implementation 'io.github.gpc:grails-async-mail-ui:5.0.1'
 }</code></pre>
 </div>
 </div>
@@ -1343,7 +1349,7 @@ only one version is on the classpath.</p>
 <h3 id="upgrading-names">Renamed Classes</h3>
 <div class="paragraph">
 <p>The classes are renamed from <code>AsynchronousMail*</code> to <code>AsyncMail*</code>. These names still work, but are deprecated and
-will be removed in 6.0.0:</p>
+will be removed in 7.0.0:</p>
 </div>
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -1411,7 +1417,7 @@ also still work.</p>
 <h3 id="upgrading-configuration">Configuration</h3>
 <div class="paragraph">
 <p>The configuration prefix is <code>async.mail</code> instead of <code>asynchronous.mail</code>, and the intervals are durations, see
-<a href="#configuration">Configuration</a>. The <code>asynchronous.mail.*</code> properties still work until 6.0.0, with a deprecation warning at
+<a href="#configuration">Configuration</a>. The <code>asynchronous.mail.*</code> properties still work until 7.0.0, with a deprecation warning at
 startup. If a property is set with both prefixes, the <code>async.mail</code> property is used.</p>
 </div>
 </div>
@@ -1464,8 +1470,8 @@ To see what the plugin does, enable its logging, for example in <code>grails-app
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 5.0.0<br>
-Last updated 2026-12-02 21:46:48 UTC
+Version 5.0.1<br>
+Last updated 2026-12-21 15:40:54 UTC
 </div>
 </div>
 </body>
