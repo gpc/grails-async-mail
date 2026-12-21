@@ -569,6 +569,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <ul class="sectlevel2">
 <li><a href="#database-migration">Database Migrations</a></li>
 <li><a href="#alternative-column">The Alternative Column</a></li>
+<li><a href="#hibernate-7">Hibernate 7</a></li>
 <li><a href="#mongodb">MongoDB</a></li>
 </ul>
 </li>
@@ -606,7 +607,7 @@ the plugin can try again later.</p>
 </div>
 <div class="paragraph">
 <p>The plugin uses the Grails Mail plugin to send the messages, and the Grails Quartz plugin to schedule the sending.
-The messages are stored with Hibernate 5 or MongoDB.</p>
+The messages are stored with Hibernate 5, Hibernate 7 or MongoDB.</p>
 </div>
 <div class="paragraph">
 <p>An optional second plugin, Grails Async Mail UI, adds pages for browsing and managing the queued messages.</p>
@@ -677,12 +678,13 @@ Collective and many contributors.</p>
 </div>
 </div>
 <div class="paragraph">
-<p>Version 6.0.0-SNAPSHOT requires Grails 8 and Java 21.</p>
+<p>Version 6.0.0-SNAPSHOT requires Grails 8.0.2 or later and Java 21.</p>
 </div>
 <div class="paragraph">
 <p>The messages are stored with the GORM implementation of your application, so it needs Hibernate 5
-(<code>org.apache.grails:grails-data-hibernate5</code>) or MongoDB (<code>org.apache.grails:grails-data-mongodb</code>), as Grails
-applications usually have. With MongoDB, see <a href="#mongodb">MongoDB</a>.</p>
+(<code>org.apache.grails:grails-data-hibernate5</code>), Hibernate 7 (<code>org.apache.grails:grails-data-hibernate7</code>) or MongoDB
+(<code>org.apache.grails:grails-data-mongodb</code>), as Grails applications usually have. With Hibernate 7, see <a href="#hibernate-7">Hibernate 7</a>,
+and with MongoDB, see <a href="#mongodb">MongoDB</a>.</p>
 </div>
 <div class="paragraph">
 <p>The plugin sends the messages with the
@@ -725,7 +727,7 @@ from every change to the main development branch. To use one, add the repository
 </div>
 </div>
 <div class="paragraph">
-<p>and depend on the snapshot version of the next release, for example <code>6.0.0-SNAPSHOT</code>.</p>
+<p>and depend on the snapshot version of the next release, for example <code>6.0.1-SNAPSHOT</code>.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1088,7 +1090,8 @@ which are bound to <a href="gapi/grails/plugin/asyncmail/AsyncMailConfigProperti
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>async.mail.persistence-provider</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>hibernate5</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The persistence provider: <code>hibernate5</code> or <code>mongodb</code>.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The persistence provider: <code>hibernate5</code>, <code>hibernate7</code> or <code>mongodb</code>. The plugin works in the same way with
+<code>hibernate5</code> and <code>hibernate7</code>, so an application with Hibernate 7 doesn&#8217;t have to set it.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>async.mail.use-flush-on-save</code></p></td>
@@ -1202,8 +1205,9 @@ change logs of the plugin create it.</p>
 <div class="sect2">
 <h3 id="database-migration">Database Migrations</h3>
 <div class="paragraph">
-<p>The plugin contains Liquibase change logs for the
-<a href="https://github.com/apache/grails-core/tree/8.0.x/grails-data-hibernate5/dbmigration">Database Migration plugin</a>.
+<p>The plugin contains Liquibase change logs for the Database Migration plugin, for
+<a href="https://github.com/apache/grails-core/tree/8.0.x/grails-data-hibernate5/dbmigration">Hibernate 5</a> and
+<a href="https://github.com/apache/grails-core/tree/8.0.x/grails-data-hibernate7/dbmigration">Hibernate 7</a>.
 Include the change log of the plugin at the end of the change log of your application:</p>
 </div>
 <div class="listingblock">
@@ -1254,6 +1258,23 @@ change it yourself, for example:</p>
 <span class="comment">-- MySQL</span>
 <span class="class">ALTER</span> <span class="type">TABLE</span> async_mail_mess MODIFY alternative <span class="predefined-type">LONGTEXT</span>;</code></pre>
 </div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="hibernate-7">Hibernate 7</h3>
+<div class="paragraph">
+<p>The plugin works in the same way with Hibernate 7 as with Hibernate 5, and with the same tables. Only the ids are
+different: on PostgreSQL and Oracle, Hibernate 7 takes them from a sequence for each table, <code>async_mail_mess_seq</code>,
+<code>async_mail_attachment_seq</code> and <code>async_mail_log_seq</code>, instead of from <code>hibernate_sequence</code>.</p>
+</div>
+<div class="paragraph">
+<p>The change log of the plugin creates these sequences when the application uses Hibernate 7. They start above the ids
+that are already in the tables, so an application can change from Hibernate 5 to Hibernate 7 at any time.</p>
+</div>
+<div class="paragraph">
+<p>With <code>dbCreate: update</code>, Hibernate creates the sequences itself, starting at 1, so the ids of new messages collide
+with the ones of the messages that are already in the tables. This applies to all domain classes of the application,
+see the <a href="https://grails.apache.org/docs/8.0.2/guide/upgrading.html">upgrade guide of Grails</a> for what to do.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1350,8 +1371,8 @@ so most of the upgrade is the upgrade of your application to Grails 8. To upgrad
 <div class="sect2">
 <h3 id="upgrading-5x-requirements">Requirements</h3>
 <div class="paragraph">
-<p>Version 6 requires Grails 8 and Java 21. Upgrade your application to Grails 8 first, see the
-<a href="https://grails.apache.org/docs/8.0.0/guide/upgrading.html">upgrade guide of Grails</a>, and then change the version of
+<p>Version 6 requires Grails 8.0.2 or later and Java 21. Upgrade your application to Grails 8 first, see the
+<a href="https://grails.apache.org/docs/8.0.2/guide/upgrading.html">upgrade guide of Grails</a>, and then change the version of
 the plugin, see <a href="#installation">Installation</a>.</p>
 </div>
 </div>
@@ -1361,6 +1382,10 @@ the plugin, see <a href="#installation">Installation</a>.</p>
 <p>The tables are unchanged, so the database needs no migration. Grails 8 makes the properties of domain classes
 nullable unless their constraints say otherwise, but the plugin declares its required properties <code>nullable: false</code>, so
 Hibernate creates their columns <code>NOT NULL</code>, as before.</p>
+</div>
+<div class="paragraph">
+<p>Version 6 also supports Hibernate 7. If your application changes from Hibernate 5 to Hibernate 7 on PostgreSQL or
+Oracle, see <a href="#hibernate-7">Hibernate 7</a>.</p>
 </div>
 </div>
 <div class="sect2">
@@ -1562,7 +1587,7 @@ To see what the plugin does, enable its logging, for example in <code>grails-app
 <div id="footer">
 <div id="footer-text">
 Version 6.0.0-SNAPSHOT<br>
-Last updated 2026-12-11 07:56:23 UTC
+Last updated 2026-12-21 14:20:09 UTC
 </div>
 </div>
 </body>
