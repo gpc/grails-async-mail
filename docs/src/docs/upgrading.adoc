@@ -19,6 +19,9 @@ The tables are unchanged, so the database needs no migration. Grails 8 makes the
 nullable unless their constraints say otherwise, but the plugin declares its required properties `nullable: false`, so
 Hibernate creates their columns `NOT NULL`, as before.
 
+Version 6 also supports Hibernate 7. If your application changes from Hibernate 5 to Hibernate 7 on PostgreSQL or
+Oracle, see <<hibernate-7>>.
+
 [[upgrading-5x-ui]]
 === UI Plugin
 

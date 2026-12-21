@@ -3,6 +3,7 @@ package build.config
 import groovy.transform.CompileStatic
 
 import org.gradle.api.Project
+import org.gradle.api.artifacts.Dependency
 
 @CompileStatic
 trait GrailsProject {
@@ -21,10 +22,11 @@ trait GrailsProject {
             throw new IllegalStateException('grailsVersion property must be set for Grails projects')
         }
         project.pluginManager.withPlugin('java') {
-            project.dependencies.add(
-                'implementation',
-                project.dependencies.platform("org.apache.grails:grails-bom:$grailsVersion")
-            )
+            project.dependencies.add('implementation', grailsBom(project, grailsVersion))
         }
+    }
+
+    Dependency grailsBom(Project project, String grailsVersion) {
+        project.dependencies.platform("org.apache.grails:grails-bom:$grailsVersion")
     }
 }

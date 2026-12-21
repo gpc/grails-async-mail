@@ -4,9 +4,6 @@ import javax.sql.DataSource
 
 import groovy.sql.Sql
 
-import org.hibernate.engine.spi.SessionFactoryImplementor
-import org.hibernate.tool.hbm2ddl.SchemaValidator
-
 import spock.lang.IgnoreIf
 import spock.lang.Specification
 
@@ -30,10 +27,7 @@ class DatabaseMigrationSpec extends Specification {
 
     void 'the schema matches the Hibernate mapping of the plugin'() {
         when:
-            new SchemaValidator().validate(
-                    hibernateDatastore.metadata,
-                    (hibernateDatastore.sessionFactory as SessionFactoryImplementor).serviceRegistry
-            )
+            validateSchema()
 
         then:
             noExceptionThrown()
@@ -48,6 +42,17 @@ class DatabaseMigrationSpec extends Specification {
 
         then: 'only the change sets that the database needs are executed'
             changeSets == expectedChangeSets()
+    }
+
+    private void validateSchema() {
+        final sessionFactory = hibernateDatastore.sessionFactory
+        if (Scenario.hibernate7) {
+            sessionFactory.schemaManager.validateMappedObjects()
+        } else {
+            // Loaded by name, as Hibernate 7 doesn't have this class
+            Class.forName('org.hibernate.tool.hbm2ddl.SchemaValidator').getConstructor().newInstance()
+                    .validate(hibernateDatastore.metadata, sessionFactory.serviceRegistry)
+        }
     }
 
     /**
@@ -66,6 +71,10 @@ class DatabaseMigrationSpec extends Specification {
         (7..9).each { changeSets.put("grails-async-mail-001-00$it" as String, columnsOfEarlierVersions) }
         changeSets.put('grails-async-mail-001-010', alternativeAsVarchar)
         (1..3).each { changeSets.put("grails-async-mail-002-00$it" as String, EXECUTED) }
+        if (Scenario.hibernate7 && !Scenario.mySql) {
+            // The id sequences of Hibernate 7, only on databases with sequences
+            (1..3).each { changeSets.put("grails-async-mail-003-00$it" as String, EXECUTED) }
+        }
         changeSets
     }
 }

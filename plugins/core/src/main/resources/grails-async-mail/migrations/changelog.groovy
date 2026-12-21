@@ -13,4 +13,7 @@ databaseChangeLog = {
 
     include(file: 'grails-async-mail/migrations/001-init.groovy')
     include(file: 'grails-async-mail/migrations/002-send-attempt.groovy')
+    if (!org.hibernate.Version.versionString.startsWith('5.')) {
+        include(file: 'grails-async-mail/migrations/003-hibernate-7.groovy')
+    }
 }

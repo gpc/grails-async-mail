@@ -11,6 +11,9 @@ so it needs Docker. `./gradlew :example-app4:check` runs the integration tests i
 | An empty database, set up with the change logs | `integrationTestFreshInstall` | `integrationTestMySqlFreshInstall` |
 | A database of version 4.x, upgraded by Hibernate (`dbCreate: update`) | `integrationTestDbCreateUpdate` | `integrationTestMySqlDbCreateUpdate` |
 
+The app uses Hibernate 5. Run the same scenarios with Hibernate 7 with
+`./gradlew :example-app4:check -PhibernateVersion=7`.
+
 The databases of earlier versions are set up by the `legacy-*.sql` scripts in `src/main/resources`, which
 describe how their schemas differ. The 3.0 schema is the one of 4.x, except that the `alternative` column
 is a `varchar(255)` instead of a text column.

@@ -33,7 +33,7 @@ class AsyncMailGrailsPlugin extends Plugin {
     def loadAfter = [
             'mail',
             'quartz',
-            'hibernate5',
+            'hibernate', // The name of the plugins of both Hibernate 5 and 7
             'mongodb'
     ]
 

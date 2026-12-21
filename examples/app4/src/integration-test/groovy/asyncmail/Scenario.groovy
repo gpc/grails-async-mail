@@ -2,6 +2,8 @@ package asyncmail
 
 import groovy.transform.CompileStatic
 
+import org.hibernate.Version
+
 /**
  * The scenario of the integration tests, see build.gradle.
  */
@@ -26,6 +28,11 @@ class Scenario {
 
     static boolean isMySql() {
         database == 'mysql'
+    }
+
+    /** Whether the application uses Hibernate 7 instead of 5, see hibernateVersion in gradle.properties */
+    static boolean isHibernate7() {
+        Version.versionString.startsWith('7.')
     }
 
     static String getName() {

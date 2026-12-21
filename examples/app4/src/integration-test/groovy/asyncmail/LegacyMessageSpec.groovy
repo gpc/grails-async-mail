@@ -10,6 +10,7 @@ import grails.plugin.asyncmail.AsyncMailMessage
 import grails.plugin.asyncmail.AsyncMailPersistenceService
 import grails.plugin.asyncmail.AsyncMailProcessService
 import grails.plugin.asyncmail.AsyncMailSendService
+import grails.plugin.asyncmail.AsyncMailService
 import grails.testing.mixin.integration.Integration
 
 import static grails.plugin.asyncmail.enums.MessageStatus.ABORT
@@ -27,6 +28,9 @@ class LegacyMessageSpec extends Specification {
 
     @Autowired
     AsyncMailConfigProperties config
+
+    @Autowired
+    AsyncMailService asyncMailService
 
     AsyncMailSendService sendService = Mock()
 
@@ -69,6 +73,18 @@ class LegacyMessageSpec extends Specification {
 
         then:
             AsyncMailMessage.withNewSession { load(1002).status } == ABORT
+    }
+
+    // With dbCreate: update, Hibernate 7 creates its sequences on PostgreSQL itself, starting at 1
+    @IgnoreIf({ Scenario.hibernate7 && Scenario.dbCreateUpdate && !Scenario.mySql })
+    void 'gives a new message an id above the ones of version 4.x'() {
+        expect: 'ids that the messages of version 4.x, up to 1003, do not use'
+            asyncMailService.sendMail {
+                to('mary@example.com')
+                subject('New message')
+                text('Test')
+                immediate(false)
+            }.id > 1003
     }
 
     private static AsyncMailMessage load(long id) {

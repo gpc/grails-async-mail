@@ -47,6 +47,9 @@ jobs:
       - name: "🏃‍♂️ Run Checks"
         id: build
         run: ./gradlew check --continue
+      - name: "🏃‍♂️ Run Checks with Hibernate 7"
+        if: ${{ !cancelled() }}
+        run: ./gradlew :example-app1:check :example-app2:check :example-app4:check -PhibernateVersion=7 --continue
       - name: "📜 Generate Documentation"
         run: ./gradlew docs
   publish_snapshot:

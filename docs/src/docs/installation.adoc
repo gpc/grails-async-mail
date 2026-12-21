@@ -13,8 +13,9 @@ dependencies {
 Version {version} requires Grails 8.0.2 or later and Java 21.
 
 The messages are stored with the GORM implementation of your application, so it needs Hibernate 5
-(`org.apache.grails:grails-data-hibernate5`) or MongoDB (`org.apache.grails:grails-data-mongodb`), as Grails
-applications usually have. With MongoDB, see <<mongodb>>.
+(`org.apache.grails:grails-data-hibernate5`), Hibernate 7 (`org.apache.grails:grails-data-hibernate7`) or MongoDB
+(`org.apache.grails:grails-data-mongodb`), as Grails applications usually have. With Hibernate 7, see <<hibernate-7>>,
+and with MongoDB, see <<mongodb>>.
 
 The plugin sends the messages with the
 https://github.com/apache/grails-core/tree/8.0.x/grails-mail[Grails Mail plugin], which it includes. Configure the
