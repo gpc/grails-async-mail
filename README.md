@@ -21,10 +21,10 @@ The optional Grails Async Mail UI plugin adds pages for browsing and managing th
 For Grails 8, add the plugin to the dependencies in `build.gradle`:
 
 ```groovy
-implementation 'io.github.gpc:grails-async-mail:6.0.0-SNAPSHOT'
+implementation 'io.github.gpc:grails-async-mail:6.0.0'
 
 // Optional: pages for browsing and managing the queued messages (includes grails-async-mail)
-implementation 'io.github.gpc:grails-async-mail-ui:6.0.0-SNAPSHOT'
+implementation 'io.github.gpc:grails-async-mail-ui:6.0.0'
 ```
 
 Snapshots of the next version are published to the Maven Central snapshot repository, `https://central.sonatype.com/repository/maven-snapshots/`, which has to be added to the repositories.

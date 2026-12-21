@@ -9,7 +9,6 @@ import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.transaction.TransactionDefinition
 
 import org.apache.grails.core.testing.support.LogCapture
-import org.grails.orm.hibernate.support.hibernate5.HibernateOptimisticLockingFailureException
 
 import grails.gorm.transactions.Rollback
 import grails.plugin.asyncmail.AsyncMailAttachment
@@ -215,7 +214,7 @@ class AsyncMailProcessServiceSpec extends Specification {
             }
             events*.level == [Level.WARN, Level.DEBUG]
             events[0].throwableProxy == null
-            events[1].throwableProxy.className == HibernateOptimisticLockingFailureException.name
+            events[1].throwableProxy.className.endsWith('.HibernateOptimisticLockingFailureException')
     }
 
     /**

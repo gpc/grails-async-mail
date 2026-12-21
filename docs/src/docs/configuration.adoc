@@ -64,7 +64,8 @@ async:
 
 | `async.mail.persistence-provider`
 | `hibernate5`
-| The persistence provider: `hibernate5` or `mongodb`.
+| The persistence provider: `hibernate5`, `hibernate7` or `mongodb`. The plugin works in the same way with
+`hibernate5` and `hibernate7`, so an application with Hibernate 7 doesn't have to set it.
 
 | `async.mail.use-flush-on-save`
 | `true`

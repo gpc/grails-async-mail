@@ -8,8 +8,8 @@ so most of the upgrade is the upgrade of your application to Grails 8. To upgrad
 [[upgrading-5x-requirements]]
 === Requirements
 
-Version 6 requires Grails 8 and Java 21. Upgrade your application to Grails 8 first, see the
-https://grails.apache.org/docs/8.0.0/guide/upgrading.html[upgrade guide of Grails], and then change the version of
+Version 6 requires Grails 8.0.2 or later and Java 21. Upgrade your application to Grails 8 first, see the
+https://grails.apache.org/docs/8.0.2/guide/upgrading.html[upgrade guide of Grails], and then change the version of
 the plugin, see <<installation>>.
 
 [[upgrading-5x-database]]
@@ -18,6 +18,9 @@ the plugin, see <<installation>>.
 The tables are unchanged, so the database needs no migration. Grails 8 makes the properties of domain classes
 nullable unless their constraints say otherwise, but the plugin declares its required properties `nullable: false`, so
 Hibernate creates their columns `NOT NULL`, as before.
+
+Version 6 also supports Hibernate 7. If your application changes from Hibernate 5 to Hibernate 7 on PostgreSQL or
+Oracle, see <<hibernate-7>>.
 
 [[upgrading-5x-ui]]
 === UI Plugin

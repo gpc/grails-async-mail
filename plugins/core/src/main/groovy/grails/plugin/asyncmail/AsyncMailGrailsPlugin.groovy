@@ -28,12 +28,12 @@ import grails.plugins.mail.MailMessageContentRenderer
 @EnableConfigurationProperties(AsyncMailConfigProperties)
 class AsyncMailGrailsPlugin extends Plugin {
 
-    def grailsVersion = '8.0.0 > *'
-    def dependsOn = [mail: '8.0.0 > *']
+    def grailsVersion = '8.0.2 > *'
+    def dependsOn = [mail: '8.0.2 > *']
     def loadAfter = [
             'mail',
             'quartz',
-            'hibernate5',
+            'hibernate', // The name of the plugins of both Hibernate 5 and 7
             'mongodb'
     ]
 

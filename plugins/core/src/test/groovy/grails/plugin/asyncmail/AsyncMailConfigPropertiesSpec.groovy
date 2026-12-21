@@ -55,12 +55,15 @@ class AsyncMailConfigPropertiesSpec extends Specification {
             config.defaults.maxAttemptCount == 3
     }
 
-    void 'only treats the exact MongoDB provider name as MongoDB'() {
+    void 'only treats the exact MongoDB provider name as MongoDB, not #provider'() {
         given:
-            final config = new AsyncMailConfigProperties(persistenceProvider: 'hibernate5')
+            final config = new AsyncMailConfigProperties(persistenceProvider: provider)
 
         expect:
             !config.mongo
+
+        where:
+            provider << ['hibernate5', 'hibernate7']
     }
 }
 

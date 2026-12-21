@@ -42,7 +42,7 @@
     },
     {
       "name": "async.mail.persistence-provider",
-      "description": "The persistence provider: 'hibernate5' or 'mongodb'.",
+      "description": "The persistence provider: 'hibernate5', 'hibernate7' or 'mongodb'.",
       "defaultValue": "hibernate5"
     },
     {
@@ -181,7 +181,7 @@
     {
       "name": "asynchronous.mail.persistence.provider",
       "type": "java.lang.String",
-      "description": "The persistence provider: 'hibernate5' or 'mongodb'.",
+      "description": "The persistence provider: 'hibernate5', 'hibernate7' or 'mongodb'.",
       "deprecation": {
         "reason": "Renamed in 5.0.0.",
         "replacement": "async.mail.persistence-provider",
@@ -233,6 +233,10 @@
         {
           "value": "hibernate5",
           "description": "Hibernate 5."
+        },
+        {
+          "value": "hibernate7",
+          "description": "Hibernate 7. The plugin works in the same way as with 'hibernate5'."
         },
         {
           "value": "mongodb",

@@ -23,8 +23,9 @@ change logs of the plugin create it.
 [[database-migration]]
 === Database Migrations
 
-The plugin contains Liquibase change logs for the
-https://github.com/apache/grails-core/tree/8.0.x/grails-data-hibernate5/dbmigration[Database Migration plugin].
+The plugin contains Liquibase change logs for the Database Migration plugin, for
+https://github.com/apache/grails-core/tree/8.0.x/grails-data-hibernate5/dbmigration[Hibernate 5] and
+https://github.com/apache/grails-core/tree/8.0.x/grails-data-hibernate7/dbmigration[Hibernate 7].
 Include the change log of the plugin at the end of the change log of your application:
 
 [source,groovy]
@@ -59,6 +60,20 @@ ALTER TABLE async_mail_mess ALTER COLUMN alternative TYPE text;
 -- MySQL
 ALTER TABLE async_mail_mess MODIFY alternative LONGTEXT;
 ----
+
+[[hibernate-7]]
+=== Hibernate 7
+
+The plugin works in the same way with Hibernate 7 as with Hibernate 5, and with the same tables. Only the ids are
+different: on PostgreSQL and Oracle, Hibernate 7 takes them from a sequence for each table, `async_mail_mess_seq`,
+`async_mail_attachment_seq` and `async_mail_log_seq`, instead of from `hibernate_sequence`.
+
+The change log of the plugin creates these sequences when the application uses Hibernate 7. They start above the ids
+that are already in the tables, so an application can change from Hibernate 5 to Hibernate 7 at any time.
+
+With `dbCreate: update`, Hibernate creates the sequences itself, starting at 1, so the ids of new messages collide
+with the ones of the messages that are already in the tables. This applies to all domain classes of the application,
+see the https://grails.apache.org/docs/8.0.2/guide/upgrading.html[upgrade guide of Grails] for what to do.
 
 [[mongodb]]
 === MongoDB
