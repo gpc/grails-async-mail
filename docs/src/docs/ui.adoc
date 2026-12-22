@@ -17,6 +17,9 @@ dependencies {
 }
 ----
 
+The pages come with the CSS and the JavaScript of Bootstrap that they use: the plugin doesn't add the Bootstrap webjar
+to the dependencies of your application.
+
 The pages are at `/mail` in your application. To change the base URL, set:
 
 [source,yaml]

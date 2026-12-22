@@ -1,3 +1,5 @@
+import asset.pipeline.gradle.AssetPluginPackage
+
 plugins {
     id('build.config.grails-plugin')
     id('org.apache.grails.gradle.grails-gsp')
@@ -6,6 +8,13 @@ plugins {
 
 version = projectVersion
 group = 'io.github.gpc'
+
+configurations {
+    // The Bootstrap webjar, whose files the build packages with the assets of the plugin
+    bootstrapWebjar {
+        canBeConsumed = false
+    }
+}
 
 grailsPublish {
     title = 'Grails Async Mail UI Plugin'
@@ -27,18 +36,39 @@ dependencies {
     implementation 'org.apache.grails:grails-url-mappings'
     implementation 'org.apache.grails:grails-layout'
     implementation 'org.apache.grails:grails-gsp'
-    implementation 'org.webjars.npm:bootstrap'
 
     compileOnly 'org.slf4j:slf4j-nop' // Get rid of warning about no SLF4J implementation in GSP compilation
 
     runtimeOnly 'cloud.wondrify:asset-pipeline-grails'
 
     developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+    // Of the version that Grails manages
+    bootstrapWebjar platform("org.apache.grails:grails-bom:$grailsVersion")
+    bootstrapWebjar 'org.webjars.npm:bootstrap'
 }
 
-assets {
-    includes = [
-            'webjars/bootstrap/*/dist/css/bootstrap.css',
-            'webjars/bootstrap/*/dist/js/bootstrap.bundle.js'
-    ]
+// The pages use the CSS and the JavaScript of Bootstrap. The plugin packages these files of the Bootstrap webjar with
+// its own assets instead of depending on the webjar: an application compiles all the assets of the webjars on its
+// classpath when it's built, and other files of the Bootstrap webjar fail to minify
+final pluginAssets = layout.buildDirectory.dir('plugin-assets')
+final bootstrapFiles = ['css/bootstrap.css', 'js/bootstrap.bundle.js'] // In dist/ of the webjar
+final collectPluginAssets = tasks.register('collectPluginAssets', Sync) {
+    // The input of zipTree is the archive, not the files that are taken from it
+    inputs.property('bootstrapFiles', bootstrapFiles)
+    from('grails-app/assets')
+    from({ zipTree(configurations.bootstrapWebjar.singleFile) }) {
+        include(bootstrapFiles.collect(({ "META-INF/resources/webjars/bootstrap/*/dist/$it" } as Closure<String>)))
+        // From dist/ of the webjar to grails-async-mail-ui/bootstrap/ of the assets
+        eachFile { it.path = it.path.replaceFirst(/^.*\/dist\//, 'vendor/grails-async-mail-ui/bootstrap/') }
+        // Without their source maps, which would make the applications larger, so not with the references to them
+        filter { String line -> line ==~ /\/[*\/]# sourceMappingURL=.*/ ? null : line }
+    }
+    includeEmptyDirs = false
+    into(pluginAssets)
+}
+
+tasks.named('assetPluginPackage', AssetPluginPackage) {
+    dependsOn(collectPluginAssets)
+    config.assetsPath = pluginAssets
 }

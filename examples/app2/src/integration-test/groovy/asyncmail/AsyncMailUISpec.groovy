@@ -204,6 +204,18 @@ class AsyncMailUISpec extends Specification {
             }
     }
 
+    void 'includes the Bootstrap of the plugin in #asset, not the one of the webjar that the application also has'() {
+        expect: 'the file without the reference to its source map, which the plugin removes from it'
+            with(get("/assets/grails-async-mail-ui/${asset}")) {
+                statusCode() == 200
+                body().contains('https://getbootstrap.com/')
+                !body().contains('sourceMappingURL')
+            }
+
+        where:
+            asset << ['bootstrap.css', 'bootstrap.js']
+    }
+
     private Long createMessage(MessageStatus messageStatus = CREATED) {
         AsyncMailMessage.withNewTransaction {
             new AsyncMailMessage(
