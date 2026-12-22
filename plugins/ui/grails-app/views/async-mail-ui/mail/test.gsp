@@ -13,7 +13,7 @@
             <div class="mb-3">
                 <label for="from" class="form-label"><g:message code="asyncMailUI.form.from" default="From"/></label>
                 <div class="input-group">
-                    <input type="email" name="from" id="from" class="form-control" value="${defaultFrom?.encodeAsHTML()}"/>
+                    <input type="text" name="from" id="from" class="form-control" value="${defaultFrom?.encodeAsHTML()}"/>
                     <button type="button" class="btn btn-outline-secondary clear-field" data-clear-target="from"
                             aria-label="${g.message(code: 'asyncMailUI.action.clearField', default: 'Clear field')}">&times;</button>
                 </div>
