@@ -56,6 +56,15 @@ class AsyncMailUISpec extends Specification {
             path << ['/admin/mail', '/admin/mail/test']
     }
 
+    void 'prefills the test message form with the default sender in a field that also accepts a name'() {
+        when:
+            final sender = (get('/admin/mail/test').body() =~ /<input type="([^"]+)" name="from"[^>]*value="([^"]*)"/)[0]
+
+        then: 'a text field, as the browser only accepts an address without a name in an email field'
+            sender[1] == 'text'
+            sender[2] == 'Example App &lt;test&#64;test.com&gt;'
+    }
+
     void 'queues a test message that is then sent through the SMTP server'() {
         when: 'the test message form is submitted'
             final response = post('/admin/mail/test/send', [to: 'someone@example.com', subject: 'UI test', text: 'Body'])
