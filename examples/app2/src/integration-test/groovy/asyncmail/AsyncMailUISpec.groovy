@@ -212,6 +212,16 @@ class AsyncMailUISpec extends Specification implements HttpClientSupport {
                     .assertNotContains('ERROR..')
     }
 
+    void 'includes the Bootstrap of the plugin in #asset, not the one of the webjar that the application also has'() {
+        expect: 'the file without the reference to its source map, which the plugin removes from it'
+            http("/assets/grails-async-mail-ui/${asset}")
+                    .assertContains(200, 'https://getbootstrap.com/')
+                    .assertNotContains('sourceMappingURL')
+
+        where:
+            asset << ['bootstrap.css', 'bootstrap.js']
+    }
+
     private Long createMessage(MessageStatus messageStatus = CREATED) {
         AsyncMailMessage.withNewTransaction {
             new AsyncMailMessage(

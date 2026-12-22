@@ -21,6 +21,9 @@ The pages have a layout of their own, which the layout module of your applicatio
 the applications that Grails 8 generates use, or `grails-layout`. If your application has neither, the plugin logs a
 warning at startup.
 
+The pages come with the CSS and the JavaScript of Bootstrap that they use: the plugin doesn't add the Bootstrap webjar
+to the dependencies of your application.
+
 The pages are at `/mail` in your application. To change the base URL, set:
 
 [source,yaml]
