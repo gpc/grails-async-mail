@@ -6,7 +6,8 @@ grails:
         host: 127.0.0.1
         port: 3025
         default:
-            from: test@test.com
+            # A sender with a name, as applications often have, which the test message form prefills
+            from: Example App <test@test.com>
 ---
 # The pages of the UI plugin under another URL than the default /mail, to test the setting
 # tag::ui_url_base[]
