@@ -532,7 +532,7 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <h1>Grails Async Mail - Reference Documentation</h1>
 <div class="details">
 <span id="author" class="author">Grails Plugin Collective</span><br>
-<span id="revnumber">version 6.0.0</span>
+<span id="revnumber">version 6.0.1</span>
 </div>
 <div id="toc" class="toc2">
 <div id="toctitle">Table of Contents</div>
@@ -613,7 +613,7 @@ The messages are stored with Hibernate 5, Hibernate 7 or MongoDB.</p>
 <p>An optional second plugin, Grails Async Mail UI, adds pages for browsing and managing the queued messages.</p>
 </div>
 <div class="paragraph">
-<p>This is the documentation of version 6.0.0, for Grails 8. See <a href="gapi/index.html">the API documentation</a> for
+<p>This is the documentation of version 6.0.1, for Grails 8. See <a href="gapi/index.html">the API documentation</a> for
 the classes of the plugins.</p>
 </div>
 <div class="sect2">
@@ -673,12 +673,12 @@ Collective and many contributors.</p>
 <div class="listingblock">
 <div class="content">
 <pre class="CodeRay highlight"><code data-lang="groovy">dependencies {
-    implementation 'io.github.gpc:grails-async-mail:6.0.0'
+    implementation 'io.github.gpc:grails-async-mail:6.0.1'
 }</code></pre>
 </div>
 </div>
 <div class="paragraph">
-<p>Version 6.0.0 requires Grails 8.0.2 or later and Java 21.</p>
+<p>Version 6.0.1 requires Grails 8.0.2 or later and Java 21.</p>
 </div>
 <div class="paragraph">
 <p>The messages are stored with the GORM implementation of your application, so it needs Hibernate 5
@@ -1320,7 +1320,7 @@ see the <a href="https://grails.apache.org/docs/8.0.2/guide/upgrading.html">upgr
 <div class="listingblock">
 <div class="content">
 <pre class="CodeRay highlight"><code data-lang="groovy">dependencies {
-    implementation 'io.github.gpc:grails-async-mail-ui:6.0.0'
+    implementation 'io.github.gpc:grails-async-mail-ui:6.0.1'
 }</code></pre>
 </div>
 </div>
@@ -1328,6 +1328,10 @@ see the <a href="https://grails.apache.org/docs/8.0.2/guide/upgrading.html">upgr
 <p>The pages have a layout of their own, which the layout module of your application applies: <code>grails-sitemesh3</code>, which
 the applications that Grails 8 generates use, or <code>grails-layout</code>. If your application has neither, the plugin logs a
 warning at startup.</p>
+</div>
+<div class="paragraph">
+<p>The pages come with the CSS and the JavaScript of Bootstrap that they use: the plugin doesn&#8217;t add the Bootstrap webjar
+to the dependencies of your application.</p>
 </div>
 <div class="paragraph">
 <p>The pages are at <code>/mail</code> in your application. To change the base URL, set:</p>
@@ -1353,7 +1357,8 @@ messages that were already sent, failed or expired aren&#8217;t queued again by 
 <td class="content">
 The pages show the content and the recipients of the messages and let users change and delete them. The
 plugin doesn&#8217;t add access control or CSRF protection, so make sure that only administrators can reach the pages, for
-example with <a href="https://github.com/apache/grails-core/tree/8.0.x/grails-spring-security">Spring Security</a>.
+example with <a href="https://github.com/apache/grails-core/tree/8.0.x/grails-spring-security">Spring Security</a>. When the
+application protects its forms against CSRF, as Spring Security does by default, the forms of the pages send its token.
 </td>
 </tr>
 </table>
@@ -1586,8 +1591,8 @@ To see what the plugin does, enable its logging, for example in <code>grails-app
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 6.0.0<br>
-Last updated 2026-12-21 15:49:45 UTC
+Version 6.0.1<br>
+Last updated 2026-12-28 09:01:27 UTC
 </div>
 </div>
 </body>
