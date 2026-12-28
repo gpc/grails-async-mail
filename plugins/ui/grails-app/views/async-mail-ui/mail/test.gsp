@@ -9,7 +9,7 @@
 
 <div class="card">
     <div class="card-body">
-        <form action="${createLink(namespace: 'async-mail-ui', controller: 'testMessage', action: 'send')}" method="post" id="testMessageForm">
+        <g:form namespace="async-mail-ui" controller="testMessage" action="send" name="testMessageForm">
             <div class="mb-3">
                 <label for="from" class="form-label"><g:message code="asyncMailUI.form.from" default="From"/></label>
                 <div class="input-group">
@@ -38,7 +38,7 @@
                 <button type="button" class="btn btn-outline-secondary" id="clearTestMessageForm"><g:message code="asyncMailUI.action.clear" default="Clear Form"/></button>
                 <button type="submit" class="btn btn-primary"><g:message code="asyncMailUI.action.enqueue" default="Add Message to Queue"/></button>
             </div>
-        </form>
+        </g:form>
     </div>
 </div>
 
