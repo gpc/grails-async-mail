@@ -2,11 +2,16 @@ package asyncmail
 
 import java.net.http.HttpClient
 
+import jakarta.servlet.http.HttpServletRequest
+
 import spock.lang.Shared
 import spock.lang.Specification
 import spock.util.concurrent.PollingConditions
 
 import org.apache.grails.testing.http.client.HttpClientSupport
+import org.grails.plugins.web.taglib.FormTagLib
+import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.web.servlet.support.RequestDataValueProcessor
 
 import grails.plugin.asyncmail.AsyncMailMessage
 import grails.plugin.asyncmail.SendAttempt
@@ -24,6 +29,9 @@ class AsyncMailUISpec extends Specification implements HttpClientSupport {
     HttpClient withoutRedirects = newHttpClientWith {
         followRedirects(HttpClient.Redirect.NEVER)
     }
+
+    @Autowired
+    FormTagLib formTagLib
 
     /**
      * The tests check where the pages redirect to, so the client doesn't follow the redirects.
@@ -63,6 +71,17 @@ class AsyncMailUISpec extends Specification implements HttpClientSupport {
         then: 'a text field, as the browser only accepts an address without a name in an email field'
             sender[1] == 'text'
             sender[2] == 'Example App &lt;test&#64;test.com&gt;'
+    }
+
+    void 'sends the hidden fields of the application, such as the CSRF token of Spring Security, with the test message form'() {
+        when: 'the application adds a field to its forms, as Spring Security does with its CSRF token'
+            final page = withRequestDataValueProcessor(new HiddenFieldProcessor()) {
+                http('/admin/mail/test').body()
+            }
+            final form = (page =~ /(?s)<form[^>]*id="testMessageForm".*?<\/form>/)[0]
+
+        then:
+            form =~ /<input type="hidden" name="_csrf" value="test-token"/
     }
 
     void 'queues a test message that is then sent through the SMTP server'() {
@@ -236,5 +255,44 @@ class AsyncMailUISpec extends Specification implements HttpClientSupport {
 
     private static MessageStatus statusOf(Long id) {
         AsyncMailMessage.withNewTransaction { AsyncMailMessage.get(id).status }
+    }
+
+    /**
+     * Renders the forms with the given processor, as an application with it would.
+     */
+    private <T> T withRequestDataValueProcessor(RequestDataValueProcessor processor, Closure<T> rendering) {
+        final original = formTagLib.requestDataValueProcessor
+        formTagLib.requestDataValueProcessor = processor
+        try {
+            rendering()
+        } finally {
+            formTagLib.requestDataValueProcessor = original
+        }
+    }
+
+    /**
+     * Adds a hidden field to the forms, as the CsrfRequestDataValueProcessor of Spring Security does with the CSRF token.
+     */
+    private static class HiddenFieldProcessor implements RequestDataValueProcessor {
+
+        @Override
+        String processAction(HttpServletRequest request, String action, String httpMethod) {
+            action
+        }
+
+        @Override
+        String processFormFieldValue(HttpServletRequest request, String name, String value, String type) {
+            value
+        }
+
+        @Override
+        Map<String, String> getExtraHiddenFields(HttpServletRequest request) {
+            [_csrf: 'test-token']
+        }
+
+        @Override
+        String processUrl(HttpServletRequest request, String url) {
+            url
+        }
     }
 }
