@@ -231,6 +231,27 @@ class AsyncMailUISpec extends Specification implements HttpClientSupport {
                     .assertNotContains('ERROR..')
     }
 
+    void 'links page #currentPage of 12 to the first and the last page and to the pages around it'() {
+        given: 'a page for each message'
+            12.times { createMessage() }
+
+        when:
+            final pagination = (http("/admin/mail?max=1&offset=${currentPage - 1}").body() =~ /(?s)<ul class="pagination.*?<\/ul>/)[0]
+            final items = (pagination =~ /(?s)<li class="page-item[^"]*">\s*<(?:a|span)[^>]*>\s*(.*?)\s*<\/(?:a|span)>/)
+                    .collect { it[1] }
+
+        then: 'an ellipsis for each gap, and the current page marked'
+            items == expected
+            pagination =~ /aria-current="page">${currentPage}</
+
+        where:
+            currentPage | expected
+            1           | ['Previous', '1', '2', '3', '&hellip;', '12', 'Next']
+            5           | ['Previous', '1', '2', '3', '4', '5', '6', '7', '&hellip;', '12', 'Next']
+            6           | ['Previous', '1', '&hellip;', '4', '5', '6', '7', '8', '&hellip;', '12', 'Next']
+            12          | ['Previous', '1', '&hellip;', '10', '11', '12', 'Next']
+    }
+
     void 'includes the Bootstrap of the plugin in #asset, not the one of the webjar that the application also has'() {
         expect: 'the file without the reference to its source map, which the plugin removes from it'
             http("/assets/grails-async-mail-ui/${asset}")
