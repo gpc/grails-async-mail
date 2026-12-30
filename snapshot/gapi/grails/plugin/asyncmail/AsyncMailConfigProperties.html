@@ -275,8 +275,7 @@ extends java.lang.Object</pre>
                         <tr class="altColor">
                             <td class="colFirst"><code></code></td>
                             <td class="colLast"><code><a href='../../../grails/plugin/asyncmail/AsyncMailConfigProperties.Defaults.html'>AsyncMailConfigProperties.Defaults</a></code></td>
-                            <td class="colLast"><code><strong><a href="#getDefault()">getDefault</a></strong>()</code><br>We can't use 'default' as a groovy property name as it is a reserved keyword.
- </td>
+                            <td class="colLast"><code><strong><a href="#getDefault()">getDefault</a></strong>()</code><br>Binds <CODE>async.mail.default.*</CODE>, another name of <CODE>async.mail.defaults.*</CODE>. </td>
                         </tr>
                         
                         <tr class="rowColor">
@@ -475,9 +474,10 @@ extends java.lang.Object</pre>
                         <a name="getDefault()"><!-- --></a>
                         <ul class="blockListLast">
                             <li class="blockList">
-                                <h4><a href='../../../grails/plugin/asyncmail/AsyncMailConfigProperties.Defaults.html'>AsyncMailConfigProperties.Defaults</a> <strong>getDefault</strong>()</h4>
-                                <p> We can't use 'default' as a groovy property name as it is a reserved keyword.
- But it is possible to define a getter for it to make it compatible.</p>
+                                <h4>@java.lang.Deprecated(since: 6.0.0, forRemoval: true)<br><a href='../../../grails/plugin/asyncmail/AsyncMailConfigProperties.Defaults.html'>AsyncMailConfigProperties.Defaults</a> <strong>getDefault</strong>()</h4>
+                                <p> Binds <CODE>async.mail.default.*</CODE>, another name of <CODE>async.mail.defaults.*</CODE>. Groovy can't declare a
+ property named <CODE>default</CODE>, as it is a keyword, so only this getter binds it.<DL><DT><B>deprecated:</B></DT><DD>since 6.0.0, use <a href='#getDefaults()'>getDefaults()</a> and <CODE>async.mail.defaults.*</CODE> instead.
+ Will be removed in 7.0.0.</DD></DL> </p>
                             </li>
                         </ul>
                     

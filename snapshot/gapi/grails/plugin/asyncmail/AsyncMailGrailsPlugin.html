@@ -102,10 +102,16 @@ if (location.href.indexOf('is-external=true') == -1) {
             <hr>
 
 <pre>@groovy.util.logging.Slf4j
+@grails.compiler.beans.GrailsBeans
 @groovy.transform.CompileStatic
+@org.springframework.boot.autoconfigure.AutoConfiguration
 @java.lang.SuppressWarnings(value: unused)
+@org.springframework.boot.context.properties.EnableConfigurationProperties(value: AsyncMailConfigProperties)
 class AsyncMailGrailsPlugin
 extends grails.plugins.Plugin</pre>
+
+    <p> The plugin descriptor. <CODE>@GrailsBeans</CODE> compiles its <CODE>beans</CODE> block into the generated
+ <CODE>AsyncMailAutoConfiguration</CODE>, which the Spring annotations of this class move onto.</p>
 
           </li>
     </ul>
@@ -132,7 +138,7 @@ extends grails.plugins.Plugin</pre>
                         </tr>
                                                 <tr class="altColor">
                             <td class="colFirst"><strong><code>class grails.plugins.Plugin</code></strong></td>
-                            <td class="colLast"><code>__$stMC</code></td>
+                            <td class="colLast"><code>enabled, __$stMC</code></td>
                         </tr>
 
                     </table>
@@ -157,15 +163,20 @@ extends grails.plugins.Plugin</pre>
                         
                         <tr class="altColor">
                             <td class="colFirst"><code><strong>java.lang.Object</strong></code>&nbsp;</td>
-                            <td class="colLast"><code><a href="#dependsOn">dependsOn</a></code><br></td>
+                            <td class="colLast"><code><a href="#beans">beans</a></code><br></td>
                         </tr>
                         
                         <tr class="rowColor">
                             <td class="colFirst"><code><strong>java.lang.Object</strong></code>&nbsp;</td>
-                            <td class="colLast"><code><a href="#grailsVersion">grailsVersion</a></code><br></td>
+                            <td class="colLast"><code><a href="#dependsOn">dependsOn</a></code><br></td>
                         </tr>
                         
                         <tr class="altColor">
+                            <td class="colFirst"><code><strong>java.lang.Object</strong></code>&nbsp;</td>
+                            <td class="colLast"><code><a href="#grailsVersion">grailsVersion</a></code><br></td>
+                        </tr>
+                        
+                        <tr class="rowColor">
                             <td class="colFirst"><code><strong>java.lang.Object</strong></code>&nbsp;</td>
                             <td class="colLast"><code><a href="#loadAfter">loadAfter</a></code><br></td>
                         </tr>
@@ -219,7 +230,7 @@ extends grails.plugins.Plugin</pre>
                         
                         <tr class="altColor">
                             <td class="colFirst"><code>class grails.plugins.Plugin</code></td>
-                            <td class="colLast"><code>grails.plugins.Plugin#$getLookup(), grails.plugins.Plugin#beans(groovy.lang.Closure), grails.plugins.Plugin#doWithApplicationContext(), grails.plugins.Plugin#doWithDynamicMethods(), grails.plugins.Plugin#doWithSpring(), grails.plugins.Plugin#equals(java.lang.Object), grails.plugins.Plugin#getApplicationContext(), grails.plugins.Plugin#getArtefacts(), grails.plugins.Plugin#getClass(), grails.plugins.Plugin#getConfig(), grails.plugins.Plugin#getEnabled(), grails.plugins.Plugin#getEnvironment(), grails.plugins.Plugin#getGrailsApplication(), grails.plugins.Plugin#getManager(), grails.plugins.Plugin#getMetaClass(), grails.plugins.Plugin#getPlugin(), grails.plugins.Plugin#getPluginManager(), grails.plugins.Plugin#getProperty(java.lang.String), grails.plugins.Plugin#hashCode(), grails.plugins.Plugin#invokeMethod(java.lang.String, java.lang.Object), grails.plugins.Plugin#isEnabled(), grails.plugins.Plugin#notify(), grails.plugins.Plugin#notifyAll(), grails.plugins.Plugin#onChange(java.util.Map), grails.plugins.Plugin#onConfigChange(java.util.Map), grails.plugins.Plugin#onShutdown(java.util.Map), grails.plugins.Plugin#onStartup(java.util.Map), grails.plugins.Plugin#setApplicationContext(org.springframework.context.ApplicationContext), grails.plugins.Plugin#setEnabled(boolean), grails.plugins.Plugin#setEnvironment(grails.util.Environment), grails.plugins.Plugin#setGrailsApplication(grails.core.GrailsApplication), grails.plugins.Plugin#setMetaClass(groovy.lang.MetaClass), grails.plugins.Plugin#setPlugin(grails.plugins.GrailsPlugin), grails.plugins.Plugin#setPluginManager(grails.plugins.GrailsPluginManager), grails.plugins.Plugin#setProperty(java.lang.String, java.lang.Object), grails.plugins.Plugin#toString(), grails.plugins.Plugin#wait(), grails.plugins.Plugin#wait(long), grails.plugins.Plugin#wait(long, int)</code></td>
+                            <td class="colLast"><code>grails.plugins.Plugin#beanRegistrar(), grails.plugins.Plugin#beans(groovy.lang.Closure), grails.plugins.Plugin#doWithApplicationContext(), grails.plugins.Plugin#doWithDynamicMethods(), grails.plugins.Plugin#doWithSpring(), grails.plugins.Plugin#doWithSpring(grails.spring.BeanBuilder), grails.plugins.Plugin#equals(java.lang.Object), grails.plugins.Plugin#getApplicationContext(), grails.plugins.Plugin#getArtefacts(), grails.plugins.Plugin#getClass(), grails.plugins.Plugin#getConfig(), grails.plugins.Plugin#getEnvironment(), grails.plugins.Plugin#getGrailsApplication(), grails.plugins.Plugin#getManager(), grails.plugins.Plugin#getMetaClass(), grails.plugins.Plugin#getPlugin(), grails.plugins.Plugin#getPluginManager(), grails.plugins.Plugin#getProperty(java.lang.String), grails.plugins.Plugin#hashCode(), grails.plugins.Plugin#invokeMethod(java.lang.String, java.lang.Object), grails.plugins.Plugin#notify(), grails.plugins.Plugin#notifyAll(), grails.plugins.Plugin#onChange(java.util.Map), grails.plugins.Plugin#onConfigChange(java.util.Map), grails.plugins.Plugin#onShutdown(java.util.Map), grails.plugins.Plugin#onStartup(java.util.Map), grails.plugins.Plugin#setApplicationContext(org.springframework.context.ApplicationContext), grails.plugins.Plugin#setEnvironment(grails.util.Environment), grails.plugins.Plugin#setGrailsApplication(grails.core.GrailsApplication), grails.plugins.Plugin#setMetaClass(groovy.lang.MetaClass), grails.plugins.Plugin#setPlugin(grails.plugins.GrailsPlugin), grails.plugins.Plugin#setPluginManager(grails.plugins.GrailsPluginManager), grails.plugins.Plugin#setProperty(java.lang.String, java.lang.Object), grails.plugins.Plugin#toString(), grails.plugins.Plugin#wait(), grails.plugins.Plugin#wait(long), grails.plugins.Plugin#wait(long, int)</code></td>
                         </tr>
                     </table>
                    </ul>
@@ -245,6 +256,14 @@ extends grails.plugins.Plugin</pre>
                     <!--   -->
                 </a>
                     <h3>Property Detail</h3>
+                    
+                        <a name="beans"><!-- --></a>
+                        <ul class="blockListLast">
+                            <li class="blockList">
+                                <h4>java.lang.Object <strong>beans</strong></h4>
+                                <p></p>
+                            </li>
+                        </ul>
                     
                         <a name="dependsOn"><!-- --></a>
                         <ul class="blockListLast">
