@@ -20,7 +20,7 @@ class AsyncMailProcessServiceSpec extends Specification
     AsyncMailSendService asyncMailSendService
 
     void setupSpec() {
-        mockDomain(AsyncMailMessage)
+        mockDomains(AsyncMailMessage, SendAttempt)
     }
 
     void setup() {
@@ -60,7 +60,7 @@ class AsyncMailProcessServiceSpec extends Specification
             asyncMailProcessService.processEmailMessage(message.id)
 
         then:
-            1 * asyncMailSendService.send(_)
+            1 * asyncMailSendService.attempt(_)
             message.status == SENT
             message.sentDate
     }
@@ -73,7 +73,7 @@ class AsyncMailProcessServiceSpec extends Specification
             asyncMailProcessService.processEmailMessage(999L)
 
         then:
-            0 * asyncMailSendService.send(_)
+            0 * asyncMailSendService.attempt(_)
     }
 
     void 'marks a retryable mail failure as attempted while attempts remain'() {
@@ -93,6 +93,40 @@ class AsyncMailProcessServiceSpec extends Specification
         then:
             message.status == ATTEMPTED
             message.attemptsCount == 1
-            1 * asyncMailSendService.send(message) >> { throw new MailSendException('temporary failure') }
+            1 * asyncMailSendService.attempt(message) >> new AsyncMailSendService.Attempt(
+                    result: new AsyncMailSendService.SendResult(),
+                    failure: new MailSendException('temporary failure')
+            )
+    }
+
+    void 'records the SMTP transcript of a failed attempt'() {
+        given:
+            final message = new AsyncMailMessage(
+                    to: ['Mary Smith <mary@example.com>'],
+                    subject: 'Subject',
+                    text: 'Text',
+                    maxAttemptsCount: 2
+            )
+            asyncMailPersistenceService.save(message, true, true)
+            asyncMailPersistenceService.getMessage(_) >> message
+
+        when:
+            asyncMailProcessService.processEmailMessage(message.id)
+
+        then: 'the attempt fails with the transcript of the connection'
+            1 * asyncMailSendService.attempt(message) >> new AsyncMailSendService.Attempt(
+                    result: new AsyncMailSendService.SendResult(
+                            smtpTranscript: 'DEBUG SMTP: trying to connect to host "localhost", port 25',
+                            transportSessionId: 'session'
+                    ),
+                    failure: new MailSendException('Mail server connection failed')
+            )
+            message.status == ATTEMPTED
+
+        and: 'the attempt is recorded with it'
+            final attempt = SendAttempt.findByMessageKey(message.messageKey)
+            attempt.attemptNo == 1
+            attempt.smtpTranscript == 'DEBUG SMTP: trying to connect to host "localhost", port 25'
+            attempt.transportSessionId == 'session'
     }
 }

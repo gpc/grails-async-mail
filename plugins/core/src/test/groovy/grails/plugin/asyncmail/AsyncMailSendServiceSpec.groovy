@@ -2,6 +2,9 @@ package grails.plugin.asyncmail
 
 import spock.lang.Specification
 
+import org.springframework.mail.MailSendException
+import org.springframework.mail.javamail.JavaMailSenderImpl
+
 import grails.plugins.mail.MailMessageBuilder
 import grails.plugins.mail.MailService
 
@@ -139,5 +142,74 @@ class AsyncMailSendServiceSpec extends Specification {
             res != null
             res.smtpTranscript == null
             res.transportSessionId == null
+    }
+
+    def 'keeps the SMTP transcript of an attempt that fails'() {
+        given: 'SMTP capture with a JavaMail session'
+            final javaMailSender = new JavaMailSenderImpl()
+            sendService = new AsyncMailSendService(
+                    Mock(MailService),
+                    new AsyncMailConfigProperties(captureSmtpTranscript: true),
+                    javaMailSender
+            )
+            final refused = new MailSendException('Mail server connection failed')
+
+        when:
+            final attempt = sendService.attempt(newMessage())
+
+        then: 'the attempt fails after JavaMail has written to the debug output of its session'
+            1 * sendService.mailService.sendMail(_ as Closure) >> {
+                javaMailSender.session.debugOut.println('DEBUG SMTP: trying to connect to host "localhost", port 25')
+                throw refused
+            }
+
+        and: 'it has the failure, and a result with the transcript of the attempt'
+            attempt.failure.is(refused)
+            attempt.result.mailMessage == null
+            attempt.result.smtpTranscript.contains('DEBUG SMTP: trying to connect to host "localhost", port 25')
+            attempt.result.transportSessionId
+    }
+
+    def 'returns the failure of an attempt without a transcript when SMTP capture is off'() {
+        given:
+            final refused = new MailSendException('Mail server connection failed')
+
+        when:
+            final attempt = sendService.attempt(newMessage())
+
+        then:
+            1 * sendService.mailService.sendMail(_ as Closure) >> { throw refused }
+            attempt.failure.is(refused)
+            attempt.result.smtpTranscript == null
+    }
+
+    def 'throws the failure of the attempt when sending with SMTP capture #capture'() {
+        given:
+            sendService = new AsyncMailSendService(
+                    Mock(MailService),
+                    new AsyncMailConfigProperties(captureSmtpTranscript: capture),
+                    new JavaMailSenderImpl()
+            )
+            final refused = new MailSendException('Mail server connection failed')
+
+        when:
+            sendService.send(newMessage())
+
+        then:
+            1 * sendService.mailService.sendMail(_ as Closure) >> { throw refused }
+            final e = thrown(MailSendException)
+            e.is(refused)
+
+        where:
+            capture << [false, true]
+    }
+
+    private static AsyncMailMessage newMessage() {
+        new AsyncMailMessage(
+                from: 'John Smith <john@example.com>',
+                to: ['Mary Smith <mary@example.com>'],
+                subject: 'Subject',
+                text: 'Text'
+        )
     }
 }
