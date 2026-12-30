@@ -1,4 +1,4 @@
-<%@page import="grails.plugin.asyncmail.enums.MessageStatus"%>
+<%@page import="grails.plugin.asyncmail.enums.MessageStatus; grails.plugin.asyncmail.ui.Pagination"%>
 <html>
 <head>
     <meta name="layout" content="async-mail-ui/main"/>
@@ -101,11 +101,15 @@
                             </g:link>
                         </g:else>
                     </li>
-                    <g:each in="${1..pageCount}" var="pageNumber">
-                        <li class="page-item ${pageNumber == currentPage ? 'active' : ''}">
-                            <g:if test="${pageNumber == currentPage}">
-                                <span class="page-link" aria-current="page">${pageNumber}</span>
+                    <%-- The first and the last page and the pages around the current one, with an ellipsis for each gap --%>
+                    <g:each in="${Pagination.pageNumbers(currentPage, pageCount)}" var="pageNumber">
+                        <li class="page-item ${pageNumber == currentPage ? 'active' : pageNumber == null ? 'disabled' : ''}">
+                            <g:if test="${pageNumber == null}">
+                                <span class="page-link">&hellip;</span>
                             </g:if>
+                            <g:elseif test="${pageNumber == currentPage}">
+                                <span class="page-link" aria-current="page">${pageNumber}</span>
+                            </g:elseif>
                             <g:else>
                                 <g:link class="page-link" action="index"
                                         params="${paginationParams + [offset: ((pageNumber - 1) * pageMax)]}">
