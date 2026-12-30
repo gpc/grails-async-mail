@@ -38,7 +38,7 @@ class AsyncMailProcessServiceSpec extends MongoIntegrationSpec {
             processService().findAndSendEmails()
 
         then: 'all messages are sent and every attempt is recorded'
-            messageCount * sendService.send(_ as AsyncMailMessage)
+            messageCount * sendService.attempt(_ as AsyncMailMessage)
             withSession { AsyncMailMessage.countByStatus(SENT) } == messageCount
             withSession { AsyncMailMessage.countByStatusNotEqual(SENT) } == 0
             withSession { SendAttempt.count() } == messageCount
@@ -60,7 +60,7 @@ class AsyncMailProcessServiceSpec extends MongoIntegrationSpec {
             processService().findAndSendEmails()
 
         then: 'the messages and their send attempts are deleted'
-            5 * sendService.send(_ as AsyncMailMessage)
+            5 * sendService.attempt(_ as AsyncMailMessage)
             withSession { AsyncMailMessage.count() } == 0
             withSession { SendAttempt.count() } == 0
 

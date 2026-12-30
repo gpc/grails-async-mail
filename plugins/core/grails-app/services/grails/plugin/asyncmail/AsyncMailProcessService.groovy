@@ -129,7 +129,12 @@ class AsyncMailProcessService {
             // Attempt to send
             try {
                 log.trace('An attempt to send the message with id={}.', message.id)
-                sendResult = sendService.send(message)
+                // The result of a failed attempt keeps its SMTP transcript, which the attempt is recorded with below
+                final attempt = sendService.attempt(message)
+                sendResult = attempt?.result
+                if (attempt?.failure) {
+                    throw attempt.failure
+                }
                 message.sentDate = now
                 message.status = MessageStatus.SENT
                 log.trace('The message with id={} was sent successfully.', message.id)

@@ -119,8 +119,8 @@ Every attempt to send a message is recorded as a link:{api}/SendAttempt.html[Sen
 by its `messageKey`.
 `AsyncMailMessage.sendAttempts` returns the attempts of a message.
 
-With `async.mail.capture-smtp-transcript: true`, the attempt also stores the SMTP conversation of the attempt, which
-helps to find out why a message wasn't delivered.
+With `async.mail.capture-smtp-transcript: true`, the attempt also stores the SMTP conversation of the attempt, also of
+one that failed, which helps to find out why a message wasn't delivered.
 
 WARNING: The SMTP conversation can contain sensitive data, like the message content and, depending on the SMTP
 server, credentials. Only enable it when you need it, and make sure only administrators can see it.

@@ -53,7 +53,7 @@ class AsyncMailServiceSpec extends Specification {
             new AsyncMailProcessService(persistenceService, sendService, config).processEmailMessage(id)
 
         then: 'it is sent with all its data and the attempt is recorded'
-            1 * sendService.send({ AsyncMailMessage it ->
+            1 * sendService.attempt({ AsyncMailMessage it ->
                 it.to == ['mary@example.com'] && it.cc == ['cc@example.com'] && it.bcc == ['bcc@example.com'] &&
                         new HashMap(it.headers) == ['X-Test': 'yes'] && it.alternative == 'Test ' * 100 &&
                         it.attachments*.attachmentName == ['test.txt']
