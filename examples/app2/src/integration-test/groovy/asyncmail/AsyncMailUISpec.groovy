@@ -12,6 +12,7 @@ import spock.util.concurrent.PollingConditions
 
 import org.grails.plugins.web.taglib.FormTagLib
 import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.mail.javamail.JavaMailSenderImpl
 import org.springframework.web.servlet.support.RequestDataValueProcessor
 
 import grails.plugin.asyncmail.AsyncMailMessage
@@ -21,6 +22,7 @@ import grails.testing.mixin.integration.Integration
 
 import static grails.plugin.asyncmail.enums.MessageStatus.ATTEMPTED
 import static grails.plugin.asyncmail.enums.MessageStatus.CREATED
+import static grails.plugin.asyncmail.enums.MessageStatus.ERROR
 import static grails.plugin.asyncmail.enums.MessageStatus.SENT
 
 @Integration
@@ -33,6 +35,9 @@ class AsyncMailUISpec extends Specification {
 
     @Autowired
     FormTagLib formTagLib
+
+    @Autowired
+    JavaMailSenderImpl mailSender
 
     void cleanup() {
         AsyncMailMessage.withNewTransaction {
@@ -103,6 +108,30 @@ class AsyncMailUISpec extends Specification {
                 assert sent.transcripts.size() == 1
                 assert sent.transcripts[0].contains('someone@example.com')
             }
+    }
+
+    void 'logs the SMTP transcript of an attempt that fails too'() {
+        given: 'an SMTP port that nothing listens on (var, as Spock declares the variables of cleanup apart)'
+            var smtpPort = mailSender.port
+            var closedPort = new ServerSocket(0).withCloseable { it.localPort }
+            mailSender.port = closedPort
+
+        when: 'a test message is queued'
+            post('/admin/mail/test/send', [to: 'someone@example.com', subject: 'Failing UI test', text: 'Body'])
+
+        then: 'the attempt fails and is logged with the SMTP transcript, which shows why'
+            new PollingConditions(timeout: 10).eventually {
+                final failed = AsyncMailMessage.withNewTransaction {
+                    final message = AsyncMailMessage.findBySubject('Failing UI test')
+                    [status: message?.status, transcripts: message?.sendAttempts*.smtpTranscript]
+                }
+                assert failed.status == ERROR
+                assert failed.transcripts.size() == 1
+                assert failed.transcripts[0]?.contains("port ${closedPort}")
+            }
+
+        cleanup:
+            mailSender.port = smtpPort
     }
 
     void 'shows a validation error instead of failing when the recipient is #description'() {

@@ -3,9 +3,11 @@ package grails.plugin.asyncmail
 import groovy.transform.CompileStatic
 import groovy.transform.Immutable
 import groovy.transform.ImmutableOptions
+import groovy.transform.PackageScope
 import jakarta.mail.Session
 
 import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.mail.MailException
 import org.springframework.mail.MailMessage
 import org.springframework.mail.javamail.JavaMailSender
 import org.springframework.mail.javamail.JavaMailSenderImpl
@@ -26,6 +28,19 @@ class AsyncMailSendService {
         String transportSessionId
     }
 
+    /**
+     * An attempt to send a message, for {@link AsyncMailProcessService}: its result, with the SMTP transcript of the
+     * attempt, and the {@link MailException} of a failed one.
+     */
+    @Immutable
+    @PackageScope
+    @ImmutableOptions(knownImmutableClasses = [MailException])
+    static final class Attempt {
+
+        SendResult result
+        MailException failure
+    }
+
     private final MailService mailService
     private final AsyncMailConfigProperties config
     private final JavaMailSender javaMailSender
@@ -43,33 +58,60 @@ class AsyncMailSendService {
         this.javaMailSender = javaMailSender
     }
 
+    /**
+     * Sends the message, with its SMTP transcript when {@code async.mail.capture-smtp-transcript} is on.
+     *
+     * @throws MailException if the message can't be sent
+     */
     SendResult send(AsyncMailMessage message) {
+        final attempt = attempt(message)
+        if (attempt.failure) {
+            throw attempt.failure
+        }
+        return attempt.result
+    }
+
+    /**
+     * Attempts to send the message, as {@link #send(AsyncMailMessage)} does, but returns the {@link MailException} of
+     * a failed attempt instead of throwing it, with the result that keeps the SMTP transcript of the failed attempt,
+     * which shows why it failed.
+     */
+    @PackageScope
+    Attempt attempt(AsyncMailMessage message) {
         if (!config.captureSmtpTranscript) {
-            final sentMessage = doSend(message)
-            return new SendResult(mailMessage: sentMessage)
+            try {
+                return new Attempt(result: new SendResult(mailMessage: doSend(message)))
+            } catch (MailException e) {
+                return new Attempt(result: new SendResult(), failure: e)
+            }
         }
 
         final debugBytes = new ByteArrayOutputStream(8 * 1024)
         final debugOut = new PrintStream(debugBytes, true, UTF_8)
 
+        String capturedSessionId = null
+        MailMessage sentMessage = null
+        MailException failure = null
         try {
-            String capturedSessionId = null
-            final sentMessage = withSessionDebugOut(debugOut) { Session session ->
+            sentMessage = withSessionDebugOut(debugOut) { Session session ->
                 capturedSessionId = safeSessionId(session)
                 doSend(message)
             }
-            return new SendResult(
-                    mailMessage: sentMessage,
-                    smtpTranscript: capturedSessionId == null
-                            ? null
-                            : truncate(debugBytes.toString(UTF_8)),
-                    transportSessionId: capturedSessionId
-            )
+        } catch (MailException e) {
+            failure = e
         } finally {
             try {
                 debugOut.close()
             } catch (Exception ignore) {}
         }
+        final result = new SendResult(
+                mailMessage: sentMessage,
+                smtpTranscript: capturedSessionId == null
+                        ? null
+                        : truncate(debugBytes.toString(UTF_8)),
+                transportSessionId: capturedSessionId
+        )
+        return new Attempt(result: result, failure: failure)
     }
 
     private <T> T withSessionDebugOut(PrintStream debugOut, Closure<T> work) {

@@ -46,7 +46,7 @@ class LegacyMessageSpec extends Specification {
             new AsyncMailProcessService(persistenceService, sendService, config).processEmailMessage(1001)
 
         then: 'the message is sent with all its data'
-            1 * sendService.send({ AsyncMailMessage it ->
+            1 * sendService.attempt({ AsyncMailMessage it ->
                 it.to == ['mary@example.com', 'john@example.com'] &&
                         it.cc == ['cc@example.com'] &&
                         new HashMap(it.headers) == ['X-Legacy': 'yes'] &&
