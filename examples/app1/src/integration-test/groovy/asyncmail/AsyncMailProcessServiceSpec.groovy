@@ -80,7 +80,7 @@ class AsyncMailProcessServiceSpec extends Specification {
             mailProcessService.findAndSendEmails()
 
         then: 'all messages have status SENT'
-            messageCount * mailProcessService.sendService.send(_ as AsyncMailMessage)
+            messageCount * mailProcessService.sendService.attempt(_ as AsyncMailMessage)
             AsyncMailMessage.countByStatus(SENT) == messageCount
             AsyncMailMessage.countByStatusNotEqual(SENT) == 0
 
@@ -121,7 +121,7 @@ class AsyncMailProcessServiceSpec extends Specification {
             mailProcessService.findAndSendEmails()
 
         then: 'all have been deleted'
-            5 * mailProcessService.sendService.send(_ as AsyncMailMessage)
+            5 * mailProcessService.sendService.attempt(_ as AsyncMailMessage)
             AsyncMailMessage.count() == 0
 
         and: 'so have their send attempts'
@@ -157,7 +157,7 @@ class AsyncMailProcessServiceSpec extends Specification {
             mailProcessService.findAndSendEmails()
 
         then: 'all have been deleted'
-            5 * mailProcessService.sendService.send(_ as AsyncMailMessage)
+            5 * mailProcessService.sendService.attempt(_ as AsyncMailMessage)
             AsyncMailMessage.count() == 5
             AsyncMailAttachment.count() == 0
     }
@@ -206,7 +206,7 @@ class AsyncMailProcessServiceSpec extends Specification {
             processService.findAndSendEmails()
 
         then: 'the message is not sent'
-            0 * sendService.send(_)
+            0 * sendService.attempt(_)
 
         and: 'a warning without the stack trace is logged instead of an error, and the stack trace only at debug level'
             final events = processServiceLog.events.findAll {
